@@ -12,7 +12,7 @@ import { useEffect } from "react";
  *  - preview tabs, the objections accordion, copy-to-clipboard
  *  - the pointer-origin button fill
  *
- * The pricing section is a React component and is not touched here.
+ * The React sections are not touched here.
  */
 export function SiteBehaviour() {
   useEffect(() => {
@@ -38,8 +38,8 @@ export function SiteBehaviour() {
           "aria-label",
           "Switch to " + (dark ? "light" : "dark") + " theme"
         );
-        /* Keep shadcn's .dark class in step, since the pricing component
-           reads its tokens from that class rather than the attribute. */
+        /* Keep shadcn's .dark class in step, since the shadcn components
+           read their tokens from that class rather than the attribute. */
         root.classList.toggle("dark", dark);
       };
       const onClick = () => {

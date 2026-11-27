@@ -20,7 +20,6 @@ const NAV_LINKS = [
   { href: BASE + "/#join", label: "The join" },
   { href: BASE + "/#what", label: "What it runs" },
   { href: BASE + "/#previews", label: "Previews" },
-  { href: BASE + "/#pricing", label: "Pricing" },
   { href: BASE + "/#trust", label: "Your data" },
 ];
 

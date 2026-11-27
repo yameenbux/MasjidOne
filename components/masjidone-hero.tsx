@@ -166,8 +166,8 @@ export function MasjidOneHero() {
       </p>
       <div className="stack__act">
         <SpinningBorderLink href={`${BASE}${DEMO_HREF}`}>Request a demo</SpinningBorderLink>
-        <a className="btn btn--ghost" href="#pricing">
-          <span className="btn__t">See the pricing</span>
+        <a className="btn btn--ghost" href="#what">
+          <span className="btn__t">See what it runs</span>
         </a>
       </div>
       {/* The device spread below runs long, so the walkthrough that follows it

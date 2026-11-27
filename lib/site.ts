@@ -112,14 +112,17 @@ export const INTEREST_ENDPOINT = FORM_ENDPOINT
  * check, and this page carries both a price and a commencement date that will
  * move. Grep for the £ sign after changing anything here.
  *
- * NOTHING IN THIS MODULE IS BUILT YET. The page says so in those words, the
- * pricing line is dated rather than present tense, and the plan below is NOT
- * in PRICING_BANDS — it must not reach the pricing cards or the structured
- * data as though a masjid could buy it today.
+ * NOTHING IN THIS MODULE IS BUILT YET. The page says so in those words and
+ * the launch is dated rather than present tense. It must not reach the
+ * structured data as though a masjid could buy it today.
  */
 export const MARTYNS_LAW = {
-  /** Standalone plan, decided 4 October 2026. Monthly, like the others. */
-  price: 25,
+  /* NO `price` HERE ANY MORE. The standalone MasjidOne Safe plan was priced
+     at £25 a month, decided 4 October 2026, and that figure was removed with
+     the rest of the public pricing in November 2026. The decision stands; it
+     is simply not published. It lives in founder/ and in a quote, and if it
+     ever goes back on the page it belongs in PRICING_BANDS with the others,
+     not as a loose number here. */
   /** When the tools are expected to be usable. Not when the law lands. */
   launch: "February 2027",
   /**
@@ -139,19 +142,16 @@ export const DEMO_HREF = "/request-a-demo/";
 /** A plain mailto, for the places that offer the email itself as a courtesy. */
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("MasjidOne demo request")}`;
 
-/* THE PRICES LIVE IN lib/pricing-bands.ts and are re-exported here, so that
-   every page's existing `@/lib/site` import is unchanged. They moved because
-   the edge function that drives Stripe must charge the same figures and cannot
-   read this file — the reason is in that file's header. Do not re-declare them
-   here. */
-export {
-  PRICING,
-  PRICING_BANDS,
-  DEFAULT_BAND,
-  BAND_RANGE,
-  yearlyTotal,
-} from "./pricing-bands";
-export type { PricingBand } from "./pricing-bands";
+/* THE PRICES ARE NO LONGER RE-EXPORTED HERE, and that is deliberate.
+   This module is the SITE's configuration, and from November 2026 the site
+   publishes no price at all — so a page that imports from here cannot reach
+   a figure even by accident, which is the point. The figures still exist, in
+   lib/pricing-bands.ts, which re-exports the edge function's own list so
+   Stripe and the support console charge the same numbers. Exactly one file on
+   this side reads them: lib/billing.ts, for the /admin/ billing panel.
+   If a price ever goes back on a public page, import it from
+   @/lib/pricing-bands and put the offer back in structured-data.tsx in the
+   same commit — never one without the other. */
 
 /**
  * The Open Graph block for one page.

@@ -7,25 +7,30 @@ import {
   FileCheck,
   FileUp,
   GraduationCap,
-  Receipt,
   CalendarCheck,
 } from "lucide-react";
 
 import { TileGrid, type Tile } from "@/components/ui/tile-grid";
 
 /**
- * "What the £499 actually buys."
+ * "What setting up actually involves."
  *
  * The competitor pattern this borrows from says "a small team behind you",
  * "your messages written for you", "everything built for you". That is an
- * agency describing an agency, and it is charged at £399 a month. None of it
- * is true here, and none of it is affordable at a maktab's monthly rate.
+ * agency describing an agency, at an agency's monthly rate. None of it is true
+ * here.
  *
  * Every tile below is something already committed elsewhere on this site: the
- * setup description in the FAQ, the waiver in the pricing section, and the
- * compliance promises in Your data. This section moves them somewhere a
- * committee will actually read them, next to the number they are about to be
- * asked for. Nothing here is a new claim.
+ * setup description in the FAQ and the compliance promises in Your data. This
+ * section moves them somewhere a committee will actually read them. Nothing
+ * here is a new claim.
+ *
+ * IT USED TO BE HEADED "What the £499 actually buys" AND CARRIED A SIXTH TILE,
+ * "£499 once, or nothing", about the setup fee and its waiver on twelve months
+ * prepaid. Both went when prices came off the public site in November 2026 —
+ * the fee and the waiver are price terms, not a description of the work, and a
+ * section about what gets done should not be the one place a figure survives.
+ * Do not reinstate a figure here; it belongs in PRICING_BANDS or nowhere.
  */
 
 const TILES: readonly Tile[] = [
@@ -58,12 +63,6 @@ const TILES: readonly Tile[] = [
     title: "In writing before you are invoiced",
     body: "ICO registration and a signed data processing agreement for your masjid, in place before the first bill is raised.",
     Icon: FileCheck,
-  },
-  {
-    key: "waived",
-    title: "£499 once, or nothing",
-    body: "A single setup fee rather than a monthly one, and it is waived outright on twelve months prepaid. The monthly rate never changes.",
-    Icon: Receipt,
   },
 ];
 

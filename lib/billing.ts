@@ -25,7 +25,11 @@
  * happens once, here, with integer arithmetic.
  */
 
-import { PRICING, PRICING_BANDS } from "@/lib/site";
+/* STRAIGHT FROM THE PRICE LIST, not through @/lib/site. Prices came off the
+   public pages in November 2026, so lib/site.ts no longer re-exports them —
+   they are not site configuration any more, they are what the support console
+   bills a masjid. This is the only file on this side that needs them. */
+import { PRICING, PRICING_BANDS } from "@/lib/pricing-bands";
 
 export type PlanCode = "madrasah" | "complete";
 export type BandId = (typeof PRICING_BANDS)[number]["id"];

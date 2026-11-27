@@ -33,7 +33,7 @@ const DESCRIPTION =
  * access.
  */
 const SOCIAL_DESCRIPTION =
-  "A UK mosque's madrasah and its congregation on one system — one record of the same family, reachable from both sides. Published prices, and 0% commission on donations.";
+  "A UK mosque's madrasah and its congregation on one system — one record of the same family, reachable from both sides. Built and run for you, with 0% commission on donations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),

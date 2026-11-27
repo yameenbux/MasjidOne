@@ -19,7 +19,11 @@ export const metadata: Metadata = {
  * mistypes a URL is one click from everywhere rather than at a dead end.
  *
  * The in-page links are absolute from the site root, not bare hashes: from
- * /something-wrong/ a bare "#pricing" would do nothing.
+ * /something-wrong/ a bare "#contact" would do nothing.
+ *
+ * The second button used to read "See the pricing" and point at #pricing.
+ * That section was removed in November 2026, so it now points at the demo
+ * request — which is where the pricing section's own call to action went.
  */
 export default function NotFound() {
   return (
@@ -40,8 +44,8 @@ export default function NotFound() {
           </p>
           <div className="btn-row">
             <SpinningBorderLink href={`${BASE}/`}>Back to the site</SpinningBorderLink>
-            <a className="btn btn--ghost" href={`${BASE}/#pricing`}>
-              <span className="btn__t">See the pricing</span>
+            <a className="btn btn--ghost" href={`${BASE}/#contact`}>
+              <span className="btn__t">Request a demonstration</span>
             </a>
           </div>
         </section>

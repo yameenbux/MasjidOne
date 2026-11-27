@@ -1,7 +1,7 @@
 import * as React from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-sections";
 import { SiteBehaviour } from "@/components/site-behaviour";
-import { BASE_PATH, SITE_ORIGIN, DEMO_HREF, PRICING } from "@/lib/site";
+import { BASE_PATH, SITE_ORIGIN, DEMO_HREF } from "@/lib/site";
 import { jsonLd } from "@/lib/utils";
 
 /**
@@ -120,7 +120,12 @@ export function ModulePage({
   /** What is honestly not built yet on this page's subject. Omit if nothing. */
   pending?: React.ReactNode;
   pendingShot?: ModuleShot;
-  plan: { name: string; from: number; to: number; note: React.ReactNode };
+  /* NO FIGURES HERE. `plan` names which of the two plans includes this
+     product, and that is all — prices came off the public site in November
+     2026. It used to carry `from` and `to`, rendered as a monthly range
+     beside the setup fee. If a price is ever wanted back on a module page,
+     it comes from PRICING_BANDS and from nowhere else; do not type one in. */
+  plan: { name: string; note: React.ReactNode };
   children?: React.ReactNode;
 }) {
   const crumbs = {
@@ -167,8 +172,8 @@ export function ModulePage({
                 Request a demo <span className="arw" aria-hidden="true">→</span>
               </span>
             </a>
-            <a className="btn btn--ghost" href={`${BASE_PATH}/#pricing`}>
-              <span className="btn__t">See the pricing</span>
+            <a className="btn btn--ghost" href={`${BASE_PATH}/#what`}>
+              <span className="btn__t">See what it runs</span>
             </a>
           </div>
           </div>
@@ -227,16 +232,11 @@ export function ModulePage({
         </section>
 
         <section className="sect wrap">
-          <h2 className="measure">What it costs</h2>
+          <h2 className="measure">Which plan includes it</h2>
           <p className="modp__lede measure">
-            Part of <strong>{plan.name}</strong> at{" "}
-            <strong>
-              £{plan.from} to £{plan.to} a month
-            </strong>
-            , by the size of your madrasah, with setup and migration charged
-            once at £{PRICING.setup} — waived outright on twelve months prepaid.
-            One price for your band: unlimited pupils, teachers and screens, and
-            your bill does not move when a child joins. {plan.note}
+            Part of <strong>{plan.name}</strong>, with unlimited pupils,
+            teachers and screens. What it costs is worked out with you on the
+            demonstration, against the size of your madrasah. {plan.note}
           </p>
           <div className="btn-row">
             <a className="btn" href={`${BASE_PATH}${DEMO_HREF}`}>

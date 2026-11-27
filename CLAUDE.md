@@ -21,6 +21,12 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 > now a Next.js app, converted deliberately so the shadcn/Framer Motion
 > pricing block could be used as supplied. If you are working from the older
 > "one file, no build step, no npm" brief, that brief is out of date.
+>
+> That block was **deleted on 27 November 2026** with the rest of the public
+> pricing — see content rule 3. The conversion is not undone by that and
+> should not be: Next, Tailwind and shadcn now carry the whole site. This
+> paragraph is kept as the reason it happened, not as a thing to go and look
+> at.
 
 - **Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui.**
 - `output: 'export'` — the build emits static files to `out/`, so the site
@@ -40,8 +46,6 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 | `app/page.tsx` | section composition |
 | `components/site-sections.tsx` | header, hero, join, modules, previews, trust, contact, footer |
 | `components/site-behaviour.tsx` | client-side behaviour for those sections |
-| `components/ui/pricing.tsx` | the third-party pricing block |
-| `components/masjidone-pricing.tsx` | MasjidOne's real plan data |
 | `lib/security-policy.ts` | the Content Security Policy, derived from the constants above it |
 
 `site-sections.tsx` was mechanically ported from the original HTML, so it is
@@ -162,8 +166,10 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
   begins/jamāʿah rhythm. Keep that vernacular.
 - **Two token systems, kept in agreement.** `app/globals.css` defines the raw
   MasjidOne tokens *and* the shadcn HSL tokens (`--background`, `--primary`,
-  …) carrying the same palette. Change one, change the other, or the pricing
-  block drifts from the rest of the page.
+  …) carrying the same palette. Change one, change the other, or the shadcn
+  components drift from the rest of the page. (The example used to be the
+  pricing block, deleted 27 November 2026; the accordion, switch and label
+  still read their tokens from the shadcn names, so the rule stands.)
 - **Theme blocks must stay in sync.** Any new token goes in all of: `:root`,
   the `@media (prefers-color-scheme: dark)` block, and
   `:root[data-theme="dark"], .dark`. Forgetting one silently breaks dark mode.
@@ -173,9 +179,11 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
   app-icon files in `public/`, none of which can read a CSS variable. The
   in-page mark is inlined as `components/ui/brand-mark.tsx` and draws in
   `currentColor` precisely so it is not a third exception.
-- Left-aligned, generous whitespace, hairline rules. **The pricing block is
-  the one deliberate exception** — it is centred, rounded and card-based
-  because it was adopted as supplied. Don't spread that styling outward.
+- Left-aligned, generous whitespace, hairline rules. **There is no longer a
+  centred, card-based exception to this.** The pricing block was it, adopted
+  as supplied and quarantined to itself, and it went on 27 November 2026.
+  Do not revive that styling for something else on the strength of this
+  bullet having once allowed it.
 
 ## What MasjidOne delivers — FIVE products, and this list is canonical
 
@@ -282,7 +290,39 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    several platforms do the congregation side. The true, defensible claim is
    narrower: *nobody joins the madrasah to the congregation.* Keep the copy
    on that line.
-3. **Pricing is banded by madrasah size, and the bands are fixed.**
+3. **NO PRICE APPEARS ANYWHERE ON THE PUBLIC SITE. Changed 27 November 2026.**
+   The bands below are still the price list — they are what a masjid is quoted,
+   what the agreement carries and what Stripe charges. They are simply no longer
+   printed on a page. Everything that used to show one is gone: the pricing
+   section and its two components, the band table, the per-module "What it
+   costs" blocks, the setup fee in the Setup section and in the Terms, the
+   standalone Safe figure on the Martyn's Law page, the "Pricing" item in the
+   header and footer navigation, the "Published prices" line in the footer and
+   in the Open Graph description, and the `offers` block in the structured data.
+
+   **If you are about to put a figure on a public page, stop.** That is a
+   commercial decision for the founder, not a copy change. If he makes it, the
+   page and `components/structured-data.tsx` change in the SAME commit — a page
+   with no figure and an `AggregateOffer` in its JSON-LD publishes a price to
+   Google that no visitor can check, which is worse than either alone.
+
+   **`lib/site.ts` no longer re-exports the prices, deliberately**, so a page
+   importing from the site's own config module cannot reach a figure by
+   accident. They live in `lib/pricing-bands.ts`, which re-exports the edge
+   function's list. Exactly one file this side reads them: `lib/billing.ts`, for
+   the `/admin/` billing panel. **After any pricing change, grep for `£`** — the
+   compiler cannot catch a figure typed into prose, and that is how one reached
+   a meta description (`app/madrasah-software/page.tsx`, "From £49 a month") and
+   survived until this change found it.
+
+   **The repository is public, so the figures below are still discoverable** by
+   anyone who reads this file, `README.md` or
+   `supabase/functions/masjidone-billing/pricing-bands.ts`. Taking prices off
+   the rendered site is not the same as making them private, and the billing
+   function cannot do its job without them. If that matters commercially, it is
+   a separate decision and a larger one.
+
+   **Why banded at all**, since it will still be questioned.
    Changed 4 October 2026 from a single flat rate. The reason, because it will
    be questioned: every credible competitor prices by student count, and a flat
    rate across a market with a tenfold spread in institution size is wrong at
@@ -302,13 +342,11 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
 
    Setup £499 once (waived on twelve months prepaid). 0% commission on
    donations. Do not invent further tiers or discounts.
-   **The figures live in `PRICING_BANDS` in `lib/site.ts` and nowhere else.**
-   There is deliberately no `PRICING.madrasah` scalar: a single number is the
-   thing that is no longer true, and one left lying about would let a page print
-   it as though it were the price. Ranges come from `BAND_RANGE`, which is
-   derived, never typed. If you find a price written as a literal in prose,
-   that is a bug — the compiler cannot catch those, so grep for `£` after any
-   pricing change.
+   **The figures live in `PRICING_BANDS` in `lib/pricing-bands.ts`**, which
+   re-exports the edge function's own list so Stripe, the support console and
+   any quote use the same numbers. There is deliberately no `PRICING.madrasah`
+   scalar: a single number is the thing that is no longer true, and one left
+   lying about would let something print it as though it were the price.
    **A band is not per-pupil pricing, and the copy must keep that line.**
    Per-pupil means the bill moves whenever a child joins; a band is one figure
    for a size range that changes only at renewal, and only on crossing a
@@ -321,19 +359,21 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    on the monthly and is wrong. Only the setup fee genuinely falls, £499 → £0.
    In the yearly view each card also prints its monthly rate underneath, so a
    twelve-month total cannot be misread as a price rise. Keep that line.
-   **Google reads the prices too.** `components/structured-data.tsx` publishes
-   `AggregateOffer` with `lowPrice`/`highPrice` derived from the bands. One
-   figure there while the page shows four is a mismatch a crawler is entitled
-   to treat as a lie. If the bands change, that follows automatically — do not
-   hardcode it.
+   **Google must not read a price either.** `components/structured-data.tsx`
+   used to publish two `AggregateOffer`s and a setup-fee `Offer` derived from
+   the bands; it now publishes **no `offers` block at all**, and the comment
+   where they were says why. The `SoftwareApplication` entity and its
+   `featureList` stay: what the product does is still worth stating. Do not add
+   an offer back on its own.
    **The `pricing-strategy` skill does not override any of this.** It is an
    internal thinking aid and writes to `founder/`, which is gitignored
    because **this repository is public** — margins, break-even counts and a
    tier you privately call a decoy must never be pushed to it.
    Nothing it proposes — new tiers, a free plan, a decoy, an annual discount
-   — reaches `components/masjidone-pricing.tsx`, the comparison table or any
-   public copy unless you have separately decided to change the price and
-   said so. Treat its output as an argument to weigh, not a source of truth.
+   — reaches `lib/pricing-bands.ts`, a quote or any public copy unless the
+   founder has separately decided to change the price and said so. (The cards it
+   used to be able to reach, `components/masjidone-pricing.tsx` and
+   `components/ui/pricing.tsx`, no longer exist.) Treat its output as an argument to weigh, not a source of truth.
    It also assumes a self-serve dollar SaaS funnel, which this product is not.
 4. **Do not name competitors on the public site.** The comparison happens in
    the room, not on the page. Naming them in `founder/` analysis is fine —
@@ -361,8 +401,10 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    and **this repository is public**, so it covers code comments and committed
    documentation too, not just rendered copy.
 6. **No social proof.** No customer counts, logos, testimonials or "popular"
-   badges — there are no customers yet. The pricing block's badge says
-   "Recommended", which is our own view, not a popularity claim.
+   badges — there are no customers yet. The one judgement of our own that was
+   allowed was the pricing block's "Recommended" badge, and it went with the
+   block on 27 November 2026. Nothing on the site now ranks a plan, because
+   there are no plans on the site to rank.
 7. **Compliance is stated as a commitment, not a fact.** ICO registration and
    the DPA are promised *before a masjid is invoiced*. Do not rewrite them
    into the present tense until they are actually done.

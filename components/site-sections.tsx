@@ -100,7 +100,7 @@ export function Hero() {
     <div className="hero__act">
       <div className="btn-row rv" style={{ "--i": "1" } as React.CSSProperties}>
         <SpinningBorderLink href={`${BASE_PATH}${DEMO_HREF}`}>Request a demo</SpinningBorderLink>
-        <a className="btn btn--ghost" href="#pricing"><span className="btn__t">See the pricing</span></a>
+        <a className="btn btn--ghost" href="#what"><span className="btn__t">See what it runs</span></a>
       </div>
       <p className="hero__note rv" style={{ "--i": "2" } as React.CSSProperties}>
         Both sides are in a Bolton masjid now — the congregation, the madrasah
@@ -227,9 +227,9 @@ export function Setup() {
   return (
 <section className="sect wrap" id="setup">
   <p className="eyebrow eyebrow--brass rv">Setting up</p>
-  <h2 className="rv measure" style={{ "--i": "1" } as React.CSSProperties}>What the £499 actually buys.</h2>
+  <h2 className="rv measure" style={{ "--i": "1" } as React.CSSProperties}>What setting up actually involves.</h2>
   <p className="rv measure" style={{ "--i": "2" } as React.CSSProperties}>
-    One fee, once, at the start. It is the part a committee is right to ask
+    Done once, at the start, by us. It is the part a committee is right to ask
     about, so here it is in full rather than in a footnote.
   </p>
   <div className="rv" style={{ "--i": "3" } as React.CSSProperties}>
