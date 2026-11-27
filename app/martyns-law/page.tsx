@@ -205,13 +205,14 @@ export default function MartynsLawPage() {
             nothing.
           </p>
 
-          <h2 className="measure">What it will cost</h2>
+          <h2 className="measure">What it will cost you</h2>
           <p className="measure">
-            The Martyn&rsquo;s Law tools are <strong>included</strong> in both
-            MasjidOne plans from {MARTYNS_LAW.launch}, at no change to the
-            price. If you want only this and not the rest of MasjidOne, there
-            will be a standalone plan — <strong>MasjidOne Safe</strong>, from
-            £{MARTYNS_LAW.price} a month.
+            Nothing on top. The Martyn&rsquo;s Law tools are{" "}
+            <strong>included</strong> in both MasjidOne plans from{" "}
+            {MARTYNS_LAW.launch}, at no change to what you already pay. If you
+            want only this and not the rest of MasjidOne, there will be a
+            standalone plan — <strong>MasjidOne Safe</strong>; ask on the
+            demonstration what it comes to.
           </p>
 
           <h2 className="measure" id="register">

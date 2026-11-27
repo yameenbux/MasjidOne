@@ -11,7 +11,6 @@ import {
   SiteFooter,
 } from "@/components/site-sections";
 import { SiteBehaviour } from "@/components/site-behaviour";
-import { MasjidOnePricing } from "@/components/masjidone-pricing";
 import { MasjidOneHero } from "@/components/masjidone-hero";
 
 import type { Metadata } from "next";
@@ -40,9 +39,6 @@ export default function Home() {
         <Stack />
         <Modules />
         <Previews />
-        <section className="sect wrap" id="pricing">
-          <MasjidOnePricing />
-        </section>
         <Setup />
         <Trust />
         <Contact />

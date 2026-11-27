@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ModulePage } from "@/components/module-page";
-import { BAND_RANGE, PRICING, openGraphFor } from "@/lib/site";
+import { openGraphFor } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "A congregation app for your masjid",
@@ -136,8 +136,6 @@ export default function MosqueAppPage() {
       ]}
       plan={{
         name: "Masjid Complete",
-        from: BAND_RANGE.complete.from,
-        to: BAND_RANGE.complete.to,
         note: <>No per-download or per-user charge, whatever the size of the congregation.</>,
       }}
     />

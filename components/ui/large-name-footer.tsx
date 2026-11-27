@@ -33,7 +33,6 @@ const SECTIONS: FooterLink[] = [
   { href: BASE + "/#join", label: "The join" },
   { href: BASE + "/#what", label: "What it runs" },
   { href: BASE + "/#previews", label: "Previews" },
-  { href: BASE + "/#pricing", label: "Pricing" },
   { href: BASE + "/#trust", label: "Your data" },
 ];
 
@@ -54,7 +53,7 @@ const LEGAL: FooterLink[] = [
 
 const TALK: FooterLink[] = [
   { href: `${BASE}${DEMO_HREF}`, label: "Request a demo" },
-  { href: BASE + "/#pricing", label: "Published prices" },
+  { href: BASE + "/#setup", label: "What setting up involves" },
   { href: BASE + "/#trust", label: "Leaving with your data" },
 ];
 

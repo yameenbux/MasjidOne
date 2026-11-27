@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, CONTACT_EMAIL } from "@/components/legal-page";
 import { SUPPORT_EMAIL } from "@/lib/site";
-import { BAND_RANGE, BASE_PATH, CONTACT_READY, PRICING, openGraphFor } from "@/lib/site";
+import { BASE_PATH, CONTACT_READY, openGraphFor } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms and conditions",
@@ -64,24 +64,16 @@ export default function TermsPage() {
 
       <h3>Price</h3>
       <p>
-        Published, and the same for every masjid of the same size.{" "}
-        <strong>
-          Madrasah £{BAND_RANGE.madrasah.from} to £{BAND_RANGE.madrasah.to} a
-          month
-        </strong>{" "}
-        and{" "}
-        <strong>
-          Masjid Complete £{BAND_RANGE.complete.from} to £
-          {BAND_RANGE.complete.to} a month
-        </strong>
-        , set by the number of pupils on the madrasah roll — up to 100, 101 to
-        250, 251 to 500, or over 500 — with a{" "}
-        <strong>£{PRICING.setup} setup and migration fee charged once</strong>,
-        waived where twelve months are paid up front. Donations carry{" "}
-        <strong>0% commission</strong>. There is no per-pupil charge and no paid
-        add-on: the price follows your band rather than your headcount, and
-        changes only if you cross a band at renewal. Prices exclude VAT; YSB Ventures Ltd is not currently VAT
-        registered and will say so on every invoice until it is.
+        Set out in your own agreement rather than on this page. It is the same
+        for every masjid of the same size, and it is quoted in writing before
+        anything is signed — a figure on a public page is not the figure you
+        are owed, and your agreement is.{" "}
+        <strong>There is no per-pupil charge and no paid add-on</strong>:
+        unlimited pupils, teachers and screens are included, so a bill does not
+        move when a child joins mid-term. Donations carry{" "}
+        <strong>0% commission</strong>. Prices exclude VAT; YSB Ventures Ltd is
+        not currently VAT registered and will say so on every invoice until it
+        is.
       </p>
       <p>
         Paying twelve months up front is the same monthly rate, twelve times

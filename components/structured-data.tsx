@@ -1,4 +1,4 @@
-import { PRICING, PRICING_BANDS, BAND_RANGE, SITE_ORIGIN } from "@/lib/site";
+import { SITE_ORIGIN } from "@/lib/site";
 import { jsonLd } from "@/lib/utils";
 
 /**
@@ -77,59 +77,20 @@ export function StructuredData() {
         "Donations and Gift Aid at 0% commission",
         "Role-based committee access",
       ],
-      offers: [
-        {
-          /* AggregateOffer, not Offer, and that is the point: the price is a
-             range across four size bands, and stating one figure here while
-             the page shows four would be the kind of mismatch a crawler is
-             entitled to treat as a lie. lowPrice and highPrice are derived
-             from PRICING_BANDS so they cannot drift from the cards. */
-          "@type": "AggregateOffer",
-          name: "Madrasah",
-          description:
-            "The madrasah portal and the parent portal: unlimited pupils and teachers, daily registers, and fees per family. Priced by the size of the madrasah.",
-          lowPrice: BAND_RANGE.madrasah.from,
-          highPrice: BAND_RANGE.madrasah.to,
-          offerCount: PRICING_BANDS.length,
-          priceCurrency: PRICING.currency,
-          availability: "https://schema.org/InStock",
-          eligibleRegion: { "@type": "Country", name: "United Kingdom" },
-        },
-        {
-          /* AggregateOffer, not Offer, and that is the point: the price is a
-             range across four size bands, and stating one figure here while
-             the page shows four would be the kind of mismatch a crawler is
-             entitled to treat as a lie. lowPrice and highPrice are derived
-             from PRICING_BANDS so they cannot drift from the cards. */
-          "@type": "AggregateOffer",
-          name: "Masjid Complete",
-          description:
-            "Everything in Madrasah, plus the congregation app, the managed website, unlimited hall screens, and donations at 0% commission. Priced by the size of the madrasah.",
-          lowPrice: BAND_RANGE.complete.from,
-          highPrice: BAND_RANGE.complete.to,
-          offerCount: PRICING_BANDS.length,
-          priceCurrency: PRICING.currency,
-          availability: "https://schema.org/InStock",
-          eligibleRegion: { "@type": "Country", name: "United Kingdom" },
-        },
-        /* MasjidOne Safe (£25) is DELIBERATELY ABSENT, and leaving it out is
-           the honest choice rather than an oversight. Every offer here carries
-           availability: InStock, and Safe is not — it does not exist and
-           cannot be bought until the launch date in MARTYNS_LAW. Publishing it
-           would tell a crawler the range starts at 25 and that the thing is
-           available now, which is two claims we cannot support. Add it on the
-           day it ships, not before. */
-        {
-          "@type": "Offer",
-          name: "Setup and migration",
-          description:
-            "Charged once at the start: your data imported, hall screens configured, committee and teachers trained. Waived on twelve months prepaid.",
-          price: PRICING.setup,
-          priceCurrency: PRICING.currency,
-          availability: "https://schema.org/InStock",
-          eligibleRegion: { "@type": "Country", name: "United Kingdom" },
-        },
-      ],
+      /* NO `offers` BLOCK, AND ITS ABSENCE IS THE POINT.
+         Prices were taken off the public site in November 2026. Two
+         AggregateOffers and a setup-fee Offer used to live here, derived from
+         PRICING_BANDS so they could not drift from the cards.
+         They must not come back while the pages carry no figure: structured
+         data is read by a crawler that cannot see the page's intent, so an
+         offer here would publish a price the site has deliberately stopped
+         publishing — and would hand Google a figure nobody could check
+         against the page, which is the mismatch the old comment warned about,
+         only worse.
+         The SoftwareApplication entity and its featureList stay: what the
+         product DOES is still worth stating plainly. What it costs is now a
+         conversation. If prices ever go back on the page, restore the offers
+         in the same commit, never separately. */
     },
   ];
 

@@ -242,11 +242,14 @@ Design at **360px** and **1280px**. Those are the two that matter.
   `background: var(--rule)` and `gap: var(--hair)`, children filled `--paper`.
   The 1px gaps become the rules, and the whole block reads as a board.
 
-### The two deliberate exceptions
+### The deliberate exception
 
-1. **The pricing block** is centred, rounded and card-based, because it was
-   adopted as supplied. **Do not spread that styling outward.**
-2. **The modules diagram** uses circular nodes and a circular hub. A graph node
+   (There were two. **The pricing block** — centred, rounded, card-based,
+   adopted as supplied — was the other, and it was deleted on 27 November 2026
+   with the rest of the public pricing. Its styling was always quarantined to
+   itself; do not revive the pattern for something else.)
+
+1. **The modules diagram** uses circular nodes and a circular hub. A graph node
    is not a card; a circle is the natural shape for a node. This does not
    license rounded corners elsewhere.
 
@@ -264,7 +267,6 @@ live inside `components/ui/`.**
 
 | Component | What it is |
 | --- | --- |
-| `pricing.tsx` + `masjidone-pricing.tsx` | Plan cards and the monthly/yearly toggle |
 | `comparison-02.tsx` + `masjidone-comparison.tsx` | The three-column "what each system keeps" table |
 | `animated-beam.tsx` + `masjidone-modules-diagram.tsx` | Hub-and-spoke diagram, madrasah left / congregation right |
 | `feature.tsx` | The six module cards |
@@ -344,13 +346,15 @@ These are commercial constraints with design consequences.
   genuinely do.
 - **Do not name competitors.** Categories only. The comparison by name happens
   in the room.
-- **Pricing is fixed.** Madrasah £79/mo, Masjid Complete £179/mo, setup £499
-  once (waived on twelve months prepaid), 0% commission. For a monthly plan,
-  `yearlyPrice` must be exactly `price × 12`. Never discount the monthly —
-  waive the setup fee.
+- **No price goes on a public page.** Changed 27 November 2026; see content
+  rule 3 in `CLAUDE.md`. The figures that belong in a quote live in
+  `lib/pricing-bands.ts` and nowhere near a component.
+  This bullet read "Madrasah £79/mo, Masjid Complete £179/mo" until that date
+  — flat rates abandoned on 4 October, corrected in the README on 8 October
+  and left wrong here for seven weeks. Do not put a figure in a style guide.
 - **No social proof.** No counts, logos, testimonials or "popular" badges.
-  There are no customers yet. The pricing badge says "Recommended", which is
-  our own view.
+  There are no customers yet. (The pricing block's "Recommended" badge was the
+  one judgement of our own that was allowed; it went with the block.)
 - **Compliance is a commitment, not a fact.** ICO registration and the DPA are
   promised *before a masjid is invoiced*. Present tense is not yet available.
 - **British English.** Arabic terms carry diacritics: jamāʿah, Jumuʿah,

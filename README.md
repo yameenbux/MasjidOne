@@ -410,7 +410,7 @@ demonstration tenant, and the live support console we sign into ourselves.
 
 | Route | What it is |
 | --- | --- |
-| `/` | The argument: the join, the modules, the previews, the prices |
+| `/` | The argument: the join, the modules, the previews |
 | `/madrasah-software/` | Registers, fees, families |
 | `/mosque-prayer-times-screens/` | One timetable, every screen |
 | `/mosque-app/` | Times, reminders, notices, giving |
@@ -525,9 +525,7 @@ look at the other.**
 
 | What you want to change | File |
 | --- | --- |
-| The prices | `lib/site.ts` — `PRICING_BANDS` is the only source; `BAND_RANGE` and the yearly total (`price * 12`) are derived, so neither can drift into a discount |
-| Plan features and copy | `components/masjidone-pricing.tsx` |
-| The pricing block itself | `components/ui/pricing.tsx` |
+| The prices — **not shown on the site**, see below | `lib/pricing-bands.ts`, which re-exports the edge function's list. `lib/site.ts` deliberately does not |
 | Every other home page section | `components/site-sections.tsx` |
 | Behaviour for those sections | `components/site-behaviour.tsx` |
 | A module page's content | `app/<slug>/page.tsx` — data only |
@@ -590,33 +588,44 @@ the **MasjidOne support team** — the people who wrote the system and can fix i
 
 ## What it costs
 
-**Pricing is banded by the size of the madrasah** — four bands by pupil count,
-across two plans (**Madrasah**, and **Masjid Complete** which adds the website,
-the app, the screens and donations). Setup is **£499 once**, waived on twelve
-months prepaid, and donations carry **0% commission**.
+**The site does not say. Changed 27 November 2026.** There is no pricing
+section, no per-module cost block, no figure in the Terms, and no `offers` in
+the structured data. What a masjid pays is quoted to it and set out in its
+agreement.
+
+The price list itself did not change: four bands by pupil count across two
+plans (**Madrasah**, and **Masjid Complete** which adds the website, the app,
+the screens and donations), a one-off setup fee, and **0% commission** on
+donations — which is a product characteristic rather than a price, is still
+said everywhere, and was deliberately kept.
 
 > [!IMPORTANT]
-> **The per-band figures are deliberately not repeated here.** They live in
-> `PRICING_BANDS` in `lib/site.ts` and nowhere else; `BAND_RANGE` derives the
-> ranges from them, and `components/structured-data.tsx` derives what Google
-> reads from the same source.
+> **The figures are deliberately not repeated here**, and that mattered even
+> while they were public. This README printed `£79` and `£179` until 8 October
+> 2026 — flat rates abandoned on 4 October, one of which was never a price in
+> the new table at all. `DESIGN.md` carried the same two until 27 November,
+> seven weeks after the README was corrected, because a figure copied into
+> prose cannot be type-checked and nobody greps a style guide.
 >
-> This README printed `£79` and `£179` until 8 October 2026 — the flat rates
-> abandoned on 4 October, one of which was never a price in the new table at
-> all. A figure copied into prose cannot be type-checked and will rot. If you
-> are tempted to paste the numbers back in for convenience, that is the bug
-> this note exists to prevent.
+> They live in `PRICING_BANDS` in `lib/pricing-bands.ts`. `lib/site.ts` no
+> longer re-exports them, so a page importing the site's own config cannot
+> reach a figure by accident. One file this side reads them: `lib/billing.ts`,
+> for the `/admin/` billing panel.
 
-Yearly billing is the same rate shown twelve times over, not a discount. Only
-the setup fee falls. A band is **not** per-pupil pricing: the figure changes
-only at renewal, and only on crossing a threshold.
+Note that **the repository is public**, so the bands remain readable in
+`CLAUDE.md` and in the billing function's own list. Taking prices off the
+rendered site is not the same as making them private.
+
+Yearly billing is still the same rate twelve times over, never a discount:
+only the setup fee falls. A band is **not** per-pupil pricing, and "no
+per-pupil charge" is still said on the site because it is still true.
 
 ---
 
 ## Before you change any copy
 
 > [!CAUTION]
-> Read **`CLAUDE.md`** first. The prices, the competitive claim and the
+> Read **`CLAUDE.md`** first. Whether a price appears at all, the competitive claim and the
 > "in development" tags are **commercial commitments, not wording choices**. A
 > wrong one loses a sale and the referral behind it.
 
