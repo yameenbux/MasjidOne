@@ -21,6 +21,12 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 > now a Next.js app, converted deliberately so the shadcn/Framer Motion
 > pricing block could be used as supplied. If you are working from the older
 > "one file, no build step, no npm" brief, that brief is out of date.
+>
+> That block was **deleted on 27 November 2026** with the rest of the public
+> pricing — see content rule 3. The conversion is not undone by that and
+> should not be: Next, Tailwind and shadcn now carry the whole site. This
+> paragraph is kept as the reason it happened, not as a thing to go and look
+> at.
 
 - **Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui.**
 - `output: 'export'` — the build emits static files to `out/`, so the site
@@ -160,8 +166,10 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
   begins/jamāʿah rhythm. Keep that vernacular.
 - **Two token systems, kept in agreement.** `app/globals.css` defines the raw
   MasjidOne tokens *and* the shadcn HSL tokens (`--background`, `--primary`,
-  …) carrying the same palette. Change one, change the other, or the pricing
-  block drifts from the rest of the page.
+  …) carrying the same palette. Change one, change the other, or the shadcn
+  components drift from the rest of the page. (The example used to be the
+  pricing block, deleted 27 November 2026; the accordion, switch and label
+  still read their tokens from the shadcn names, so the rule stands.)
 - **Theme blocks must stay in sync.** Any new token goes in all of: `:root`,
   the `@media (prefers-color-scheme: dark)` block, and
   `:root[data-theme="dark"], .dark`. Forgetting one silently breaks dark mode.
@@ -171,9 +179,11 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
   app-icon files in `public/`, none of which can read a CSS variable. The
   in-page mark is inlined as `components/ui/brand-mark.tsx` and draws in
   `currentColor` precisely so it is not a third exception.
-- Left-aligned, generous whitespace, hairline rules. **The pricing block is
-  the one deliberate exception** — it is centred, rounded and card-based
-  because it was adopted as supplied. Don't spread that styling outward.
+- Left-aligned, generous whitespace, hairline rules. **There is no longer a
+  centred, card-based exception to this.** The pricing block was it, adopted
+  as supplied and quarantined to itself, and it went on 27 November 2026.
+  Do not revive that styling for something else on the strength of this
+  bullet having once allowed it.
 
 ## What MasjidOne delivers — FIVE products, and this list is canonical
 
@@ -391,8 +401,10 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    and **this repository is public**, so it covers code comments and committed
    documentation too, not just rendered copy.
 6. **No social proof.** No customer counts, logos, testimonials or "popular"
-   badges — there are no customers yet. The pricing block's badge says
-   "Recommended", which is our own view, not a popularity claim.
+   badges — there are no customers yet. The one judgement of our own that was
+   allowed was the pricing block's "Recommended" badge, and it went with the
+   block on 27 November 2026. Nothing on the site now ranks a plan, because
+   there are no plans on the site to rank.
 7. **Compliance is stated as a commitment, not a fact.** ICO registration and
    the DPA are promised *before a masjid is invoiced*. Do not rewrite them
    into the present tense until they are actually done.
