@@ -794,14 +794,50 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   fade. Measured across the scroll: 0.11 at the top, 0.36 on the approach,
   0.48 at the gate, holding 0.42–0.45 after.
 
+  **THE CHILDREN CHANT THE QĀʿIDAH, NOT THE QURʾĀN, and that is a decision.**
+  Changed 21 December 2026 when the founder asked for "kids praying quraan".
+  The layer is now children repeating the Arabic alphabet after a teacher —
+  alif, bā, tā — in call and response, heard along a corridor. To anyone who
+  has sat in a madrasah that is unmistakably a madrasah, which is the whole
+  point, and it reaches it without any of what follows.
+
+  Three reasons it is not recitation, in order of how hard they are to argue
+  with. **First, and decisive: a text-to-sound model cannot produce real
+  Qurʾān.** It produces Arabic-sounding nonsense syllables. Garbled
+  pseudo-Qurʾān on a masjid's own marketing site is worse than either
+  alternative, and no amount of prompting fixes it — the model has no text to
+  be faithful to. **Second, adab, which is a different question from the music
+  ruling and must not be confused with it:** recitation is not music and
+  carries none of that prohibition, but there is a widely-held position —
+  strongest in exactly the Deobandi and Hanafi constituency this sells into —
+  that the Qurʾān should not play as background a person is not actively
+  listening to (Qurʾān 7:204). Scroll-scrubbing sharpens it: the level would be
+  tied to a mouse wheel. **Third, real recitation means real children**, which
+  needs a recording, a masjid's written permission, and a safeguarding
+  judgement — see content rule 5. If the founder ever wants that, it is a
+  supplied file, never a generated one.
+  The alphabet sidesteps all three: it is not Qurʾānic text, so the adab
+  question does not arise, and simple repeated syllables are the one thing the
+  model does convincingly.
+
+  **Picking the take was measured, not guessed.** Four were generated; three
+  came back as flat washes with their 2–8 Hz speech-rate modulation 11–13 dB
+  below the fourth, which is the model's standing failure mode on this prompt —
+  asked for unison repetition, it averages everything into a murmur. The take
+  used has speech-rate rhythm at −0.5 dB and a call-and-response cycle at
+  0.36 Hz, about one exchange every 2.8 seconds.
+  **Its crossfade is 4.0 s, and the length is load-bearing.** On speech, the
+  step across the loop turn swings from +9.5 dB to −1.9 dB depending on the
+  fade length, because the overlap either lands phrase-on-phrase or
+  phrase-on-gap. 4.0 s lands it at +0.6 dB. Do not change the fade without
+  re-measuring the seam — on noise it does not matter, here it does.
+
   **Why no instrumental "Islamic tune".** It was considered and argued against:
   a large share of UK mosque committees, Deobandi and Hanafi especially, and
   Bolton particularly, hold instrumental music impermissible, so a nashīd bed
-  would cost the sale with exactly the visitor the site is for. Room tone
-  offends nobody. The madrasah layer is deliberately an indistinct murmur
-  through a closed door with **no intelligible words**, so that nothing can be
-  mistaken for recitation used as scroll-driven background. Keep both of those
-  constraints on any replacement.
+  would cost the sale with exactly the visitor the site is for. That argument is
+  about *music*, and it never applied to recitation; see the paragraph above for
+  the separate reasons recitation is not used either.
 
   **Generated, measured, and not listened to.** The files are ElevenLabs
   text-to-sound, except the prayer-hall tone, which is **synthesised shaped

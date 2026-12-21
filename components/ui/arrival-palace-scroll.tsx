@@ -355,6 +355,9 @@ const SOUND = {
   hall: `${BASE}/audio/hall.mp3`,
   courtyard: `${BASE}/audio/courtyard.mp3`,
   ablution: `${BASE}/audio/ablution.mp3`,
+  /* Children chanting the qāʿidah -- alif, bā, tā -- after a teacher, heard
+     along a corridor. NOT recitation, and that is a decision rather than a
+     limitation: see the note on this in CLAUDE.md before replacing it. */
   madrasah: `${BASE}/audio/madrasah.mp3`,
   town: `${BASE}/audio/town.mp3`,
 } as const;
