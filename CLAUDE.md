@@ -782,6 +782,18 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   **The lesson: for a bed, measure the hiss band (2–8 kHz against 400 Hz–2 kHz),
   not just the loudness.** Every other layer in this rig passes it already.
 
+  **THE MADRASAH IS THE LAYER THE OPENING IS BUILT AROUND**, changed
+  21 December 2026 at the founder's request: it comes up on the approach and
+  it stays. It used to enter at film second 2.2 — four fifths of the way to
+  the gate — so a visitor was already under the arch before a single child was
+  audible, and at `TIP` 0.3 it was audible only if you knew to listen. It now
+  starts under the opening line, is near its ceiling by the gate at 2.85s, and
+  holds to the end at 0.48. The reasoning is not decorative: joining the
+  madrasah to the congregation is the one claim content rule 2 says is
+  actually defensible, so the madrasah should be the one sound that does not
+  fade. Measured across the scroll: 0.11 at the top, 0.36 on the approach,
+  0.48 at the gate, holding 0.42–0.45 after.
+
   **Why no instrumental "Islamic tune".** It was considered and argued against:
   a large share of UK mosque committees, Deobandi and Hanafi especially, and
   Bolton particularly, hold instrumental music impermissible, so a nashīd bed

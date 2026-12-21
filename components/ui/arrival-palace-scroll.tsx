@@ -372,13 +372,17 @@ const GATE_TIME = 2.8;
     which is only safe because every file was matched to the loudness of the
     one it replaced.
 
-    THE HALL IS THE ONE THAT MOVED, 0.75 -> 0.62, because it hissed. Not an
+    TWO HAVE MOVED. The madrasah went 0.3 -> 0.48 when it became the layer the
+    opening is built around rather than a texture under the fountain: at 0.3 it
+    was audible only if you knew to listen for it.
+
+    THE HALL WENT 0.75 -> 0.62, because it hissed. Not an
     arbitrary trim: the palace `room` it replaced was an interior with events
     in it, and a listener's ear latches onto events rather than onto the bed,
     so 0.75 was tuned for a track that could carry it. A flat synthesised bed
     at the same ceiling cannot. The timbre was fixed in the same change -- see
     the note on SOUND -- and this is the margin on top of it. */
-const TIP = { courtyard: 0.9, ablution: 0.45, madrasah: 0.3, hall: 0.62, town: 0.32 } as const;
+const TIP = { courtyard: 0.9, ablution: 0.45, madrasah: 0.48, hall: 0.62, town: 0.32 } as const;
 
 type Track = keyof typeof SOUND;
 type Mix = Record<Track, number> & { muffled: number };
@@ -578,9 +582,17 @@ const KLANG = {
     [4.4, 0.45],
     [7.9, 0.35],
   ],
+  /* THE MADRASAH IS THE ONE YOU ARE MEANT TO NOTICE, and it arrives on the
+     approach rather than in the courtyard. It used to enter at 2.2s, which is
+     four fifths of the way to the gate, so you were already under the arch
+     before any child was audible. It now starts under the opening line, is
+     well up by the time the camera is at the gate at 2.85s, and holds from
+     5.25s to the end -- the thing the site is actually selling is the one
+     sound that does not fade. Film seconds, so read it against TRAVEL. */
   madrasah: [
-    [2.2, 0],
-    [4, 0.8],
+    [0.6, 0.22],
+    [1.15, 0.4],
+    [2.85, 0.78],
     [5.25, 1],
   ],
   hall: [
