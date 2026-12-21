@@ -337,7 +337,20 @@ const driveOn = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * (1.6 - 0.6 * t));
 
    EACH FILE WAS LOUDNESS-MATCHED to the palace track it replaces (-21 to
    -27 LUFS), because TIP and KLANG were tuned against those levels. Replacing
-   one without matching its loudness will silently unbalance the whole mix. */
+   one without matching its loudness will silently unbalance the whole mix.
+
+   THE HALL BED WAS DARKENED ON 21 DECEMBER, hours after it shipped, because
+   it hissed. The first take put 2-8 kHz only 0.8 dB below the 400 Hz-2 kHz
+   body -- the brightest thing in the mix, where the palace room it replaced
+   sat 4.2 dB down and the courtyard 15 dB down -- and bright flat noise on
+   the one layer that bypasses the lowpass is heard as tape hiss, not as a
+   room. Two 2-pole lowpasses at 2.5 kHz took it to 7.8 dB down, which is
+   physically right as well as quieter: carpet absorbs more the higher you
+   go. A slow 1.5 dB drift was added at the same time, because static noise
+   is the other half of why a bed reads as a generator rather than a space.
+   The net at the ear is 5 dB less in the hiss band and 2 dB more body.
+   If it is ever rebuilt, keep both: darkening alone still leaves it static,
+   and drifting alone still leaves it bright. */
 const SOUND = {
   hall: `${BASE}/audio/hall.mp3`,
   courtyard: `${BASE}/audio/courtyard.mp3`,
@@ -355,10 +368,17 @@ const ARCH = `${BASE}/audio/arch.mp3`;
 /** The film second the camera enters the arch. The air takes a second and a
     half to swell, so it peaks while the stone is on both sides. */
 const GATE_TIME = 2.8;
-/** How loud each loop may get at most. Carried over unchanged from the palace
-    rig, which is only safe because every file was matched to the loudness of
-    the one it replaced. */
-const TIP = { courtyard: 0.9, ablution: 0.45, madrasah: 0.3, hall: 0.75, town: 0.32 } as const;
+/** How loud each loop may get at most. Four are the palace rig's own ceilings,
+    which is only safe because every file was matched to the loudness of the
+    one it replaced.
+
+    THE HALL IS THE ONE THAT MOVED, 0.75 -> 0.62, because it hissed. Not an
+    arbitrary trim: the palace `room` it replaced was an interior with events
+    in it, and a listener's ear latches onto events rather than onto the bed,
+    so 0.75 was tuned for a track that could carry it. A flat synthesised bed
+    at the same ceiling cannot. The timbre was fixed in the same change -- see
+    the note on SOUND -- and this is the margin on top of it. */
+const TIP = { courtyard: 0.9, ablution: 0.45, madrasah: 0.3, hall: 0.62, town: 0.32 } as const;
 
 type Track = keyof typeof SOUND;
 type Mix = Record<Track, number> & { muffled: number };

@@ -763,6 +763,25 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   against those levels, so dropping in a replacement without matching its
   loudness unbalances the whole mix and nothing will tell you.
 
+  **The hall bed hissed on the first take, and was fixed hours later.** Worth
+  reading before building any flat bed for this rig, because loudness matching
+  alone did not catch it. The first prayer-hall tone put its 2–8 kHz only
+  **0.8 dB** below its own 400 Hz–2 kHz body — the brightest thing in the mix,
+  where the palace `room` it replaced sat 4.2 dB down and the courtyard 15 dB
+  down. Bright flat noise on the one layer that bypasses the lowpass is heard
+  as tape hiss, not as a room, and no loudness measurement says so.
+  Three things together fixed it, and a rebuild needs all three: two 2-pole
+  lowpasses at 2.5 kHz took the hiss band to **7.8 dB** down, which is
+  physically right as well as quieter (carpet absorbs more the higher you go);
+  a slow ±1.5 dB drift was added, because static noise is the other half of
+  why a bed reads as a generator rather than a space; and `TIP.hall` came down
+  **0.75 → 0.62**. That last one is not an arbitrary trim — 0.75 was tuned for
+  a track with events in it, which a listener's ear latches onto instead of
+  the bed, and a flat bed cannot carry the same ceiling. Net at the ear: 5 dB
+  less in the hiss band, 2 dB more body.
+  **The lesson: for a bed, measure the hiss band (2–8 kHz against 400 Hz–2 kHz),
+  not just the loudness.** Every other layer in this rig passes it already.
+
   **Why no instrumental "Islamic tune".** It was considered and argued against:
   a large share of UK mosque committees, Deobandi and Hanafi especially, and
   Bolton particularly, hold instrumental music impermissible, so a nashīd bed
@@ -780,8 +799,8 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   checked for 1/3-octave spectral flatness (0.14–0.54, against 0.23–0.53 for
   the tracks they replace), for how much survives a phone speaker (−0.3 to
   −2.7 dB through a 600 Hz high-pass, where the first attempt lost up to
-  11.5 dB), and for a continuous loop turn (within 1.3 dB across the wrap,
-  crossfaded). **Nobody has heard them.** They were verified by measurement
+  11.5 dB), for the hiss band above, and for a continuous loop turn (within
+  1.3 dB across the wrap, crossfaded). **Nobody has heard them.** They were verified by measurement
   and in a browser — eight fetches, eight decodes, five loops running, the
   gate firing on cue, no CSP violation — which is not the same as a listen.
   Play the opening once with headphones before taking the mix as finished.
