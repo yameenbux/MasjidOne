@@ -7,72 +7,86 @@
    Paper, bottle green and brass, expressed as HSL triples.
    --------------------------------------------------------------- */
 @layer base {
+  /* The same values in all three blocks. The site is one surface now: a
+     near-black ground with ivory type and a single gold accent, which is the
+     arrival section's own palette carried out across every page. There is
+     nothing left to toggle between, so the toggle is gone from the header --
+     see components/site-sections.tsx. The blocks are kept rather than
+     collapsed because the house rule is that all three stay in sync, and a
+     future light variant has to be written into all three or it will break
+     in one of them. */
   :root {
-    --background: 47 27% 94%;      /* paper      */
-    --foreground: 154 28% 10%;     /* ink        */
-    --card: 47 27% 94%;
-    --card-foreground: 154 28% 10%;
-    --popover: 47 27% 94%;
-    --popover-foreground: 154 28% 10%;
-    --primary: 162 56% 11%;        /* board      */
-    --primary-foreground: 47 27% 94%;
-    --secondary: 40 41% 58%;       /* board brass*/
-    --secondary-foreground: 162 56% 11%;
-    --muted: 46 24% 89%;
-    --muted-foreground: 152 10% 34%;
-    --accent: 38 47% 38%;          /* brass      */
-    --accent-foreground: 47 27% 94%;
-    --destructive: 0 62% 46%;
-    --destructive-foreground: 47 27% 94%;
-    --border: 46 17% 80%;
-    --input: 46 17% 80%;
-    --ring: 38 47% 38%;
+    --background: 30 5% 8%;        /* base       */
+    --foreground: 35 44% 92%;      /* ivory      */
+    --card: 40 6% 11%;
+    --card-foreground: 35 44% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 35 44% 92%;
+    --primary: 37 47% 60%;         /* gold leads */
+    --primary-foreground: 30 5% 8%;
+    --secondary: 40 6% 11%;
+    --secondary-foreground: 37 47% 60%;
+    --muted: 40 6% 11%;
+    --muted-foreground: 37 8% 58%;
+    --accent: 37 47% 60%;
+    --accent-foreground: 30 5% 8%;
+    --destructive: 0 62% 56%;
+    --destructive-foreground: 35 44% 92%;
+    --border: 38 7% 22%;
+    --input: 38 7% 22%;
+    --ring: 37 47% 60%;
     --radius: 0.5rem;
-    --font-archivo: "Archivo";
-    --font-newsreader: "Newsreader";
+    --font-sans: "Albert Sans";
+    --font-serif: "Instrument Serif";
   }
   .dark, :root[data-theme="dark"] {
-    --background: 171 45% 6%;
-    --foreground: 45 27% 88%;
-    --card: 158 44% 10%;
-    --card-foreground: 45 27% 88%;
-    --popover: 158 44% 10%;
-    --popover-foreground: 45 27% 88%;
-    --primary: 38 48% 60%;         /* brass leads in the dark */
-    --primary-foreground: 171 45% 6%;
-    --secondary: 158 44% 10%;
-    --secondary-foreground: 38 48% 60%;
-    --muted: 162 40% 8%;
-    --muted-foreground: 150 9% 61%;
-    --accent: 38 48% 60%;
-    --accent-foreground: 171 45% 6%;
+    --background: 30 5% 8%;        /* base       */
+    --foreground: 35 44% 92%;      /* ivory      */
+    --card: 40 6% 11%;
+    --card-foreground: 35 44% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 35 44% 92%;
+    --primary: 37 47% 60%;         /* gold leads */
+    --primary-foreground: 30 5% 8%;
+    --secondary: 40 6% 11%;
+    --secondary-foreground: 37 47% 60%;
+    --muted: 40 6% 11%;
+    --muted-foreground: 37 8% 58%;
+    --accent: 37 47% 60%;
+    --accent-foreground: 30 5% 8%;
     --destructive: 0 62% 56%;
-    --destructive-foreground: 45 27% 88%;
-    --border: 157 27% 15%;
-    --input: 157 27% 15%;
-    --ring: 38 48% 60%;
+    --destructive-foreground: 35 44% 92%;
+    --border: 38 7% 22%;
+    --input: 38 7% 22%;
+    --ring: 37 47% 60%;
+    --radius: 0.5rem;
+    --font-sans: "Albert Sans";
+    --font-serif: "Instrument Serif";
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --background: 171 45% 6%;
-      --foreground: 45 27% 88%;
-      --card: 158 44% 10%;
-      --card-foreground: 45 27% 88%;
-      --popover: 158 44% 10%;
-      --popover-foreground: 45 27% 88%;
-      --primary: 38 48% 60%;
-      --primary-foreground: 171 45% 6%;
-      --secondary: 158 44% 10%;
-      --secondary-foreground: 38 48% 60%;
-      --muted: 162 40% 8%;
-      --muted-foreground: 150 9% 61%;
-      --accent: 38 48% 60%;
-      --accent-foreground: 171 45% 6%;
-      --destructive: 0 62% 56%;
-      --destructive-foreground: 45 27% 88%;
-      --border: 157 27% 15%;
-      --input: 157 27% 15%;
-      --ring: 38 48% 60%;
+    --background: 30 5% 8%;        /* base       */
+    --foreground: 35 44% 92%;      /* ivory      */
+    --card: 40 6% 11%;
+    --card-foreground: 35 44% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 35 44% 92%;
+    --primary: 37 47% 60%;         /* gold leads */
+    --primary-foreground: 30 5% 8%;
+    --secondary: 40 6% 11%;
+    --secondary-foreground: 37 47% 60%;
+    --muted: 40 6% 11%;
+    --muted-foreground: 37 8% 58%;
+    --accent: 37 47% 60%;
+    --accent-foreground: 30 5% 8%;
+    --destructive: 0 62% 56%;
+    --destructive-foreground: 35 44% 92%;
+    --border: 38 7% 22%;
+    --input: 38 7% 22%;
+    --ring: 37 47% 60%;
+    --radius: 0.5rem;
+    --font-sans: "Albert Sans";
+    --font-serif: "Instrument Serif";
     }
   }
 }
@@ -86,65 +100,104 @@
    :root  /  @media (prefers-color-scheme: dark)  /  [data-theme="dark"]
    ============================================================ */
 :root{
-  --paper:#F3F1EA; --paper-2:#EAE7DD;
+  --paper:#141312; --paper-2:#1D1C1A;
   /* THE ONE SURFACE THAT MUST NOT FOLLOW THE THEME. A QR code has to be dark
-     on light to scan, so a plate that goes dark in dark mode produces a code
-     no camera can read. It is declared in all three theme blocks with the same
-     value rather than hardcoded at the rule, so it is still a token and still
-     greppable — the rule about hex literals is about findability, and a value
-     that is deliberately constant is not an exception to it. */
+     on light to scan, so a plate that goes dark produces a code no camera can
+     read. Declared in all three blocks with the same value rather than
+     hardcoded at the rule: the hex-literal rule is about findability, and a
+     value that is deliberately constant is not an exception to it. */
   --qr-plate:#FFFFFF;
-  --board:#0C2A21; --board-ink:#EDE9DD;
-  --board-rule:#2C4C40; --board-ink-2:#93A69B; --board-brass:#C0A46A;
-  /* Darkened twice, both times to clear AA for normal text. #8E6D33 measured
-     4.24:1 on --paper; #886831 fixed that but still read 4.17:1 on --paper-2,
-     which is the surface the module cards use. #7D5F2D clears both: 5.17:1 on
-     --paper and 4.79:1 on --paper-2. */
-  --brass:#7D5F2D; --brass-2:#C0A46A;
-  --ink:#12201A; --ink-2:#4E5F57;
-  --rule:#D5D1C4; --rule-2:#B4AE9D;
-  --cta-bg:#0C2A21; --cta-fg:#F3F1EA;
-  /* Scrim under a caption sitting on a screenshot. Theme-invariant on purpose:
-     it darkens photography, not the page, so it does not flip with the theme. */
-  /* .72 left the brass tag at 4.06:1 over the lightest capture, under AA for
-     normal text. .80 puts it at 5.4:1 and the caption at 10.7:1. */
+  /* The board was a bottle green prayer-time board. It is now the raised
+     surface of the same near-black ground, because the page itself is dark
+     and a green panel on it would be the only green left on the site. */
+  --board:#1D1C1A; --board-ink:#F3EBE0;
+  --board-rule:#38352F; --board-ink-2:#9C958A; --board-brass:#C9A468;
+  /* One gold, light and dark alike. Measured on --paper: 8.1:1, so it clears
+     AA for normal text with room to spare -- the old brass had to be darkened
+     twice to clear 4.5:1 on paper, and that pressure is gone now the ground
+     is dark. --brass-2 is the dimmer cut, for a rule or a hover. */
+  --brass:#C9A468; --brass-2:#A8884F;
+  /* Ivory at 15.9:1 and the soft ivory at 6.4:1, both on --paper. */
+  --ink:#F3EBE0; --ink-2:#9C958A;
+  --rule:#2A2825; --rule-2:#3C3934;
+  --cta-bg:#C9A468; --cta-fg:#141312;
+  /* Scrim under a caption sitting on a screenshot. Theme-invariant on
+     purpose: it darkens photography, not the page. */
   --shade-1:rgb(0 0 0 / .80); --shade-2:rgb(0 0 0 / .52);
-  /* Spinning-border CTA. Existing palette values only. */
-  --beam:#C0A46A; --beam-rim:#2C4C40; --beam-sheen:#2C4C40;
-  /* Static connector in the modules diagram. It has to carry the diagram's
-     meaning on its own for anyone with prefers-reduced-motion, so it is a
-     step stronger than --rule-2. */
-  --beam-line:#857F6E;
-  --btn-fill:#C0A46A; --btn-fill-fg:#0C2A21;
-  color-scheme:light;
+  --beam:#C9A468; --beam-rim:#3C3934; --beam-sheen:#F3EBE0;
+  /* Static connector in the modules diagram. It carries the diagram's meaning
+     on its own for anyone with prefers-reduced-motion, so it is a step
+     stronger than --rule-2. */
+  --beam-line:#6B655B;
+  --btn-fill:#C9A468; --btn-fill-fg:#141312;
+  color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#081513; --paper-2:#0D1E19;
-    --qr-plate:#FFFFFF;          /* unchanged on purpose — see :root */
-    --board:#0E241C; --board-ink:#E7E3D7;
-    --board-rule:#2A4A3C; --board-ink-2:#8DA096; --board-brass:#C9A567;
-    --brass:#C9A567; --brass-2:#8C7240;
-    --ink:#E9E5D9; --ink-2:#92A49B;
-    --rule:#1D322A; --rule-2:#2B4438;
-    --cta-bg:#C9A567; --cta-fg:#081513;
-    --beam:#E7E3D7; --beam-rim:#8C7240; --beam-sheen:#E7E3D7;
-    --beam-line:#4A7563;
-    --btn-fill:#0E241C; --btn-fill-fg:#C9A567;
-    color-scheme:dark;
+  --paper:#141312; --paper-2:#1D1C1A;
+  /* THE ONE SURFACE THAT MUST NOT FOLLOW THE THEME. A QR code has to be dark
+     on light to scan, so a plate that goes dark produces a code no camera can
+     read. Declared in all three blocks with the same value rather than
+     hardcoded at the rule: the hex-literal rule is about findability, and a
+     value that is deliberately constant is not an exception to it. */
+  --qr-plate:#FFFFFF;
+  /* The board was a bottle green prayer-time board. It is now the raised
+     surface of the same near-black ground, because the page itself is dark
+     and a green panel on it would be the only green left on the site. */
+  --board:#1D1C1A; --board-ink:#F3EBE0;
+  --board-rule:#38352F; --board-ink-2:#9C958A; --board-brass:#C9A468;
+  /* One gold, light and dark alike. Measured on --paper: 8.1:1, so it clears
+     AA for normal text with room to spare -- the old brass had to be darkened
+     twice to clear 4.5:1 on paper, and that pressure is gone now the ground
+     is dark. --brass-2 is the dimmer cut, for a rule or a hover. */
+  --brass:#C9A468; --brass-2:#A8884F;
+  /* Ivory at 15.9:1 and the soft ivory at 6.4:1, both on --paper. */
+  --ink:#F3EBE0; --ink-2:#9C958A;
+  --rule:#2A2825; --rule-2:#3C3934;
+  --cta-bg:#C9A468; --cta-fg:#141312;
+  /* Scrim under a caption sitting on a screenshot. Theme-invariant on
+     purpose: it darkens photography, not the page. */
+  --shade-1:rgb(0 0 0 / .80); --shade-2:rgb(0 0 0 / .52);
+  --beam:#C9A468; --beam-rim:#3C3934; --beam-sheen:#F3EBE0;
+  /* Static connector in the modules diagram. It carries the diagram's meaning
+     on its own for anyone with prefers-reduced-motion, so it is a step
+     stronger than --rule-2. */
+  --beam-line:#6B655B;
+  --btn-fill:#C9A468; --btn-fill-fg:#141312;
+  color-scheme:dark;
   }
 }
 :root[data-theme="dark"],.dark{
-  --paper:#081513; --paper-2:#0D1E19;
-  --qr-plate:#FFFFFF;            /* unchanged on purpose — see :root */
-  --board:#0E241C; --board-ink:#E7E3D7;
-  --board-rule:#2A4A3C; --board-ink-2:#8DA096; --board-brass:#C9A567;
-  --brass:#C9A567; --brass-2:#8C7240;
-  --ink:#E9E5D9; --ink-2:#92A49B;
-  --rule:#1D322A; --rule-2:#2B4438;
-  --cta-bg:#C9A567; --cta-fg:#081513;
-  --beam-line:#4A7563;
-  --btn-fill:#0E241C; --btn-fill-fg:#C9A567;
+  --paper:#141312; --paper-2:#1D1C1A;
+  /* THE ONE SURFACE THAT MUST NOT FOLLOW THE THEME. A QR code has to be dark
+     on light to scan, so a plate that goes dark produces a code no camera can
+     read. Declared in all three blocks with the same value rather than
+     hardcoded at the rule: the hex-literal rule is about findability, and a
+     value that is deliberately constant is not an exception to it. */
+  --qr-plate:#FFFFFF;
+  /* The board was a bottle green prayer-time board. It is now the raised
+     surface of the same near-black ground, because the page itself is dark
+     and a green panel on it would be the only green left on the site. */
+  --board:#1D1C1A; --board-ink:#F3EBE0;
+  --board-rule:#38352F; --board-ink-2:#9C958A; --board-brass:#C9A468;
+  /* One gold, light and dark alike. Measured on --paper: 8.1:1, so it clears
+     AA for normal text with room to spare -- the old brass had to be darkened
+     twice to clear 4.5:1 on paper, and that pressure is gone now the ground
+     is dark. --brass-2 is the dimmer cut, for a rule or a hover. */
+  --brass:#C9A468; --brass-2:#A8884F;
+  /* Ivory at 15.9:1 and the soft ivory at 6.4:1, both on --paper. */
+  --ink:#F3EBE0; --ink-2:#9C958A;
+  --rule:#2A2825; --rule-2:#3C3934;
+  --cta-bg:#C9A468; --cta-fg:#141312;
+  /* Scrim under a caption sitting on a screenshot. Theme-invariant on
+     purpose: it darkens photography, not the page. */
+  --shade-1:rgb(0 0 0 / .80); --shade-2:rgb(0 0 0 / .52);
+  --beam:#C9A468; --beam-rim:#3C3934; --beam-sheen:#F3EBE0;
+  /* Static connector in the modules diagram. It carries the diagram's meaning
+     on its own for anyone with prefers-reduced-motion, so it is a step
+     stronger than --rule-2. */
+  --beam-line:#6B655B;
+  --btn-fill:#C9A468; --btn-fill-fg:#141312;
   color-scheme:dark;
 }
 
@@ -167,13 +220,42 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ONE GRAIN LAYER FOR THE WHOLE PAGE. The arrival section used to carry its
+   own, pinned inside itself, and it stopped dead where that section ended:
+   measured at the seam, the ground above read 20.3 mean with variance and the
+   ground below exactly 19.00 flat, and the eye finds that edge across the full
+   width even though no pixel steps. The section's own note says the grain has
+   to "run on across the handover without a seam", so this is that intent
+   carried out rather than a departure from it.
+
+   The tile is still drawn once in components/ui/arrival-palace-scroll.tsx,
+   because it has to know the screen: 256 grains shown 256 / density CSS pixels
+   wide puts one grain on one device pixel. That effect now writes --grain and
+   --grain-size here instead of styling its own element. Until it has run the
+   variables are unset and this layer draws nothing, which is also what happens
+   with JavaScript off -- the page is simply ungrained, never broken.
+
+   Fixed rather than absolute, so it does not scroll against the page; above
+   everything, because that is what grain is; and pointer-events none, so it
+   never takes a click. */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  pointer-events:none;
+  background-image:var(--grain);
+  background-repeat:repeat;
+  background-size:var(--grain-size);
+  image-rendering:pixelated;
+}
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--font-archivo),system-ui,sans-serif; font-size:var(--t-body);
+  font-family:var(--font-sans),system-ui,sans-serif; font-size:var(--t-body);
   font-variation-settings:"wdth" 100; line-height:1.55;
   overflow-x:hidden; -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:var(--font-newsreader),Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.015em;margin:0}
+h1,h2,h3{font-family:var(--font-serif),Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.015em;margin:0}
 h1{font-size:var(--t-display)}
 h2{font-size:var(--t-h2)}
 h3{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.005em}
@@ -292,7 +374,7 @@ ul{margin:0;padding:0;list-style:none}
    on the board without a second copy of the file. */
 .brand__mark{height:1.5em;width:auto;flex:0 0 auto;color:var(--brass)}
 .ftr .brand__mark{color:var(--board-brass)}
-.brand i{font-family:var(--font-newsreader),Georgia,serif;font-style:italic;font-weight:400;color:var(--brass);font-size:1.2em}
+.brand i{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;color:var(--brass);font-size:1.2em}
 .nav{display:none;gap:var(--s3);margin-left:auto;font-size:var(--t-small);color:var(--ink-2)}
 .nav a{text-decoration:none;transition:color .2s ease}
 .nav a:hover{color:var(--brass)}
@@ -348,7 +430,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 html:not(.js) .stack__scrim{display:none}
 .stack__h1{
-  font-family:var(--font-newsreader),Georgia,serif;font-weight:400;
+  font-family:var(--font-serif),Georgia,serif;font-weight:400;
   font-size:clamp(1.9rem,5vw,4rem);line-height:1.04;letter-spacing:-.02em;
   margin:0;max-width:18ch;text-wrap:balance;color:var(--ink);
 }
@@ -539,7 +621,7 @@ html:not(.js) .stack__hint{display:none}
   font-variation-settings:"wdth" 82,"wght" 600;color:var(--ink-2);
 }
 .bento__h{margin:0;font-size:var(--t-h3);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-.bento__h--sm{font-family:var(--font-archivo),sans-serif;font-size:var(--t-body);
+.bento__h--sm{font-family:var(--font-sans),sans-serif;font-size:var(--t-body);
   font-variation-settings:"wght" 600;line-height:1.35;letter-spacing:-.005em}
 .bento__p{margin:0;color:var(--ink-2);font-size:var(--t-small);line-height:1.6}
 .bento__list{
@@ -582,9 +664,9 @@ html:not(.js) .stack__hint{display:none}
 }
 
 .join__quote{margin:0}
-.join__quote p{max-width:44rem;font-family:var(--font-newsreader),Georgia,serif;font-style:italic;font-weight:300;
+.join__quote p{max-width:44rem;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:300;
   font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.28;letter-spacing:-.01em;margin:0}
-.join__quote cite{display:block;margin-top:var(--s2);font-family:var(--font-archivo),sans-serif;
+.join__quote cite{display:block;margin-top:var(--s2);font-family:var(--font-sans),sans-serif;
   font-style:normal;font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;
   font-variation-settings:"wdth" 82,"wght" 600;color:var(--ink-2)}
 
@@ -611,7 +693,7 @@ html:not(.js) .stack__hint{display:none}
   font-variation-settings:"wdth" 82,"wght" 600;color:var(--ink-2)}
 .cmp__head{padding:var(--s3) var(--s2);vertical-align:bottom;font-weight:400;width:23.33%}
 .cmp__name{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;
-  font-family:var(--font-newsreader),Georgia,serif;font-size:var(--t-h3);
+  font-family:var(--font-serif),Georgia,serif;font-size:var(--t-h3);
   line-height:1.25;letter-spacing:-.005em}
 .cmp__summary{display:block;margin-top:var(--s1);font-size:var(--t-small);
   line-height:1.5;color:var(--ink-2);max-width:16rem}
@@ -715,7 +797,7 @@ html:not(.js) .stack__hint{display:none}
    inside a circle of known diameter. On --t-h2 it kept growing with the
    viewport and overflowed the hub at 1280 and up (184px of text in a 176px
    circle). The header wordmark is sized the same way, for the same reason. */
-.dgm__mark{font-family:var(--font-newsreader),Georgia,serif;font-size:2.25rem;
+.dgm__mark{font-family:var(--font-serif),Georgia,serif;font-size:2.25rem;
   letter-spacing:-.015em;line-height:1;white-space:nowrap}
 .dgm__mark i{font-style:italic;color:var(--board-brass)}
 .dgm__hubsub{font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;
@@ -732,7 +814,7 @@ html:not(.js) .stack__hint{display:none}
 .mod p{margin:0;color:var(--ink-2);max-width:42rem}
 .tag{
   font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;
-  font-variation-settings:"wdth" 82,"wght" 600;font-family:var(--font-archivo),sans-serif;
+  font-variation-settings:"wdth" 82,"wght" 600;font-family:var(--font-sans),sans-serif;
   padding:.25em .6em;border:var(--hair) solid currentColor;white-space:nowrap;line-height:1.4;
 }
 .tag--live{color:var(--brass)}
@@ -873,7 +955,7 @@ html:not(.js) .stack__hint{display:none}
   margin-top:var(--s2);border-top:var(--hair) solid var(--board-rule);
   padding-top:var(--s3)}
 .ftr__wordmark span{
-  display:block;font-family:var(--font-newsreader),Georgia,serif;font-weight:400;
+  display:block;font-family:var(--font-serif),Georgia,serif;font-weight:400;
   font-size:clamp(2.6rem,16.5vw,10rem);letter-spacing:-.035em;white-space:nowrap;
   background-image:linear-gradient(to bottom,var(--board-rule),var(--board));
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -2136,7 +2218,7 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   max-width:42rem;
 }
 .cform__donehead{
-  margin:0 0 var(--s1); font-family:var(--font-newsreader),Georgia,serif;
+  margin:0 0 var(--s1); font-family:var(--font-serif),Georgia,serif;
   font-size:clamp(1.25rem,3vw,1.6rem); color:var(--ink);
 }
 .cform__done p{color:var(--ink-2); line-height:1.7}
@@ -2155,7 +2237,7 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 }
 .cform__asidehead{
   margin:var(--s3) 0 var(--s2); color:var(--ink-2);
-  font-family:var(--font-archivo),sans-serif; font-weight:600;
+  font-family:var(--font-sans),sans-serif; font-weight:600;
   font-size:var(--t-label); letter-spacing:.14em; text-transform:uppercase;
 }
 .cform__aside > .cform__asidehead:first-child{margin-top:0}
@@ -2738,7 +2820,7 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 
 .dpush__h{
   margin:var(--s3) 0 var(--s2); color:var(--ink-2);
-  font-family:var(--font-archivo),sans-serif; font-weight:600;
+  font-family:var(--font-sans),sans-serif; font-weight:600;
   font-size:var(--t-label); letter-spacing:.14em; text-transform:uppercase;
 }
 .dpush__list{margin:0; padding:0; list-style:none}

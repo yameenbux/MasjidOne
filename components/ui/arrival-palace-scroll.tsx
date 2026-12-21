@@ -1406,8 +1406,14 @@ export function ArrivalPalaceScroll() {
     const tile = grainTile();
     if (!tile) return;
     const side = GRAIN.tile / (window.devicePixelRatio || 1);
-    el.style.backgroundImage = `url(${tile})`;
-    el.style.backgroundSize = `${side}px ${side}px`;
+    /* Handed to the page's own layer rather than painted here. This element
+       stays where it is so the section's structure is unchanged, but one
+       grain for the whole document is what stops a seam forming where the
+       section ends -- see the note on body::after in app/globals.css. */
+    const root = document.documentElement;
+    root.style.setProperty("--grain", `url(${tile})`);
+    root.style.setProperty("--grain-size", `${side}px ${side}px`);
+    void el;
   }, []);
 
   useEffect(() => {

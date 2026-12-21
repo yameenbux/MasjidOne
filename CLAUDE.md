@@ -43,7 +43,8 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 | Path | What lives there |
 | --- | --- |
 | `app/globals.css` | shadcn tokens **and** the MasjidOne design system |
-| `app/page.tsx` | section composition |
+| `app/page.tsx` | section composition. **No `SiteHeader`**: the arrival section brings its own bar, so the home page has no sticky nav and no header CTA. The footer carries the navigation. |
+| `components/ui/arrival-palace-scroll.tsx` | the opening: a scroll-scrubbed film with the type cut to it. Adopted as supplied and kept to its design; carries its own `--aps-*` tokens |
 | `components/site-sections.tsx` | header, hero, join, modules, previews, trust, contact, footer |
 | `components/site-behaviour.tsx` | client-side behaviour for those sections |
 | `lib/security-policy.ts` | the Content Security Policy, derived from the constants above it |
@@ -62,7 +63,12 @@ anybody changing this repository, and all three break quietly rather than
 loudly, which is why they are rules rather than notes.
 
 1. **A new external origin must be added to `lib/security-policy.ts`, or the
-   browser will refuse it.** Not an error you will see in a build: a blocked
+   browser will refuse it.** There is now one: `MEDIA_CDN`, the mirror the
+   arrival section's film, poster and ambience come from, in `media-src`,
+   `img-src` and `connect-src`. It is the first third-party origin the site has
+   ever loaded from, and until December the only origins were Google Fonts and
+   Supabase. If that film is ever replaced with a self-hosted one, take the
+   origin back out in the same commit. Not an error you will see in a build: a blocked
    `fetch`, font or frame fails at runtime, in a console nobody has open. The
    policy is *derived* — `MASJID_SCREENS` feeds `frame-src`,
    `NEXT_PUBLIC_FORM_ENDPOINT` feeds `connect-src` and `form-action` — so adding
@@ -91,9 +97,11 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
 > **WHOSE DESIGN IS THIS?** Ask it before styling anything, because the answer
 > is not always MasjidOne's.
 >
-> The palette below — bottle green, paper, brass, Newsreader — is **MasjidOne's
-> own**, and belongs on MasjidOne's own surfaces: this marketing site, the
-> demonstration under `/demo/`, and the live support console at `/admin/`.
+> The palette below — near-black, ivory, gold, Instrument Serif, and the bottle
+> green and paper it replaced in December 2026 — is **MasjidOne's own**, and
+> belongs on MasjidOne's own surfaces: this marketing site, the demonstration
+> under `/demo/`, and the live support console at `/admin/`. All three were
+> rethemed together, which is why the demo's sign-in is now near-black too.
 >
 > **A masjid's surfaces carry the masjid's design, not ours.** The founding
 > masjid's portal is plum (`#3C0B2A`) and gold (`#C6A24C`) set in Fraunces, and that is correct
@@ -156,34 +164,66 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
 > If you find yourself designing a theming system, you have taken the wrong
 > turning that this paragraph exists to mark.
 
-- **Typography:** `Newsreader` (serif) for headings and pull quotes,
-  `Archivo` (sans) for everything else, loaded via `<link>` in `app/layout.tsx`.
-  Numbers in timetables and prices use `font-variant-numeric: tabular-nums`.
-- **Colour** is defined entirely through CSS custom properties. The palette is
-  a deep bottle green (`--board`), a paper off-white (`--paper`) and a brass
-  accent (`--brass`), derived from a UK mosque prayer-time board — which is
-  also why dividers are hairlines and prayer rows use a two-column
-  begins/jamāʿah rhythm. Keep that vernacular.
+- **THE PALETTE AND THE TYPE CHANGED ON 21 DECEMBER 2026.** The site was a
+  bottle green prayer-time board in `Newsreader` and `Archivo` on paper. It is
+  now the arrival section's own language, carried across every page: a
+  near-black ground, ivory type and a single gold accent, set in
+  `Instrument Serif` and `Albert Sans`. Anything below describing green, paper
+  or brass is describing what was here before December; this bullet is the
+  record of why, so nobody "restores" a palette that was deliberately replaced.
+  The prayer-board derivation is gone with it — the hairlines and the
+  begins/jamāʿah two-column rhythm remain in the markup because they are good,
+  not because a board is still being quoted.
+- **Typography:** `Instrument Serif` for headings, pull quotes and the
+  statement, in its italic cut for a headline and upright for a statement;
+  `Albert Sans` for everything else, including the tracked uppercase labels.
+  Both load via the one `<link>` in `app/layout.tsx`, alongside the two faces
+  the previous system used — `Newsreader` and `Archivo` are still fetched and
+  still referenced by the fallback chains, so do not remove them from that
+  stylesheet without grepping first. Numbers in timetables use
+  `font-variant-numeric: tabular-nums`.
+  **The CSS variables were renamed**: `--font-archivo` → `--font-sans`,
+  `--font-newsreader` → `--font-serif`, in `app/globals.css` and
+  `tailwind.config.ts`. The names are families-agnostic now, so the next change
+  of face is a value, not a rename.
+- **Colour** is still defined entirely through CSS custom properties, and that
+  is what made the change a one-file job: roughly 800 `var()` references across
+  the site picked it up at once. The ground is `--paper` (`#141312`), the
+  raised surface `--paper-2` (`#1D1C1A`), the type `--ink` (`#F3EBE0`) and
+  `--ink-2` (`#9C958A`), the accent `--brass` (`#C9A468`). `--board` is no
+  longer green: it is the raised near-black, because a green panel would be the
+  only green left on the site.
+  **Measured, not assumed:** ink 15.9:1, soft ink 6.4:1 and the gold 8.1:1, all
+  on `--paper`; every text node on twelve routes was checked against its own
+  computed background and clears AA. The old brass had to be darkened twice to
+  clear 4.5:1 on a light ground — that pressure is gone now the ground is dark.
 - **Two token systems, kept in agreement.** `app/globals.css` defines the raw
   MasjidOne tokens *and* the shadcn HSL tokens (`--background`, `--primary`,
   …) carrying the same palette. Change one, change the other, or the shadcn
-  components drift from the rest of the page. (The example used to be the
-  pricing block, deleted 27 November 2026; the accordion, switch and label
-  still read their tokens from the shadcn names, so the rule stands.)
-- **Theme blocks must stay in sync.** Any new token goes in all of: `:root`,
-  the `@media (prefers-color-scheme: dark)` block, and
-  `:root[data-theme="dark"], .dark`. Forgetting one silently breaks dark mode.
-  The theme toggle sets both `data-theme` and shadcn's `.dark` class.
+  components drift from the rest of the page.
+- **THERE IS NO LIGHT THEME, AND THE TOGGLE IS GONE.** All three theme blocks
+  carry the same values, so the control had nothing to switch between and was
+  removed from `SiteHeader`. The blocks are kept rather than collapsed, and the
+  sync rule still stands: any new token goes in all of `:root`, the
+  `@media (prefers-color-scheme: dark)` block, and
+  `:root[data-theme="dark"], .dark`. A light variant means writing it into all
+  three and restoring the button — the machinery in
+  `components/site-behaviour.tsx` is still there and simply finds no `#theme`.
 - Never hardcode a hex value in a rule or an SVG. Use `var(--token)`.
-  Two unavoidable exceptions: `<meta name="theme-color">` and the favicon and
-  app-icon files in `public/`, none of which can read a CSS variable. The
-  in-page mark is inlined as `components/ui/brand-mark.tsx` and draws in
-  `currentColor` precisely so it is not a third exception.
-- Left-aligned, generous whitespace, hairline rules. **There is no longer a
-  centred, card-based exception to this.** The pricing block was it, adopted
-  as supplied and quarantined to itself, and it went on 27 November 2026.
-  Do not revive that styling for something else on the strength of this
-  bullet having once allowed it.
+  Two unavoidable exceptions: `<meta name="theme-color">` (now `#141312`) and
+  the favicon and app-icon files in `public/`, none of which can read a CSS
+  variable. The in-page mark is inlined as `components/ui/brand-mark.tsx` and
+  draws in `currentColor` precisely so it is not a third exception.
+  **`components/ui/arrival-palace-scroll.tsx` is the one file that does not
+  follow this**, and deliberately: it was adopted as supplied, carries its own
+  `--aps-*` tokens, and the site palette above was derived *from* it. Keep its
+  tokens in step with the ones here rather than rewriting it.
+- **Centred, generous whitespace, hairline rules.** This reverses what stood
+  here before. The old system was left-aligned and said plainly that there was
+  no centred exception left; the arrival section is centred on a single axis,
+  the sections below it follow, and that is now the house style rather than a
+  deviation from it.
+
 
 ## What MasjidOne delivers — FIVE products, and this list is canonical
 

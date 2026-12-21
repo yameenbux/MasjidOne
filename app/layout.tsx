@@ -98,9 +98,9 @@ export const metadata: Metadata = {
     images: ["/social-card.png"],
   },
   other: {
-    // Matches --board. A meta tag cannot read a custom property, which is why
+    // Matches --paper. A meta tag cannot read a custom property, which is why
     // the design rules name this as one of the two hex exceptions.
-    "theme-color": "#0C2A21",
+    "theme-color": "#141312",
   },
 };
 
