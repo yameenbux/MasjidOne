@@ -5,7 +5,7 @@ import { openGraphFor } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Mosque prayer times and prayer hall screens",
   description:
-    "Prayer time displays for UK masajid. Your own jamāʿah times — not a calculation — on unlimited prayer hall screens, the congregation app and your website at once, changed in one place.",
+    "Prayer time displays for UK masajid. Your own jamāʿah times — not a calculation — on unlimited screens, the congregation app and your website at once.",
   alternates: { canonical: "/mosque-prayer-times-screens/" },
   openGraph: openGraphFor("/mosque-prayer-times-screens/"),
 };

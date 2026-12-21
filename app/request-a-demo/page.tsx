@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Request a demo",
   description:
-    "Book a walkthrough of MasjidOne for your masjid — the madrasah registers and fees, the congregation app and hall screens, on one system. Thirty minutes, no obligation.",
+    "Book a walkthrough of MasjidOne for your masjid — the madrasah registers and fees, the congregation app and hall screens, on one system. Thirty minutes.",
   alternates: { canonical: "/request-a-demo/" },
   openGraph: openGraphFor("/request-a-demo/"),
 };

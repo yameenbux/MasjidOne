@@ -17,10 +17,21 @@ import { CONTENT_SECURITY_POLICY } from "@/lib/security-policy";
  * both without reading like a keyword list, and keeps the brand on the end.
  *
  * The description is kept under about 155 characters because Google truncates
- * roughly there; the old one ran to 251 and lost its point mid-sentence. It
- * also listed "parent access" among the things the product does, which breaks
- * the house rule — parent access is in development, and a search result is a
- * commercial claim like any other.
+ * roughly there; the old one ran to 251 and lost its point mid-sentence.
+ *
+ * THE SAME LIMIT APPLIES TO EVERY PAGE, and on 21 December 2026 seven of them
+ * were over it — `/madrasah-software/` worst at 219, losing a third of itself
+ * mid-clause. They were cut from the tail rather than reworded, because the
+ * front of a description is the part that survives truncation: the head term
+ * stays first and the detail goes. If you add a page, measure it.
+ *
+ * A NOTE THAT USED TO STAND HERE WAS WRONG AND IS WORTH CORRECTING RATHER THAN
+ * DELETING. It said "parent access" had been removed from this description
+ * because parent access is in development. It is not, and was not: it is built
+ * and enforcing — see content rule 1 in CLAUDE.md, which records tagging it
+ * "In development" across eleven places as a months-long error, corrected on
+ * 1 October 2026. Keeping it out of this sentence is now purely a question of
+ * the 155 characters, not of whether the claim is true.
  */
 const TITLE = "Mosque and madrasah management software, UK — MasjidOne";
 const DESCRIPTION =

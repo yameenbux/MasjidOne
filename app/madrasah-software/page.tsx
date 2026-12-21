@@ -5,7 +5,7 @@ import { openGraphFor } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Madrasah software: registers, fees and families",
   description:
-    "Madrasah management software for UK mosques. Daily registers drafted, submitted and locked, fees charged per family with automatic reminders, and every teacher on their own login. Unlimited pupils, teachers and classes.",
+    "Madrasah management software for UK mosques. Daily registers drafted, submitted and locked, and fees charged per family with automatic reminders.",
   alternates: { canonical: "/madrasah-software/" },
   openGraph: openGraphFor("/madrasah-software/"),
 };

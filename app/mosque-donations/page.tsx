@@ -5,7 +5,7 @@ import { openGraphFor } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Mosque donations and Gift Aid at 0% commission",
   description:
-    "Take donations for your masjid with 0% commission, permanently. Card, Apple Pay and Google Pay, one-off or recurring, appeal campaigns, and Gift Aid claimed at the point of giving.",
+    "Take donations for your masjid at 0% commission, permanently. Card, Apple Pay and Google Pay, one-off or recurring, with Gift Aid claimed as people give.",
   alternates: { canonical: "/mosque-donations/" },
   openGraph: openGraphFor("/mosque-donations/"),
 };
