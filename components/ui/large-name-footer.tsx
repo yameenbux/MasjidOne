@@ -87,10 +87,18 @@ export function Footer() {
               masajid.
             </p>
             <p className="ftr__legal">
+              {/* THE REGISTERED NAME STAYS HERE, and only here, on the
+                  marketing surfaces. The Companies (Trading Disclosures)
+                  Regulations require a company to disclose its registered
+                  name on its website, and the copyright line is where that
+                  conventionally lives. The sentence that used to repeat it
+                  underneath went on 21 December 2026 along with every other
+                  mention in copy — see the note in CLAUDE.md. Do not remove
+                  this line to finish that job: it is a legal disclosure, not
+                  branding, and the privacy and terms pages name the company
+                  for the same reason. */}
               &copy; <span className="num" id="yr">2026</span> YSB Ventures Ltd.
               All rights reserved.
-              <br />
-              MasjidOne is a product of YSB Ventures Ltd.
             </p>
           </div>
 

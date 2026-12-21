@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
+import { BrandMark } from "@/components/ui/brand-mark";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -142,7 +143,7 @@ const FACTS = [
 const HOUSE = {
   kicker: "The platform",
   title: { before: "Built around one record of the same ", italic: "family." },
-  text: "MasjidOne is made in Bolton by YSB Ventures. Prayer times, the congregation app, the managed website, the hall screens and giving run every day in a mosque in Bolton. The madrasah portal — registers, fees, Hifz and parent access — is built on that same record, and already holds a full roll.",
+  text: "MasjidOne is made in Bolton. Prayer times, the congregation app, the managed website, the hall screens and giving run every day in a mosque in Bolton. The madrasah portal — registers, fees, Hifz and parent access — is built on that same record, and already holds a full roll.",
 };
 
 const STAY = {
@@ -618,17 +619,35 @@ const STILE = `
   inset: 0;
   pointer-events: none;
   background:
+    /* DEEPENED AND LENGTHENED, 21 December 2026. The supplied wash was tuned
+       for type that sits low in the frame. The bar and the opening kicker sit
+       at the very top, where this film is a pale dusk sky, and they measured
+       1.49:1 to 2.96:1 against it -- unreadable, and nothing a weight change
+       would have fixed.
+
+       Carrying them on the wash alone would have meant about 45% black across
+       the whole top third, which flattens the sunset, and the sunset is the
+       best thing in the opening frame. So this takes the top to 0.52 and
+       reaches to 46% rather than 36%, and the type does the rest with a tight
+       shadow of its own -- the way a title over picture has always been done.
+       Still a curve rather than two ramps: a ramp that changes slope halfway
+       leaves a visible step on a bright sky, because the eye finds the kink
+       even where the values are smooth. */
     linear-gradient(
       to bottom,
-      rgba(10, 7, 5, 0.3) 0%,
-      rgba(10, 7, 5, 0.23) 4.5%,
-      rgba(10, 7, 5, 0.168) 9%,
-      rgba(10, 7, 5, 0.117) 13.5%,
-      rgba(10, 7, 5, 0.075) 18%,
-      rgba(10, 7, 5, 0.042) 22.5%,
-      rgba(10, 7, 5, 0.019) 27%,
-      rgba(10, 7, 5, 0.005) 31.5%,
-      rgba(10, 7, 5, 0) 36%
+      rgba(10, 7, 5, 0.62) 0%,
+      rgba(10, 7, 5, 0.575) 5.75%,
+      rgba(10, 7, 5, 0.515) 11.5%,
+      rgba(10, 7, 5, 0.448) 17.25%,
+      rgba(10, 7, 5, 0.375) 23%,
+      rgba(10, 7, 5, 0.3) 28.75%,
+      rgba(10, 7, 5, 0.228) 34.5%,
+      rgba(10, 7, 5, 0.162) 40.25%,
+      rgba(10, 7, 5, 0.105) 46%,
+      rgba(10, 7, 5, 0.06) 51.75%,
+      rgba(10, 7, 5, 0.028) 57.5%,
+      rgba(10, 7, 5, 0.008) 63.25%,
+      rgba(10, 7, 5, 0) 69%
     ),
     linear-gradient(
       to top,
@@ -744,7 +763,25 @@ const STILE = `
   font-weight: 500;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: rgba(243, 235, 224, 0.72);
+  color: var(--aps-elfenbein);
+  /* Separation from the picture without a panel behind the words. A panel
+     would travel with them and read as a fault; a shadow is what a title
+     over film has. Tight and low-opacity, so it reads as weight rather than
+     as a glow. */
+  text-shadow: 0 1px 2px rgba(10, 7, 5, 0.62), 0 0 12px rgba(10, 7, 5, 0.45);
+}
+.arrival-palace-scroll .aps-nav-mark {
+  width: 1.9em;
+  height: auto;
+  flex: none;
+  /* Optically centred on the cap height rather than the line box: the mark's
+     baseline rule sits lower than the letters' baseline. */
+  margin-bottom: -0.15em;
+}
+.arrival-palace-scroll .aps-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
 }
 .arrival-palace-scroll .aps-nav a {
   color: inherit;
@@ -753,7 +790,6 @@ const STILE = `
 }
 .arrival-palace-scroll .aps-nav a:hover,
 .arrival-palace-scroll .aps-nav a:focus-visible { color: var(--aps-elfenbein); }
-.arrival-palace-scroll .aps-nav-brand { color: var(--aps-elfenbein); }
 .arrival-palace-scroll .aps-nav-place { text-align: center; }
 .arrival-palace-scroll .aps-nav-menue { justify-self: end; }
 .arrival-palace-scroll .aps-sound {
@@ -781,8 +817,8 @@ const STILE = `
 .arrival-palace-scroll .aps-sound:focus-visible .aps-sound-arrow { transform: translate(2px, -2px); }
 .arrival-palace-scroll .aps-nav-brand i {
   font-style: normal;
-  margin-left: 1em;
-  color: rgba(243, 235, 224, 0.42);
+  margin-left: 0.15em;
+  color: rgba(243, 235, 224, 0.62);
 }
 
 /* What is already there on arrival comes in once, on load, by a keyframe on
@@ -808,13 +844,22 @@ const STILE = `
 }
 .arrival-palace-scroll .aps-stage > * { position: absolute; }
 
+/* Was 10.5px at 500 and 70% ivory, which measured 1.49:1 on the sky behind
+   it. Up a size and a weight, at full strength, with the same shadow the bar
+   carries. The tracking comes in a little as the size goes up: 0.34em at
+   13px is wider than the line needs and would have pushed the opening line
+   out on a narrow screen. */
 .arrival-palace-scroll .aps-kicker {
   margin: 0;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.34em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(243, 235, 224, 0.7);
+  color: var(--aps-elfenbein);
+  text-shadow:
+    0 1px 2px rgba(10, 7, 5, 0.85),
+    0 0 7px rgba(10, 7, 5, 0.7),
+    0 0 20px rgba(10, 7, 5, 0.5);
 }
 /* The two headlines are italic and the statement at the pool is not. Same
    family, two voices: a headline announces, the statement is thought rather
@@ -1170,6 +1215,8 @@ const STILE = `
     letter-spacing: 0.26em;
   }
   .arrival-palace-scroll .aps-nav-place { display: none; }
+  .arrival-palace-scroll .aps-kicker { font-size: 11.5px; letter-spacing: 0.24em; }
+  .arrival-palace-scroll .aps-nav-mark { width: 1.7em; }
   /* Everything drops into the lower half. */
   .arrival-palace-scroll .aps-opening { left: 7vw; right: 7vw; top: 50svh; }
   .arrival-palace-scroll .aps-title { font-size: clamp(42px, 13vw, 76px); }
@@ -1659,6 +1706,9 @@ export function ArrivalPalaceScroll() {
 
           <nav className="aps-nav" data-aps ref={hold("nav")}>
             <span className="aps-nav-brand">
+              {/* The mark draws in currentColor, which is why it can sit on the
+                  film here and on paper elsewhere without a second copy. */}
+              <BrandMark className="aps-nav-mark" />
               {NAV.brand}
               <i>{NAV.number}</i>
             </span>

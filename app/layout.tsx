@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: "MasjidOne",
-  authors: [{ name: "YSB Ventures Ltd" }],
-  creator: "YSB Ventures Ltd",
-  publisher: "YSB Ventures Ltd",
+  authors: [{ name: "MasjidOne" }],
+  creator: "MasjidOne",
+  publisher: "MasjidOne",
   // NO DEFAULT CANONICAL HERE, deliberately. A canonical in the root layout is
   // inherited by every page that does not override it, so /privacy/ was telling
   // Google it was a duplicate of the home page and should not be indexed on its

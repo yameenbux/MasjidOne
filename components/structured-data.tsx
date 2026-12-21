@@ -34,12 +34,15 @@ export function StructuredData() {
     {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organisation`,
-      name: "YSB Ventures Ltd",
-      alternateName: "MasjidOne",
+      /* The entity Google indexes is the brand, not the company behind it.
+         schema.org has legalName for that, which keeps the registered name
+         machine-readable without putting it in anything a visitor reads. */
+      name: "MasjidOne",
+      legalName: "YSB Ventures Ltd",
       url: `${SITE_ORIGIN}/`,
       logo: `${SITE_ORIGIN}/icon-512.png`,
       description:
-        "YSB Ventures Ltd builds MasjidOne, a platform that runs a UK mosque's madrasah and its congregation on one system.",
+        "MasjidOne runs a UK mosque's madrasah and its congregation on one system. Made in Bolton.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bolton",

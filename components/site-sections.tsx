@@ -54,7 +54,7 @@ export function Hero() {
 <section className="sect hero wrap">
   <div className="hero__grid">
     <div className="hero__copy">
-      <p className="eyebrow rv">YSB Ventures Ltd &middot; Bolton</p>
+      <p className="eyebrow rv">Bolton, England</p>
       <h1 className="rv" style={{ "--i": "1" } as React.CSSProperties}>The madrasah and the congregation, <em>on one system</em>.</h1>
       <p className="hero__sub rv" style={{ "--i": "2" } as React.CSSProperties}>
         Prayer times, the congregation app, your website, the hall screens and
