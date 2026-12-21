@@ -820,17 +820,37 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   question does not arise, and simple repeated syllables are the one thing the
   model does convincingly.
 
-  **Picking the take was measured, not guessed.** Four were generated; three
-  came back as flat washes with their 2–8 Hz speech-rate modulation 11–13 dB
-  below the fourth, which is the model's standing failure mode on this prompt —
-  asked for unison repetition, it averages everything into a murmur. The take
-  used has speech-rate rhythm at −0.5 dB and a call-and-response cycle at
-  0.36 Hz, about one exchange every 2.8 seconds.
-  **Its crossfade is 4.0 s, and the length is load-bearing.** On speech, the
-  step across the loop turn swings from +9.5 dB to −1.9 dB depending on the
-  fade length, because the overlap either lands phrase-on-phrase or
-  phrase-on-gap. 4.0 s lands it at +0.6 dB. Do not change the fade without
-  re-measuring the seam — on noise it does not matter, here it does.
+  **PACE IS THE WHOLE THING, and the first qāʿidah take got it wrong.** The
+  founder's note was that it "sounds like a chant", and he was right: measured,
+  it ran one call-and-answer every **0.90 seconds**, which is a chant — fast,
+  metrical, insistent. Patient teaching is nearer one every two to three
+  seconds. The current take runs one every **2.82 s**, 3.1x slower, and works
+  down through twelve named letters rather than cycling four, so it reads as a
+  class getting through the alphabet rather than repeating a refrain.
+
+  **How to hit a pace, since prompting alone will not.** Generate several and
+  measure the envelope's modulation peak between 0.2 and 12 Hz — that peak *is*
+  the exchange rate, and a spread of four takes on one prompt ran 0.43 to
+  0.68 Hz, so picking by ear from one take is picking blind. Then finish with
+  `rubberband=tempo=` rather than regenerating: it moves the rate
+  proportionally and exactly (0.85 took 2.34 s to 2.75 s per exchange) and, as
+  measured, barely touches the consonants — the 1–4 kHz band moved 0.5 dB
+  across a stretch range from 1.0 down to 0.70. Below about 0.78 it stops
+  helping, lengthening the pauses instead of spacing the letters.
+
+  **The crossfade length is load-bearing, and it must be re-searched after any
+  change of pace.** On speech the step across the loop turn swings wildly with
+  the fade length — +7.6 dB to −2.0 dB on this take — because the overlap lands
+  either phrase-on-phrase or phrase-on-gap. Search it rather than picking one:
+  2.0 s lands this take at +0.04 dB, where the previous, faster take needed
+  4.0 s. On noise none of this matters; here it does.
+
+  **Earlier takes, kept as a record of the model's failure modes.** The first
+  attempt at "children repeating in unison" came back as flat washes on three
+  of four generations, with their 2–8 Hz speech-rate modulation 11–13 dB below
+  the fourth — asked for unison repetition, the model averages everything into
+  a murmur. Asking instead for named letters with long pauses between them
+  fixed that, and all four of the second batch came back usable.
 
   **Why no instrumental "Islamic tune".** It was considered and argued against:
   a large share of UK mosque committees, Deobandi and Hanafi especially, and
