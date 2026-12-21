@@ -92,6 +92,13 @@ const MASJID_ORIGINS = origins(
 const FONTS_CSS = "https://fonts.googleapis.com";
 const FONTS_FILES = "https://fonts.gstatic.com";
 
+/* The mirror the arrival section's film, its poster and its ambience are
+   served from. It feeds media-src, img-src and connect-src below: the film is
+   a <video>, the poster an <img>, and the sound is fetched with fetch() and
+   decoded into buffers, so all three directives have to name it or the
+   section fails silently. See components/ui/arrival-palace-scroll.tsx. */
+const MEDIA_CDN = "https://cdn.21st.dev";
+
 const DIRECTIVES: Record<string, string[]> = {
   "default-src": ["'self'"],
 
@@ -108,15 +115,15 @@ const DIRECTIVES: Record<string, string[]> = {
   /* data: for the inline SVG previews and the TOTP enrolment QR code, which
      supabase-js returns as a data URI. The platform origin serves the `brand`
      bucket's images to the support console. */
-  "img-src": ["'self'", "data:", "blob:", ...API_ORIGINS],
+  "img-src": ["'self'", "data:", "blob:", MEDIA_CDN, ...API_ORIGINS],
 
-  "connect-src": ["'self'", ...API_ORIGINS, ...FORM_ORIGINS],
+  "connect-src": ["'self'", MEDIA_CDN, ...API_ORIGINS, ...FORM_ORIGINS],
 
   /* The support console frames each masjid's own front page. Empty on a build
      with no masjid configured, which correctly forbids framing anything. */
   "frame-src": ["'self'", ...MASJID_ORIGINS],
 
-  "media-src": ["'self'"],
+  "media-src": ["'self'", MEDIA_CDN],
   "worker-src": ["'self'", "blob:"],
   "manifest-src": ["'self'"],
 

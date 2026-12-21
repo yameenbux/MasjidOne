@@ -557,7 +557,6 @@ html:not(.js) .stack__hint{display:none}
 .bento__cell--bridge .bento__tag{color:var(--board-brass)}
 .bento__cell--bridge .bento__p{color:var(--board-ink-2)}
 .bento__cell--bridge .tag--dev{color:var(--board-brass)}
-.bento__cell--cost{background:var(--paper-2)}
 
 
 /* The seam draws across the top of the bridge as it enters — the gap between
@@ -738,6 +737,15 @@ html:not(.js) .stack__hint{display:none}
 }
 .tag--live{color:var(--brass)}
 .tag--dev{color:var(--ink-2)}
+/* Was --board-brass, because this tag was born on the board-coloured plan
+   card. That card went with the pricing block; the only thing wearing this
+   class now is the featured column head in components/ui/comparison-02.tsx,
+   whose background is --paper-2. --board-brass is the brass mixed for the
+   dark board and scored 1.94:1 there — below the 3:1 floor, let alone 4.5.
+   --brass is the paper-context token and the one .tag--live already uses.
+   If a tag ever goes back on the board, override it in that context the way
+   .bento__cell--bridge .tag--dev does, rather than changing this. */
+.tag--rec{color:var(--brass)}
 
 /* ============================================================
    PREVIEWS — tabs
@@ -764,83 +772,6 @@ html:not(.js) .stack__hint{display:none}
 .shot{width:100%;height:auto;display:block;border:var(--hair) solid var(--rule);background:var(--paper-2)}
 .cap{font-size:var(--t-small);color:var(--ink-2);margin-top:var(--s2);max-width:40rem}
 
-/* ============================================================
-   PRICING — begins/jamāʿah two-column rhythm, reused
-   ============================================================ */
-.price{border-top:var(--hair) solid var(--rule-2);margin-top:var(--s4)}
-.price__row{
-  display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s3);align-items:baseline;
-  padding-block:var(--s3);border-bottom:var(--hair) solid var(--rule);
-}
-.price__row h3{grid-column:1;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-/* Specificity note: must out-rank `.price__row p` (0,1,1) below, hence 0,2,0. */
-.price__row .price__fig{grid-column:2;grid-row:1;font-size:clamp(1.6rem,3vw,2.2rem);
-  font-family:var(--font-newsreader),Georgia,serif;letter-spacing:-.02em;white-space:nowrap;
-  color:var(--ink);align-self:baseline}
-.price__row .price__fig small{font-family:var(--font-archivo),sans-serif;font-size:var(--t-small);
-  color:var(--ink-2);letter-spacing:0;margin-left:.35rem}
-.price__row p{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:var(--t-small);max-width:44rem}
-.price__note{margin-top:var(--s3);font-size:var(--t-small);color:var(--ink-2);max-width:42rem}
-
-/* Payment-terms toggle. Square, hairline — the segmented control from the
-   reference component, minus the pill and the confetti. */
-.seg{display:inline-flex;margin-top:var(--s4);border:var(--hair) solid var(--rule-2)}
-.seg__btn{
-  font:inherit;font-size:var(--t-small);font-variation-settings:"wght" 500,"wdth" 92;
-  background:transparent;border:0;color:var(--ink-2);padding:.72em 1.1em;cursor:pointer;
-  border-radius:0;transition:color .2s ease,background-color .28s ease;
-}
-.seg__btn + .seg__btn{border-left:var(--hair) solid var(--rule-2)}
-.seg__btn[aria-pressed="false"]:hover{color:var(--ink)}
-.seg__btn[aria-pressed="true"]{
-  background:var(--cta-bg);color:var(--cta-fg);font-variation-settings:"wght" 600,"wdth" 92;
-}
-.seg__hint{margin-top:var(--s2);font-size:var(--t-small);color:var(--ink-2);max-width:42rem}
-
-/* Included-feature list. CSS tick, so no decorative SVG needing an aria-label. */
-.feat{display:grid;gap:.5rem}
-.feat li{position:relative;padding-left:1.5rem;font-size:var(--t-small);color:var(--ink-2)}
-.feat li::before{
-  content:"";position:absolute;left:.2rem;top:.4em;width:.5rem;height:.26rem;
-  border-left:1.5px solid var(--brass);border-bottom:1.5px solid var(--brass);
-  transform:rotate(-45deg);
-}
-
-/* Plan cards. The card grid from the reference component, in the board
-   vernacular: square corners, hairline borders, no shadow, left-aligned. */
-.plans{display:grid;gap:var(--s3);margin-top:var(--s4)}
-@media (min-width:52em){
-  .plans{grid-template-columns:repeat(2,1fr);gap:var(--s4);align-items:start}
-  /* The reference lifts its emphasised card. A static offset does the same
-     job without fighting the reveal transform. */
-  .plan--board{margin-top:calc(var(--s4) * -1)}
-}
-.plan{
-  display:flex;flex-direction:column;gap:var(--s3);
-  padding:var(--s4);border:var(--hair) solid var(--rule-2);
-}
-.plan__hd{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
-.plan__hd h3{margin:0}
-.plan__fig{
-  margin:0;font-family:var(--font-newsreader),Georgia,serif;letter-spacing:-.02em;
-  font-size:clamp(2.4rem,4.4vw,3.2rem);line-height:1;color:var(--ink);
-}
-.plan__fig small{
-  font-family:var(--font-archivo),sans-serif;font-size:var(--t-small);color:var(--ink-2);
-  letter-spacing:0;margin-left:.4rem;
-}
-.plan__desc{margin:0;color:var(--ink-2);font-size:var(--t-small)}
-.plan .btn{align-self:flex-start;margin-top:auto;padding-top:.85em}
-
-/* The emphasised plan is the prayer board itself. */
-.plan--board{background:var(--board);border-color:var(--board-rule);color:var(--board-ink)}
-.plan--board h3,.plan--board .plan__fig{color:var(--board-ink)}
-.plan--board .plan__fig small,.plan--board .plan__desc,.plan--board .feat li{color:var(--board-ink-2)}
-.plan--board .feat li::before{border-color:var(--board-brass)}
-.tag--rec{color:var(--board-brass)}
-
-/* ID beats `.price__row .price__fig` (0,2,0) without !important. */
-#setup-fig[data-waived]{color:var(--brass)}
 
 /* Blur-in reveal, borrowed from the reference hero. Used once, on the ask. */
 .js .rv--blur{
@@ -967,11 +898,11 @@ html:not(.js) .stack__hint{display:none}
   transition-delay:calc(var(--i,0) * 70ms)}
 .js .rv.in{opacity:1;transform:none}
 
-/* The pricing cards reveal via framer-motion, so their starting offset is an
+/* The module cards reveal via framer-motion, so their starting offset is an
    inline style baked into the static export rather than a class. Same contract
    as .rv: with no JS there is nothing to animate it away, so the cards would
-   sit 50px low for good. Neutralise it when the js class is absent. */
-html:not(.js) .price-card{transform:none !important;opacity:1 !important}
+   sit 30px low for good. Neutralise it when the js class is absent.
+   (A .price-card twin stood here until the pricing block went.) */
 html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 
 /* Radix mounts nothing for a collapsed accordion item, so without JavaScript
@@ -3573,54 +3504,19 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 .lscr__note strong{color:var(--ink)}
 .lscr__cap a{color:var(--brass)}
 
-/* ===================================================================
-   PREVIEW — banded pricing selector and the full band table.
-   Uses existing tokens only, so no new entries are needed in :root,
-   the prefers-color-scheme block or [data-theme="dark"].
-   Deliberately NOT in the pricing block's centred card idiom: that is
-   the one adopted-as-supplied exception and it does not spread.
-   =================================================================== */
-.pband{ max-width:var(--wrap); margin:0 auto; padding:0 var(--s3); }
-.pband__q{ font-family:var(--f-serif,"Newsreader",Georgia,serif); font-size:var(--t-h3);
-           color:var(--ink); margin:0 0 var(--s2); }
-.pband__row{ display:flex; flex-wrap:wrap; gap:0; border-top:var(--hair) solid var(--rule);
-             border-bottom:var(--hair) solid var(--rule); }
-.pband__btn{ flex:1 1 auto; min-width:8.5rem; appearance:none; background:transparent;
-             border:0; border-right:var(--hair) solid var(--rule);
-             padding:var(--s2) var(--s2); font:inherit; font-size:var(--t-small);
-             color:var(--ink-2); cursor:pointer; text-align:left;
-             border-bottom:2px solid transparent; }
-.pband__btn:last-child{ border-right:0; }
-.pband__btn:hover{ color:var(--ink); background:var(--paper-2); }
-.pband__btn.is-on{ color:var(--ink); font-weight:600; border-bottom-color:var(--brass);
-                   background:var(--paper-2); }
-.pband__btn:focus-visible{ outline:2px solid var(--brass); outline-offset:-2px; }
-
-.pband__table{ max-width:var(--wrap); margin:var(--s4) auto 0; padding:0 var(--s3);
-               overflow-x:auto; }
-.pband__table table{ width:100%; min-width:30rem; border-collapse:collapse;
-                     font-variant-numeric:tabular-nums; }
-.pband__table caption{ text-align:left; font-size:var(--t-small); color:var(--ink-2);
-                       padding-bottom:var(--s2); }
-.pband__table th, .pband__table td{ text-align:left; padding:var(--s2) var(--s2) var(--s2) 0;
-                                    border-bottom:var(--hair) solid var(--rule);
-                                    font-size:var(--t-small); font-weight:400; }
-.pband__table thead th{ font-size:var(--t-label); letter-spacing:.12em;
-                        text-transform:uppercase; color:var(--brass); font-weight:600;
-                        border-bottom:var(--hair) solid var(--ink); }
-.pband__table tbody th{ color:var(--ink); font-weight:600; }
-.pband__table td span{ color:var(--ink-2); font-size:.8em; }
-.pband__table tr.is-on{ background:var(--paper-2); }
-.pband__table tr.is-on td, .pband__table tr.is-on th{ color:var(--ink); font-weight:600; }
-.pband__setup th, .pband__setup td{ color:var(--ink-2); }
 
 /* ---------------------------------------------------------------------------
-   Martyn's Law page and the pricing banner that points at it.
+   Martyn's Law page.
 
-   Plain type, hairline rules, left aligned — the house style, not the pricing
-   block's centred cards. The banner in particular must NOT look like a third
-   plan: it sits under the band table at footnote weight, because what it
-   advertises cannot be bought yet.
+   Plain type, hairline rules, left aligned — the house style, and now the
+   only style there is: this comment used to contrast these rules against the
+   pricing block's centred cards and warn that the banner feeding this page
+   must not read as a third plan. Both the block and the banner went on
+   27 November 2026, along with the standalone Safe figure. Nothing here is a
+   deviation from anything any more.
+
+   What has not changed is why the page is understated: what it advertises
+   cannot be bought yet. Keep it at footnote weight.
    --------------------------------------------------------------------------- */
 
 .mlist { margin: 0 0 1.4rem; padding: 0; list-style: none; }
