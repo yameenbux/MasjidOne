@@ -29,6 +29,10 @@ import {
  *     the rest of the site uses for its reveals.
  */
 
+/* Where the scrim settles once the cards have reached their places. Not 0 --
+   see the note next to scrimOpacity. */
+const SCRIM_REST = 0.45;
+
 const SCATTER_START = 0.12;
 const SCATTER_END = 0.9;
 
@@ -266,7 +270,33 @@ export function StackSpread({
   // therefore readable at rest and sits above every card; only a slight settle
   // is left on the scroll.
   const copyScale = useTransform(progress, [textFadeStart, 0.9], [0.97, 1]);
-  const scrimOpacity = useTransform(progress, [0, 0.55], [1, 0]);
+  /* THE SCRIM IS PAPER OVER PAPER, which is why it can rest above zero.
+     It is a radial gradient in --paper, centred on the copy and transparent by
+     its closest side. Over the page's own background it is invisible; it only
+     reads where a card has pushed under the headline. That is the whole reason
+     the rest value below is not 0.
+
+     Both halves of this were measured at 1440x900, worst overlap of any card
+     with the <h1> box, weighted by how much scrim was covering it:
+
+       before, normal motion    scrim hit 0 at progress 0.55 while cards still
+                                covered 23-33% of the headline -> worst 32.1%
+                                of the <h1> sitting on unwashed card
+       before, reduced motion   the `reduce === true ? 0 : ...` ternary below
+                                handed framer a plain number, which it never
+                                applied, so the scrim kept its server-rendered
+                                opacity:1 for good -- the headline was safe but
+                                the device screenshots were washed out forever,
+                                which is the exact failure the old comment here
+                                warned about
+       after, both              worst 4%
+
+     So the ternary is gone and this is one curve for everyone: hold the wash
+     while the cards are crossing the copy, ease off as they reach the edges,
+     and settle low rather than to nothing. Do not take the rest value back to
+     0 -- the prayer-hall card's corner still clips the first line of the
+     headline at rest, and that last 0.45 is what keeps it off. */
+  const scrimOpacity = useTransform(progress, [0.4, 1], [1, SCRIM_REST]);
   const hintOpacity = useTransform(progress, [0, SCATTER_START], [1, 0]);
 
   return (
@@ -281,7 +311,7 @@ export function StackSpread({
             it bleaches the screenshots, which are the point of the section. */}
         <motion.div
           className="stack__scrim"
-          style={{ opacity: reduce === true ? 0 : scrimOpacity }}
+          style={{ opacity: scrimOpacity }}
           aria-hidden="true"
         />
         <motion.div
