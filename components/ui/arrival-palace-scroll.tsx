@@ -319,25 +319,46 @@ const driveOn = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * (1.6 - 0.6 * t));
    handful of single sounds, mixed by the film's own clock. The loops are
    plain buffers, not <audio> elements: a buffer loops to the sample, an
    element leaves a gap at every turn. Nothing is fetched before the first
-   click. */
+   click.
+
+   THE SOUND IS A MASJID, NOT A GARDEN, and it is ours rather than borrowed.
+   The section arrived with a palace rig -- birds, a fountain, a peacock -- and
+   those five loops and three singles were replaced on 21 December 2026 with a
+   prayer hall, a courtyard, an ablution fountain, a madrasah heard through a
+   door and a distant town. The mix below is the *same* rig: same five slots,
+   same routing, same curves, same triggers. Only what each slot carries
+   changed, so a track here lines up one-for-one with the palace track it
+   replaced and the ceilings in TIP are the supplied ones.
+
+   SELF-HOSTED, AND THAT IS WHY connect-src NO LONGER NAMES THE CDN. These
+   files live in public/audio/, so nothing is fetched cross-origin to play
+   them -- see lib/security-policy.ts, where MEDIA_CDN now feeds only
+   media-src and img-src for the film and its poster.
+
+   EACH FILE WAS LOUDNESS-MATCHED to the palace track it replaces (-21 to
+   -27 LUFS), because TIP and KLANG were tuned against those levels. Replacing
+   one without matching its loudness will silently unbalance the whole mix. */
 const SOUND = {
-  birds: "https://cdn.21st.dev/assets/mirror/7a/7af382ed61b923aa25a9e8440ebb1612f78fc381113433a1584695442f67ee93.mp3",
-  fountain: "https://cdn.21st.dev/assets/mirror/6e/6ea75a04a1d2964bee05e6daf24e7553253872305de253c379514d64784c2130.mp3",
-  water: "https://cdn.21st.dev/assets/mirror/60/6007a02e1f8e559126c9c8f86f06f63b3a2f57cd1c6dc6ad1a52c0241468892e.mp3",
-  room: "https://cdn.21st.dev/assets/mirror/30/309081f512bb443e92c1296013146c579b45334d30ac70ad58e323823c95898f.mp3",
-  crickets: "https://cdn.21st.dev/assets/mirror/0a/0a742e7664efd3335d8af4b0cb0c45076f1fee3b460e5da8d4a8a75daed9679e.mp3",
+  hall: `${BASE}/audio/hall.mp3`,
+  courtyard: `${BASE}/audio/courtyard.mp3`,
+  ablution: `${BASE}/audio/ablution.mp3`,
+  madrasah: `${BASE}/audio/madrasah.mp3`,
+  town: `${BASE}/audio/town.mp3`,
 } as const;
-const CALLS = ["https://cdn.21st.dev/assets/mirror/1a/1aee8e33751c07a4b1d46d08c0955d4eb7f3f40e705c5caea0e8a8e16ea62518.mp3", "https://cdn.21st.dev/assets/mirror/d4/d4b6bf9be056f8e8516ab1a83c6d5bc733be7a885b83968484685935c32a0f1d.mp3"] as const;
-/** Far off in the grounds. Rare on purpose: heard once it is part of the
-    place, heard every few seconds it is a sound effect. */
-const PEACOCK = "https://cdn.21st.dev/assets/mirror/70/7081f15bbc778cb5568df9f2647574fd35c552634804a46f1c5b5045c845e604.mp3";
+/** A few unhurried steps on the carpet, somewhere in the hall. */
+const STEPS = [`${BASE}/audio/steps.mp3`] as const;
+/** A door at the far end of a corridor. Rare on purpose: heard once it is
+    part of the place, heard every few seconds it is a sound effect. */
+const DOOR = `${BASE}/audio/door.mp3`;
 /** Air moving through the stone arch, once, as the camera passes under it. */
-const GATE = "https://cdn.21st.dev/assets/mirror/99/99f7816b647ad80c5f8c189edf9b7a755e054352ddab9715d8ff7315cfcf73f9.mp3";
+const ARCH = `${BASE}/audio/arch.mp3`;
 /** The film second the camera enters the arch. The air takes a second and a
     half to swell, so it peaks while the stone is on both sides. */
 const GATE_TIME = 2.8;
-/** How loud each loop may get at most. */
-const TIP = { birds: 0.9, fountain: 0.45, water: 0.3, room: 0.75, crickets: 0.32 } as const;
+/** How loud each loop may get at most. Carried over unchanged from the palace
+    rig, which is only safe because every file was matched to the loudness of
+    the one it replaced. */
+const TIP = { courtyard: 0.9, ablution: 0.45, madrasah: 0.3, hall: 0.75, town: 0.32 } as const;
 
 type Track = keyof typeof SOUND;
 type Mix = Record<Track, number> & { muffled: number };
@@ -371,42 +392,44 @@ const buildSound = (): Anlage | null => {
   const sum = ctx.createGain();
   sum.gain.value = 0;
   sum.connect(ctx.destination);
-  // Everything outside goes through one filter, so glass and walls take the
-  // top off the birds and the water together.
+  // Everything outside goes through one filter, so stone and a closed door
+  // take the top off the courtyard, the fountain and the madrasah together.
   const muffled = ctx.createBiquadFilter();
   muffled.type = "lowpass";
   muffled.frequency.value = 16000;
   muffled.Q.value = 0.4;
   muffled.connect(sum);
   const tracks: Record<Track, GainNode> = {
-    birds: ctx.createGain(),
-    fountain: ctx.createGain(),
-    water: ctx.createGain(),
-    room: ctx.createGain(),
-    crickets: ctx.createGain(),
+    courtyard: ctx.createGain(),
+    ablution: ctx.createGain(),
+    madrasah: ctx.createGain(),
+    hall: ctx.createGain(),
+    town: ctx.createGain(),
   };
-  tracks.birds.connect(muffled);
-  tracks.fountain.connect(muffled);
-  tracks.water.connect(muffled);
-  tracks.crickets.connect(muffled);
-  tracks.room.connect(sum);
+  tracks.courtyard.connect(muffled);
+  tracks.ablution.connect(muffled);
+  tracks.madrasah.connect(muffled);
+  tracks.town.connect(muffled);
+  // The hall is the one interior, so it bypasses the filter: walls do not
+  // muffle the room you are standing in.
+  tracks.hall.connect(sum);
   for (const g of Object.values(tracks)) g.gain.value = 0;
 
   let calls: AudioBuffer[] = [];
   let soundOn = false;
   let onScreen = true;
-  let peacock: AudioBuffer | null = null;
+  let doorShut: AudioBuffer | null = null;
   let air: AudioBuffer | null = null;
   let nextCall = 0;
-  let nextPeacock = 0;
+  let nextDoor = 0;
   let sleep = 0;
-  const alt: Mix = { birds: -1, fountain: -1, water: -1, room: -1, crickets: -1, muffled: -1 };
+  const alt: Mix = { courtyard: -1, ablution: -1, madrasah: -1, hall: -1, town: -1, muffled: -1 };
 
   const loadBuffer = async (url: string) => {
     const reply = await fetch(url);
     return ctx.decodeAudioData(await reply.arrayBuffer());
   };
-  void Promise.all([...Object.values(SOUND), ...CALLS, PEACOCK, GATE].map(loadBuffer))
+  void Promise.all([...Object.values(SOUND), ...STEPS, DOOR, ARCH].map(loadBuffer))
     .then((puffer) => {
       (Object.keys(SOUND) as Track[]).forEach((track, i) => {
         const b = puffer[i];
@@ -421,7 +444,7 @@ const buildSound = (): Anlage | null => {
         q.start(0, a + Math.random() * (e - a));
       });
       calls = puffer.slice(Object.keys(SOUND).length, -2);
-      peacock = puffer[puffer.length - 2];
+      doorShut = puffer[puffer.length - 2];
       air = puffer[puffer.length - 1];
     })
     .catch(() => {});
@@ -470,14 +493,18 @@ const buildSound = (): Anlage | null => {
         muffled.frequency.setTargetAtTime(16000 * Math.pow(900 / 16000, m.muffled), current, 0.35);
       }
       const clock = performance.now();
-      if (calls.length && m.birds > 0.35 && clock > nextCall) {
-        if (nextCall) call(m.birds);
-        nextCall = clock + 3500 + Math.random() * 6500;
+      // Footsteps belong to the hall, so they start once the hall does --
+      // about four film seconds in -- and are spaced further apart than the
+      // palace's birdcalls were, because a footfall every few seconds reads
+      // as somebody pacing rather than as a building in use.
+      if (calls.length && m.hall > 0.35 && clock > nextCall) {
+        if (nextCall) call(m.hall);
+        nextCall = clock + 6000 + Math.random() * 9000;
       }
       // Once the courtyard is reached, and never soon after the last one.
-      if (peacock && m.fountain > 0.4 && clock > nextPeacock) {
-        if (nextPeacock) call(0.55, peacock);
-        nextPeacock = clock + 16000 + Math.random() * 20000;
+      if (doorShut && m.ablution > 0.4 && clock > nextDoor) {
+        if (nextDoor) call(0.55, doorShut);
+        nextDoor = clock + 16000 + Math.random() * 20000;
       }
     },
     gate() {
@@ -519,29 +546,29 @@ const curve = (points: readonly (readonly [number, number])[], u: number) => {
 
 /* The mix along the film, in film seconds. */
 const KLANG = {
-  fountain: [
+  ablution: [
     [2.5, 0],
     [4, 0.55],
     [5.25, 0.9],
     [7.9, 1],
   ],
-  birds: [
+  courtyard: [
     [0, 1],
     [2.65, 0.85],
     [4.4, 0.45],
     [7.9, 0.35],
   ],
-  water: [
+  madrasah: [
     [2.2, 0],
     [4, 0.8],
     [5.25, 1],
   ],
-  room: [
+  hall: [
     [0, 0.15],
     [3.5, 0.2],
     [5.25, 0.55],
   ],
-  crickets: [
+  town: [
     [4.4, 0],
     [5.9, 0.7],
     [7.9, 1],
@@ -1608,11 +1635,11 @@ export function ArrivalPalaceScroll() {
       set("cta", p, 18);
 
       anlage.current?.set({
-        birds: curve(KLANG.birds, time),
-        fountain: curve(KLANG.fountain, time),
-        water: curve(KLANG.water, time),
-        room: curve(KLANG.room, time),
-        crickets: curve(KLANG.crickets, time),
+        courtyard: curve(KLANG.courtyard, time),
+        ablution: curve(KLANG.ablution, time),
+        madrasah: curve(KLANG.madrasah, time),
+        hall: curve(KLANG.hall, time),
+        town: curve(KLANG.town, time),
         muffled: curve(KLANG.muffled, time),
       });
 

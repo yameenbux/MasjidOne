@@ -64,11 +64,17 @@ loudly, which is why they are rules rather than notes.
 
 1. **A new external origin must be added to `lib/security-policy.ts`, or the
    browser will refuse it.** There is now one: `MEDIA_CDN`, the mirror the
-   arrival section's film, poster and ambience come from, in `media-src`,
-   `img-src` and `connect-src`. It is the first third-party origin the site has
-   ever loaded from, and until December the only origins were Google Fonts and
-   Supabase. If that film is ever replaced with a self-hosted one, take the
-   origin back out in the same commit. Not an error you will see in a build: a blocked
+   arrival section's film and poster come from, in `media-src` and `img-src`.
+   It is the first third-party origin the site has ever loaded from, and until
+   December the only origins were Google Fonts and Supabase. If that film is
+   ever replaced with a self-hosted one, take the origin back out in the same
+   commit.
+   **It left `connect-src` on 21 December 2026** and must not be put back
+   without a reason. The arrival section's ambience was the only thing that
+   ever `fetch`ed from it; the sound is now eight files in `public/audio/`, so
+   those fetches are same-origin. `connect-src` is the directive that
+   `/admin/` exercises, so a change to it is checked by attempting a sign-in
+   with the console open, not by a build. Not an error you will see in a build: a blocked
    `fetch`, font or frame fails at runtime, in a console nobody has open. The
    policy is *derived* — `MASJID_SCREENS` feeds `frame-src`,
    `NEXT_PUBLIC_FORM_ENDPOINT` feeds `connect-src` and `form-action` — so adding
@@ -734,7 +740,51 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   and the gate sound fires at 2.8s into the current take), set `HALT` a frame
   short of the end, and **take `MEDIA_CDN` back out of
   `lib/security-policy.ts`** — a self-hosted film returns the site to zero
-  third-party origins, which is where it was until December.
+  third-party origins, which is where it was until December. The sound already
+  came home on 21 December, so by then `MEDIA_CDN` feeds only `media-src` and
+  `img-src` and the film is the last thing holding it there.
+
+- **The arrival section's ambience is a masjid, and it is ours.** Replaced on
+  21 December 2026, at the founder's request, because the supplied rig was a
+  garden: birds, a fountain, a peacock. It is now a prayer hall, a courtyard,
+  an ablution fountain, a madrasah heard through a closed door, and a distant
+  town, plus footsteps on carpet, a far-off door and air through the arch.
+  Eight files in `public/audio/`, 1.1 MB in total, fetched only on the first
+  click of the sound control — never on load.
+
+  **It is the same rig, not a new one.** Same five loop slots, same routing
+  (the hall bypasses the lowpass, because walls do not muffle the room you are
+  standing in), same `KLANG` curves, same `TIP` ceilings, same triggers. Only
+  what each slot carries changed, and each file lines up one-for-one with the
+  palace track it replaced.
+
+  **The invariant, because breaking it is silent: every file is loudness-matched
+  to the track it replaced**, −21 to −27 LUFS. `TIP` and `KLANG` were tuned
+  against those levels, so dropping in a replacement without matching its
+  loudness unbalances the whole mix and nothing will tell you.
+
+  **Why no instrumental "Islamic tune".** It was considered and argued against:
+  a large share of UK mosque committees, Deobandi and Hanafi especially, and
+  Bolton particularly, hold instrumental music impermissible, so a nashīd bed
+  would cost the sale with exactly the visitor the site is for. Room tone
+  offends nobody. The madrasah layer is deliberately an indistinct murmur
+  through a closed door with **no intelligible words**, so that nothing can be
+  mistaken for recitation used as scroll-driven background. Keep both of those
+  constraints on any replacement.
+
+  **Generated, measured, and not listened to.** The files are ElevenLabs
+  text-to-sound, except the prayer-hall tone, which is **synthesised shaped
+  noise** (`bass=g=-24:f=450:w=0.6,treble=g=-4:f=3000:w=0.7,highpass=f=180`
+  over pink noise, two independent channels for width) because two attempts at
+  generating it came back as a single whistling tone at 629 Hz. Each loop was
+  checked for 1/3-octave spectral flatness (0.14–0.54, against 0.23–0.53 for
+  the tracks they replace), for how much survives a phone speaker (−0.3 to
+  −2.7 dB through a 600 Hz high-pass, where the first attempt lost up to
+  11.5 dB), and for a continuous loop turn (within 1.3 dB across the wrap,
+  crossfaded). **Nobody has heard them.** They were verified by measurement
+  and in a browser — eight fetches, eight decodes, five loops running, the
+  gate firing on cue, no CSP violation — which is not the same as a listen.
+  Play the opening once with headphones before taking the mix as finished.
 
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.
