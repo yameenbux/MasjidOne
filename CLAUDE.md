@@ -747,8 +747,9 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
 - **The arrival section's ambience is a masjid, and it is ours.** Replaced on
   21 December 2026, at the founder's request, because the supplied rig was a
   garden: birds, a fountain, a peacock. It is now a prayer hall, a courtyard,
-  an ablution fountain, a madrasah heard through a closed door, and a distant
-  town, plus footsteps on carpet, a far-off door and air through the arch.
+  an ablution fountain, children chanting the qāʿidah along a corridor, and a
+  distant town, plus footsteps on carpet, a far-off door, air through the arch
+  and — over the whole opening — the call to prayer.
   Nine files in `public/audio/`, 1.5 MB in total, fetched only on the first
   click of the sound control — never on load. The madrasah loop is the biggest
   of them at 363 kB, because it runs 31 seconds rather than 20: see the note on
@@ -920,10 +921,11 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   on return to the top, the gate firing on cue, no CSP violation on twelve
   routes including a sign-in attempt at `/admin/`.
 
-  **Two of the eight have now been heard and signed off by the founder**, and
-  both changed because of what he heard: the hall bed, which hissed, and the
-  madrasah layer twice over — once for not being children at all, once for
-  being a chant. Measurement caught none of those three on its own, which is
+  **Three of the nine have now been heard and signed off by the founder** —
+  the call, the hall bed and the madrasah layer — and all three of the changes
+  he asked for came from listening, not from measuring: the hall hissed, and
+  the madrasah was wrong twice over, once for not being children at all and
+  once for being a chant. Measurement caught none of those on its own, which is
   the standing lesson here and the reason this paragraph is not simply a list
   of passed tests. **The other six have still not been listened to by
   anybody.** Play them once with headphones before treating the mix as
