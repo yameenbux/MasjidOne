@@ -749,8 +749,10 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   garden: birds, a fountain, a peacock. It is now a prayer hall, a courtyard,
   an ablution fountain, a madrasah heard through a closed door, and a distant
   town, plus footsteps on carpet, a far-off door and air through the arch.
-  Eight files in `public/audio/`, 1.1 MB in total, fetched only on the first
-  click of the sound control — never on load.
+  Eight files in `public/audio/`, 1.4 MB in total, fetched only on the first
+  click of the sound control — never on load. The madrasah loop is the biggest
+  of them at 363 kB, because it runs 31 seconds rather than 20: see the note on
+  pace below for why that length is deliberate rather than bloat to be trimmed.
 
   **It is the same rig, not a new one.** Same five loop slots, same routing
   (the hall bypasses the lowpass, because walls do not muffle the room you are
@@ -868,10 +870,21 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   the tracks they replace), for how much survives a phone speaker (−0.3 to
   −2.7 dB through a 600 Hz high-pass, where the first attempt lost up to
   11.5 dB), for the hiss band above, and for a continuous loop turn (within
-  1.3 dB across the wrap, crossfaded). **Nobody has heard them.** They were verified by measurement
-  and in a browser — eight fetches, eight decodes, five loops running, the
-  gate firing on cue, no CSP violation — which is not the same as a listen.
-  Play the opening once with headphones before taking the mix as finished.
+  1.3 dB across the wrap, crossfaded). They were verified in a browser as well —
+  eight fetches, eight decodes, five loops running, the gate firing on cue, no
+  CSP violation on twelve routes including a sign-in attempt at `/admin/`.
+
+  **Two of the eight have now been heard and signed off by the founder**, and
+  both changed because of what he heard: the hall bed, which hissed, and the
+  madrasah layer twice over — once for not being children at all, once for
+  being a chant. Measurement caught none of those three on its own, which is
+  the standing lesson here and the reason this paragraph is not simply a list
+  of passed tests. **The other six have still not been listened to by
+  anybody.** Play them once with headphones before treating the mix as
+  finished, and note that the three single sounds — footsteps, the far-off
+  door, the arch — lose 7 to 16 dB through a phone speaker. That is correct
+  for low thuds and was left alone deliberately, but it means they are nearly
+  inaudible on a handset.
 
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.
