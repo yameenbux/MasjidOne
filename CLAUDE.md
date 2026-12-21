@@ -701,6 +701,41 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   Stripe, and nowhere else. This repository is public and git history is
   permanent.
 
+- **The opening film is a palace, and it should be a mosque.** The arrival
+  section was adopted as supplied, film included, and that film is a
+  Rajasthani hotel courtyard. The founder asked on 21 December 2026 for a
+  mosque in its place. Two routes were priced that day and both need spend:
+  Higgsfield quoted **56 credits** for an 8-second 16:9 clip but refuses video
+  generation below a **Plus plan**; Runway has no plan gate on this workspace
+  but quoted **320 credits** against a balance of **7**. Nothing was bought.
+
+  **The re-encode is a solved problem, so do not rediscover it.** A scrubbed
+  film needs a full picture every quarter-second, because a decoder can only
+  start from one and every seek walks forward from the last. Proven on this
+  repository's own footage:
+
+      ffmpeg -i in.mp4 -vf "scale=1280:720,fps=24" \
+             -c:v libx264 -preset slow -crf 23 \
+             -g 6 -keyint_min 6 -sc_threshold 0 \
+             -movflags +faststart -an out.mp4
+
+  Measured on eight seconds of `how-masjidone-works.mp4`: ordinary playback
+  encoding gave keyframes a second apart and 24 frames of decode per seek at
+  353 kB; the recipe above gave exactly 0.250s and 6 frames at 945 kB. So
+  **scrub encoding costs about 2.7x the bytes** at the same CRF. The supplied
+  palace film is 5.9 MB for the same length and size, because foliage and
+  water cost far more than a screen recording — budget 3-6 MB at 720p for real
+  footage, not 945 kB.
+
+  **What replacing it involves, in one change:** drop the file into
+  `public/media/`, point the four `FILM_*` constants in
+  `components/ui/arrival-palace-scroll.tsx` at it, retune `TRAVEL` and
+  `GATE_TIME` to the new film's beats (the curve maps scroll to film seconds,
+  and the gate sound fires at 2.8s into the current take), set `HALT` a frame
+  short of the end, and **take `MEDIA_CDN` back out of
+  `lib/security-policy.ts`** — a self-hosted film returns the site to zero
+  third-party origins, which is where it was until December.
+
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.
 - Set `NEXT_PUBLIC_BASE_PATH` as a repository variable, or add a `CNAME` to
