@@ -749,7 +749,7 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   garden: birds, a fountain, a peacock. It is now a prayer hall, a courtyard,
   an ablution fountain, a madrasah heard through a closed door, and a distant
   town, plus footsteps on carpet, a far-off door and air through the arch.
-  Eight files in `public/audio/`, 1.4 MB in total, fetched only on the first
+  Nine files in `public/audio/`, 1.5 MB in total, fetched only on the first
   click of the sound control — never on load. The madrasah loop is the biggest
   of them at 363 kB, because it runs 31 seconds rather than 20: see the note on
   pace below for why that length is deliberate rather than bloat to be trimmed.
@@ -783,6 +783,51 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   less in the hiss band, 2 dB more body.
   **The lesson: for a bed, measure the hiss band (2–8 kHz against 400 Hz–2 kHz),
   not just the loudness.** Every other layer in this rig passes it already.
+
+  **THE OPENING IS A CALL TO PRAYER THAT BECOMES A MADRASAH.** Added
+  21 December 2026 at the founder's request. The adhān carries the grounds and
+  the opening line, gives way across the arch, and the children come up to meet
+  it — the two curves cross at **film second 2.85**, the same beat `GATE_TIME`
+  fires the air through the stone.
+
+  **`KLANG.adhan` and `KLANG.madrasah` are one gesture, not two settings.**
+  Change one without the other and the middle is either a gap or a muddle. If
+  the call is ever re-cut, check it still carries at full to 1.6s, because that
+  is where the opening line is read.
+
+  **It is the one layer that is not a loop, and `SOUND` does not hold it.** A
+  call that loops is not a call. It has its own gain node and its own
+  non-looping source, started by `adhan()` the way `gate()` starts the arch,
+  and **re-armed past film second 3.6** so returning to the top of the page
+  hears it again instead of the silence it left behind. `adhan()` returns
+  whether it actually began, so its one shot is not spent while the sound is
+  still off or the buffer has not arrived — the arch deliberately does not do
+  this, and that asymmetry is on purpose rather than an oversight.
+  Adding any further single sound means fixing **both** ends of the
+  `puffer.slice(…, -3)` arithmetic where the buffers are unpacked.
+
+  **THE RECORDING IS THIRD-PARTY AND UNLICENSED, AND THAT WAS DECIDED WITH THE
+  COSTS KNOWN** — by the founder, on 21 December 2026, when the alternatives
+  were put to him. It is `Adhan-Makkah.mp3` from praytimes.org: a named
+  muezzin's voice at the Ḥaram, carrying no licence statement, now published on
+  a commercial site from a public repository. It is also **8 kbps, 11.025 kHz
+  mono, encoded by iTunes 7 in 2006** — nothing exists above 4.7 kHz, and the
+  noise between phrases sits 11 dB higher against the signal than any other
+  file in the rig. Both were measured and put to him before it went live; he
+  chose to ship it. So this is a record, not a reopening: do not quietly swap
+  it or quietly leave it.
+  **The clean replacements, in the order they were offered:** a muezzin at the
+  founding masjid with the committee's written permission, which would also be
+  the only real-world audio anywhere on this site; or an adhān under a clear
+  commercial or Creative Commons licence. Either is a drop-in — one file at
+  `public/audio/adhan.mp3`, loudness-matched to −26.5 LUFS, with no code
+  change at all.
+  **One thing was tried and rejected on measurement.** A downward expander
+  lifted the gap depth from −13.0 dB to −15.6 dB, but shortened the reverb
+  decay from 990 ms to 840 ms — a 15% bite out of the tail, on a recording
+  whose entire character is a vast reverberant room. The straight cut ships
+  instead. A lowpass above 4.7 kHz changed nothing measurable, which is simply
+  confirmation that there is nothing up there to remove.
 
   **THE MADRASAH IS THE LAYER THE OPENING IS BUILT AROUND**, changed
   21 December 2026 at the founder's request: it comes up on the approach and
@@ -871,8 +916,9 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   −2.7 dB through a 600 Hz high-pass, where the first attempt lost up to
   11.5 dB), for the hiss band above, and for a continuous loop turn (within
   1.3 dB across the wrap, crossfaded). They were verified in a browser as well —
-  eight fetches, eight decodes, five loops running, the gate firing on cue, no
-  CSP violation on twelve routes including a sign-in attempt at `/admin/`.
+  nine fetches, nine decodes, five loops running, the call firing and re-arming
+  on return to the top, the gate firing on cue, no CSP violation on twelve
+  routes including a sign-in attempt at `/admin/`.
 
   **Two of the eight have now been heard and signed off by the founder**, and
   both changed because of what he heard: the hall bed, which hissed, and the

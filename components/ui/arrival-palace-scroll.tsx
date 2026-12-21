@@ -368,6 +368,21 @@ const STEPS = [`${BASE}/audio/steps.mp3`] as const;
 const DOOR = `${BASE}/audio/door.mp3`;
 /** Air moving through the stone arch, once, as the camera passes under it. */
 const ARCH = `${BASE}/audio/arch.mp3`;
+/** The call to prayer, heard across the town as the film opens, handing over
+    to the madrasah as the camera reaches the gate.
+
+    IT IS NOT IN `SOUND`, DELIBERATELY. Everything in there is a loop; this is
+    a call, and a call that loops is not a call. It gets its own gain node and
+    its own non-looping source, started by `adhan()` the way `gate()` starts
+    the arch, and re-armed whenever the scroll leaves the opening -- so coming
+    back to the top of the page hears it again rather than hearing silence
+    where it used to be. Its gain is driven from KLANG like any other layer. */
+const ADHAN = `${BASE}/audio/adhan.mp3`;
+/** The film second by which the call must be armed again. Comfortably past
+    the arch, so crossing back and forth at the gate cannot retrigger it. */
+const ADHAN_REARM = 3.6;
+/** Loud at the top of the page, which is the one place it plays. */
+const TIP_ADHAN = 0.9;
 /** The film second the camera enters the arch. The air takes a second and a
     half to swell, so it peaks while the stone is on both sides. */
 const GATE_TIME = 2.8;
@@ -388,11 +403,14 @@ const GATE_TIME = 2.8;
 const TIP = { courtyard: 0.9, ablution: 0.45, madrasah: 0.48, hall: 0.62, town: 0.32 } as const;
 
 type Track = keyof typeof SOUND;
-type Mix = Record<Track, number> & { muffled: number };
+type Mix = Record<Track, number> & { muffled: number; adhan: number };
 
 type Anlage = {
   set: (m: Mix) => void;
   gate: () => void;
+  /** Starts the call. Returns whether it actually began, so the caller only
+      spends its one shot when the sound is on and the buffer has arrived. */
+  adhan: () => boolean;
   toggle: (soundOn: boolean) => void;
   setVisible: (yes: boolean) => void;
   close: () => void;
@@ -433,6 +451,12 @@ const buildSound = (): Anlage | null => {
     hall: ctx.createGain(),
     town: ctx.createGain(),
   };
+  // The call comes from outside and across distance, so it takes the same
+  // filter the courtyard does.
+  const adhanGain = ctx.createGain();
+  adhanGain.gain.value = 0;
+  adhanGain.connect(muffled);
+
   tracks.courtyard.connect(muffled);
   tracks.ablution.connect(muffled);
   tracks.madrasah.connect(muffled);
@@ -447,16 +471,17 @@ const buildSound = (): Anlage | null => {
   let onScreen = true;
   let doorShut: AudioBuffer | null = null;
   let air: AudioBuffer | null = null;
+  let adhanBuffer: AudioBuffer | null = null;
   let nextCall = 0;
   let nextDoor = 0;
   let sleep = 0;
-  const alt: Mix = { courtyard: -1, ablution: -1, madrasah: -1, hall: -1, town: -1, muffled: -1 };
+  const alt: Mix = { courtyard: -1, ablution: -1, madrasah: -1, hall: -1, town: -1, muffled: -1, adhan: -1 };
 
   const loadBuffer = async (url: string) => {
     const reply = await fetch(url);
     return ctx.decodeAudioData(await reply.arrayBuffer());
   };
-  void Promise.all([...Object.values(SOUND), ...STEPS, DOOR, ARCH].map(loadBuffer))
+  void Promise.all([...Object.values(SOUND), ...STEPS, DOOR, ARCH, ADHAN].map(loadBuffer))
     .then((puffer) => {
       (Object.keys(SOUND) as Track[]).forEach((track, i) => {
         const b = puffer[i];
@@ -470,9 +495,12 @@ const buildSound = (): Anlage | null => {
         // Each loop starts somewhere else, so their turns never line up.
         q.start(0, a + Math.random() * (e - a));
       });
-      calls = puffer.slice(Object.keys(SOUND).length, -2);
-      doorShut = puffer[puffer.length - 2];
-      air = puffer[puffer.length - 1];
+      // The tail of the array is DOOR, ARCH, ADHAN in that order, so the
+      // single sounds are counted from the end. Add another and fix both ends.
+      calls = puffer.slice(Object.keys(SOUND).length, -3);
+      doorShut = puffer[puffer.length - 3];
+      air = puffer[puffer.length - 2];
+      adhanBuffer = puffer[puffer.length - 1];
     })
     .catch(() => {});
 
@@ -514,6 +542,10 @@ const buildSound = (): Anlage | null => {
         alt[track] = m[track];
         tracks[track].gain.setTargetAtTime(m[track] * TIP[track], current, 0.35);
       }
+      if (Math.abs(m.adhan - alt.adhan) >= 0.01) {
+        alt.adhan = m.adhan;
+        adhanGain.gain.setTargetAtTime(m.adhan * TIP_ADHAN, current, 0.35);
+      }
       if (Math.abs(m.muffled - alt.muffled) >= 0.01) {
         alt.muffled = m.muffled;
         // From open air to behind glass on a log scale, the way it is heard.
@@ -533,6 +565,14 @@ const buildSound = (): Anlage | null => {
         if (nextDoor) call(0.55, doorShut);
         nextDoor = clock + 16000 + Math.random() * 20000;
       }
+    },
+    adhan() {
+      if (!soundOn || !adhanBuffer || ctx.state !== "running") return false;
+      const q = ctx.createBufferSource();
+      q.buffer = adhanBuffer;
+      q.connect(adhanGain);
+      q.start();
+      return true;
     },
     gate() {
       if (!soundOn || !air || ctx.state !== "running") return;
@@ -585,17 +625,27 @@ const KLANG = {
     [4.4, 0.45],
     [7.9, 0.35],
   ],
-  /* THE MADRASAH IS THE ONE YOU ARE MEANT TO NOTICE, and it arrives on the
-     approach rather than in the courtyard. It used to enter at 2.2s, which is
-     four fifths of the way to the gate, so you were already under the arch
-     before any child was audible. It now starts under the opening line, is
-     well up by the time the camera is at the gate at 2.85s, and holds from
-     5.25s to the end -- the thing the site is actually selling is the one
-     sound that does not fade. Film seconds, so read it against TRAVEL. */
+  /* THE OPENING IS A CALL TO PRAYER THAT BECOMES A MADRASAH. The two curves
+     below are one gesture and must be read together: the call holds over the
+     grounds and through the opening line, then gives way across the arch,
+     while the children come up to meet it. They cross at the gate -- 2.85s,
+     the same film second the stone closes over the camera and GATE_TIME fires
+     the air through it. Film seconds, so read both against TRAVEL.
+
+     Changing one without the other leaves either a gap or a muddle in the
+     middle. If the call is ever re-cut, check that it still carries to 1.6s
+     at full, because that is where the opening line is read. */
+  adhan: [
+    [0, 1],
+    [1.6, 1],
+    [2.85, 0.5],
+    [3.9, 0],
+  ],
   madrasah: [
-    [0.6, 0.22],
-    [1.15, 0.4],
-    [2.85, 0.78],
+    [0, 0],
+    [1.6, 0.14],
+    [2.85, 0.5],
+    [4.4, 0.9],
     [5.25, 1],
   ],
   hall: [
@@ -1608,6 +1658,7 @@ export function ArrivalPalaceScroll() {
     let lastTime = 0;
     let gateReady = true;
     let lastGate = Number.POSITIVE_INFINITY;
+    let adhanReady = true;
     const beat = (current: number) => {
       if (!running) return;
       frame = requestAnimationFrame(beat);
@@ -1641,6 +1692,14 @@ export function ArrivalPalaceScroll() {
       if (time < GATE_TIME - 0.6) gateReady = true;
       lastGate = time;
 
+      // The call starts at the top of the page and is armed again once the
+      // scroll is well past the arch, so returning to the opening hears it
+      // rather than hearing the silence it left behind. It only spends its
+      // shot if it actually began -- the sound may still be switched off, or
+      // the buffer may not have arrived yet.
+      if (adhanReady && time < 1.2 && anlage.current?.adhan()) adhanReady = false;
+      if (time > ADHAN_REARM) adhanReady = true;
+
       if (v) {
         if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - imageTime) > 0.03) {
           v.currentTime = imageTime;
@@ -1670,6 +1729,7 @@ export function ArrivalPalaceScroll() {
       set("cta", p, 18);
 
       anlage.current?.set({
+        adhan: curve(KLANG.adhan, time),
         courtyard: curve(KLANG.courtyard, time),
         ablution: curve(KLANG.ablution, time),
         madrasah: curve(KLANG.madrasah, time),
