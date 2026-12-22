@@ -1015,6 +1015,42 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   folder as history until it is rebuilt from the new artwork; do not copy a
   rule out of its README without checking it against this file first.
 
+- **The email signature is built and deployed, and it is waiting on two legal
+  values.** `assets/email-signature/` carries both variants — 720px with the
+  three products for new mail, 600px without them for replies — and its README
+  has the install steps per client and the Outlook constraints. Added
+  22 December 2026.
+
+  **Two placeholders are in both files on purpose.** `[COMPANY NUMBER]` and
+  `[REGISTERED OFFICE ADDRESS]`. The Companies (Trading Disclosures)
+  Regulations 2008 require a limited company's business email to carry its
+  registered name, number, place of registration and registered office; three
+  of the four are there. **The same gap is on the website** — `app/terms/page.tsx`
+  names YSB Ventures Ltd with no number, and those regulations cover websites
+  too. Fix both together. `Yameen Bux` in the files was inferred from a GitHub
+  handle and has never been confirmed.
+
+  **Two more assets that cannot read a `var()`.** `public/email/mark.png` and
+  `public/email/devices.png` deploy with the site because a signature cannot
+  carry local files, and their URLs are absolute. They are generated from
+  `devices.src.html` and `mark.src.html` in the same folder, so **re-render them
+  after any palette change** — exactly the failure the December retheme already
+  demonstrated once. Moving or renaming them breaks every signature already
+  installed in a mail client, on messages already sent included.
+
+  **Every contact detail is live text, never part of an image**, because clients
+  block images by default. Flattening the band into one PNG would look identical
+  in testing and lose the whole signature for anyone with images off. The device
+  screens are abstract — bars, dots and two gold times, no example pupil data —
+  which is both honest at 118px and unable to leak a child's record.
+
+  **It depicts one thing the product does not do:** the mark sits at the top of
+  all three screens, where `components/ui/powered-by.tsx` deliberately puts our
+  credit at the *bottom*, the masjid's name carrying the top. Instructed on
+  22 December 2026, and acceptable because these are generic illustrations
+  rather than a real masjid's screens. Do not copy it onto a surface that
+  represents one.
+
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.
 - Set `NEXT_PUBLIC_BASE_PATH` as a repository variable, or add a `CNAME` to

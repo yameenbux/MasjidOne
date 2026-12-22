@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#141312;--paper2:#1E1D1B;--ink:#F3EBE0;--ink2:#9C958A;--brass:#C9A468;--case:#55504A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{width:304px;height:88px;font-family:"Albert Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:304px;height:88px}
+.scr{background:var(--paper2);overflow:hidden}
+.b{display:block;height:2px;border-radius:1px;background:var(--ink2);opacity:.46}
+.b.lo{opacity:.28}
+.b.hi{background:var(--ink);opacity:.68}
+.b.g{background:var(--brass);opacity:.95}
+.hr{height:1px;background:rgba(243,235,224,.15)}
+svg.mk{display:block}
+
+/* ---- TV : footprint 118, bottom 6 ---- */
+.tv{position:absolute;left:0;bottom:6px;width:118px}
+.tv .scr{height:70px;border:1.5px solid var(--case);border-radius:2px;padding:7px 7px 6px}
+.tv .neck{width:8px;height:7px;background:var(--case);margin:0 auto}
+.tv .foot{width:46px;height:2px;background:var(--case);margin:0 auto;border-radius:1px}
+.tvtop{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5px}
+.clk{font-family:"Instrument Serif",serif;font-size:10px;line-height:10px;color:var(--brass)}
+.tv .hr{margin-bottom:3px}
+.tr{display:flex;align-items:center;justify-content:space-between;padding:2.2px 0}
+.tr+.tr{border-top:1px solid rgba(243,235,224,.08)}
+.tr .nm{width:26px}
+.tr .tt{display:flex;gap:8px}
+.tr .tt span{display:block;width:16px;height:2px;border-radius:1px;background:var(--ink2);opacity:.4}
+.tr .tt span:last-child{background:var(--ink);opacity:.72}
+.tr.on .nm{background:var(--brass);opacity:.95}
+.tr.on .tt span:last-child{background:var(--brass);opacity:1}
+
+/* ---- LAPTOP : screen 96, base 114, bottom 6 ---- */
+.lap{position:absolute;left:148px;bottom:6px;width:96px}
+.lap .scr{height:60px;border:1.5px solid var(--case);border-radius:2px 2px 0 0;padding:5px}
+.lap .base{width:114px;height:4px;margin-left:-9px;background:#645D56;border-radius:0 0 3px 3px;position:relative}
+.lap .base::after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;width:16px;height:1.5px;background:var(--paper);border-radius:0 0 2px 2px}
+.lh{display:flex;align-items:center;gap:2.6px;margin-bottom:5px}
+.lh i{width:2px;height:2px;border-radius:50%;background:var(--ink2);opacity:.45}
+.lh .b{width:26px;margin-left:3px}
+.lb{display:flex;gap:5px}
+.sd{width:18px;flex:none}
+.sd .mk{margin-bottom:5px}
+.sd .b{width:100%;margin-bottom:3.6px}
+.mn{flex:1}
+.rw{display:flex;align-items:center;gap:4px;padding:2px 0}
+.rw+.rw{border-top:1px solid rgba(243,235,224,.08)}
+.rw .b{flex:1;max-width:24px}
+.mkx{display:flex;gap:2.4px;margin-left:auto}
+.mkx i{width:3px;height:3px;border-radius:50%;background:var(--ink);opacity:.58}
+.mkx i.e{background:none;border:.8px solid rgba(243,235,224,.28)}
+
+/* ---- PHONE : footprint 30, bottom 6 ---- */
+.ph{position:absolute;right:0;bottom:6px;width:30px}
+.ph .scr{height:64px;border:1.5px solid var(--case);border-radius:5px;padding:4px 3px}
+.ph .mk{margin:0 auto 3px}
+.pt{font-family:"Instrument Serif",serif;font-size:10px;line-height:10px;color:var(--brass);text-align:center;margin-bottom:1px}
+.ps{height:1.5px;width:13px;border-radius:1px;background:var(--ink2);opacity:.38;margin:0 auto 4px}
+.pr{display:flex;align-items:center;justify-content:space-between;padding:1.9px 0}
+.pr+.pr{border-top:1px solid rgba(243,235,224,.08)}
+.pr .b{width:8px}
+.pr .b:last-child{width:9px;background:var(--ink);opacity:.6}
+.pill{margin-top:3.5px;height:6px;border-radius:3px;background:var(--brass);opacity:.92}
+</style></head><body><div class="stage">
+
+<div class="tv">
+  <div class="scr">
+    <div class="tvtop">
+      <svg class="mk" width="22" height="13" viewBox="0 0 183 109" fill="none" stroke="#C9A468" stroke-width="6"><path d="M92.5 0V20"/><circle cx="92.5" cy="24.5" r="6" fill="#C9A468" stroke="none"/><path d="M46 80A45.5 45.5 0 0 1 137 80"/><path d="M40.5 80.5H142.5"/><path d="M40.5 80.5V109M142.5 80.5V109"/><path d="M1 32.5A10 10 0 0 1 21 32.5"/><path d="M5 33V109M17 33V109"/><path d="M162.5 32.5A10 10 0 0 1 182.5 32.5"/><path d="M166.5 33V109M178.5 33V109"/></svg>
+      <span class="clk">6:41</span>
+    </div>
+    <div class="hr"></div>
+    <div class="tr"><span class="b nm"></span><span class="tt"><span></span><span></span></span></div>
+    <div class="tr"><span class="b nm"></span><span class="tt"><span></span><span></span></span></div>
+    <div class="tr on"><span class="b nm"></span><span class="tt"><span></span><span></span></span></div>
+    <div class="tr"><span class="b nm"></span><span class="tt"><span></span><span></span></span></div>
+    <div class="tr"><span class="b nm"></span><span class="tt"><span></span><span></span></span></div>
+  </div>
+  <div class="neck"></div><div class="foot"></div>
+</div>
+
+<div class="lap">
+  <div class="scr">
+    <div class="lh"><i></i><i></i><i></i><span class="b lo"></span></div>
+    <div class="lb">
+      <div class="sd">
+        <svg class="mk" width="17" height="10" viewBox="0 0 183 109" fill="none" stroke="#C9A468" stroke-width="7"><path d="M92.5 0V20"/><circle cx="92.5" cy="24.5" r="7" fill="#C9A468" stroke="none"/><path d="M46 80A45.5 45.5 0 0 1 137 80"/><path d="M40.5 80.5H142.5"/><path d="M40.5 80.5V109M142.5 80.5V109"/><path d="M1 32.5A10 10 0 0 1 21 32.5"/><path d="M5 33V109M17 33V109"/><path d="M162.5 32.5A10 10 0 0 1 182.5 32.5"/><path d="M166.5 33V109M178.5 33V109"/></svg>
+        <span class="b lo"></span><span class="b lo"></span><span class="b lo"></span>
+      </div>
+      <div class="mn">
+        <div class="rw"><span class="b"></span><span class="mkx"><i></i><i></i><i></i><i></i><i class="e"></i></span></div>
+        <div class="rw"><span class="b"></span><span class="mkx"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="rw"><span class="b"></span><span class="mkx"><i></i><i></i><i class="e"></i><i></i><i></i></span></div>
+        <div class="rw"><span class="b"></span><span class="mkx"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="rw"><span class="b"></span><span class="mkx"><i></i><i></i><i></i><i class="e"></i><i></i></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="base"></div>
+</div>
+
+<div class="ph">
+  <div class="scr">
+    <svg class="mk" width="15" height="9" viewBox="0 0 183 109" fill="none" stroke="#C9A468" stroke-width="8"><path d="M92.5 0V20"/><circle cx="92.5" cy="24.5" r="8" fill="#C9A468" stroke="none"/><path d="M46 80A45.5 45.5 0 0 1 137 80"/><path d="M40.5 80.5H142.5"/><path d="M40.5 80.5V109M142.5 80.5V109"/><path d="M1 32.5A10 10 0 0 1 21 32.5"/><path d="M5 33V109M17 33V109"/><path d="M162.5 32.5A10 10 0 0 1 182.5 32.5"/><path d="M166.5 33V109M178.5 33V109"/></svg>
+    <div class="pt">2:45</div>
+    <div class="ps"></div>
+    <div class="pr"><span class="b"></span><span class="b"></span></div>
+    <div class="pr"><span class="b"></span><span class="b"></span></div>
+    <div class="pr"><span class="b"></span><span class="b"></span></div>
+    <div class="pill"></div>
+  </div>
+</div>
+
+</div></body></html>
