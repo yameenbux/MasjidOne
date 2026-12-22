@@ -949,18 +949,43 @@ html:not(.js) .stack__hint{display:none}
   transition:color .2s ease;display:inline-block}
 .ftr__list a:hover,.ftr__list a:focus-visible{color:var(--board-ink)}
 
-/* The oversized wordmark. Clipped by its own container so a long name can
-   never push the page sideways, and it fades into the board it sits on. */
-.ftr__wordmark{overflow:hidden;line-height:.78;user-select:none;
-  margin-top:var(--s2);border-top:var(--hair) solid var(--board-rule);
-  padding-top:var(--s3)}
-.ftr__wordmark span{
-  display:block;font-family:var(--font-serif),Georgia,serif;font-weight:400;
-  font-size:clamp(2.6rem,16.5vw,10rem);letter-spacing:-.035em;white-space:nowrap;
-  background-image:linear-gradient(to bottom,var(--board-rule),var(--board));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.ftr__wordmark i{font-style:italic}
+/* THE FULL LOCK-UP CLOSES THE PAGE, as of 22 December 2026. It replaced the
+   oversized ghosted wordmark that used to sit here — a single huge "MasjidOne"
+   faded into the board with a background-clip gradient. That was the supplied
+   large-name-footer device; the lock-up is the actual logo, it is centred like
+   everything else on the site since the December retheme, and it is the one
+   place on the page with room for the mark, the rule and the strapline at a
+   size where the hairline reads. To put the ghost back, this block and the
+   markup in components/ui/large-name-footer.tsx are the only two places. */
+.ftr__lockup{margin-top:var(--s2);border-top:var(--hair) solid var(--board-rule);
+  padding-top:var(--s3);display:flex;justify-content:center}
+.ftr__lockup .lockup{font-size:clamp(2.1rem,8.5vw,5rem)}
+
+/* Proportions are the artwork's own, against the wordmark's width, so the
+   whole lock-up scales from the one font-size above. See the table in
+   components/ui/brand-lockup.tsx. */
+.lockup{display:inline-flex;flex-direction:column;align-items:center;
+  user-select:none;line-height:1}
+.lockup__top{display:flex;align-items:flex-end;gap:.155em;width:83%;margin:0}
+.lockup__rule{flex:1;height:var(--hair);background:var(--board-rule);
+  margin-bottom:.08em}
+.lockup__mark{width:1.18em;height:auto;flex:none;color:var(--board-brass)}
+.lockup__word{margin:.30em 0 0;font-family:var(--font-serif),Georgia,serif;
+  font-weight:400;font-size:1em;letter-spacing:-.02em;white-space:nowrap;
+  color:var(--board-ink)}
+.lockup__word i{font-style:italic;color:var(--board-brass)}
+.lockup__bar{width:93%;height:.028em;min-height:1px;background:var(--board-brass);
+  /* .34 rather than the artwork's .30 because the wordmark's box is tight to
+     line-height 1 and the j descender hangs into the gap. */
+  margin:.34em 0 0;border-radius:.02em}
+/* MARGINS HERE ARE IN THE STRAPLINE'S OWN EM, WHICH IS .15 OF THE LOCK-UP'S.
+   The artwork's .32em gap is therefore .32/.15 = 2.13em at this size; writing
+   .32em lands it on the rule, which is what it did first time round.
+   text-indent cancels the trailing letter-space so tracked text centres on
+   its glyphs rather than sitting a half-space to the left. */
+.lockup__strap{width:86%;margin:2.13em 0 0;text-align:center;text-indent:.2em;
+  font-size:.15em;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--board-ink-2);white-space:nowrap}
 .ftr p{margin:0}
 .to-top{
   margin-left:auto;display:inline-flex;align-items:center;gap:.5rem;

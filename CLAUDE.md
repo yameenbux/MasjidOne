@@ -220,6 +220,16 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
   the favicon and app-icon files in `public/`, none of which can read a CSS
   variable. The in-page mark is inlined as `components/ui/brand-mark.tsx` and
   draws in `currentColor` precisely so it is not a third exception.
+  **THOSE EXCEPTIONS ARE EXACTLY WHAT THE DECEMBER RETHEME MISSED, and it went
+  unnoticed for a day.** Changing `:root` carried roughly 800 `var()`
+  references at once, which is why the retheme felt like a one-file job — and
+  every asset that *cannot* read a variable was left on the old palette.
+  Found 22 December: `favicon-32.svg`, `icon-180-apple-touch.svg` and
+  `icon-512.svg` still had the bottle-green `#0C2A21` ground and the old
+  `#C0A46A` brass, and `social-card.png` — the Open Graph image behind every
+  link preview of this site — was **90.6% `#0C2A21`**. All of them are
+  regenerated now. **After any palette change, re-render `public/`**: the
+  compiler cannot see a PNG and neither can `var()`.
   **`components/ui/arrival-palace-scroll.tsx` is the one file that does not
   follow this**, and deliberately: it was adopted as supplied, carries its own
   `--aps-*` tokens, and the site palette above was derived *from* it. Keep its
@@ -230,6 +240,56 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
   the sections below it follow, and that is now the house style rather than a
   deviation from it.
 
+
+### The logo
+
+**THE MARK WAS REDRAWN ON 22 DECEMBER 2026 from the logo the founder
+supplied**, and it is a different mark from the one it replaced rather than a
+variant of it: airier and wider, hairline, the lamp hung from above instead of
+sitting on the dome, the dome on its own base block, and no rule running under
+the whole thing. `components/ui/brand-mark.tsx` carries it.
+
+**It is measured geometry, not a trace.** Every shape is an arc, a line or a
+circle, taken off the artwork by scanning it; the file stays under a kilobyte
+and is crisp at any size. Tracing the supplied PNG instead came to 9 kB of
+path data for the mark alone, following the antialiasing rather than the
+design. Fit against the artwork is 0.74 IoU, the rest being fringe on a
+two-unit stroke — the overlay shows no visible departure.
+
+**The viewBox aspect is 1.68 where the old one was 1.67**, which is the only
+reason this was a drop-in: all eight call sites size the mark by height or
+width and not one of them needed touching.
+
+**WEIGHT IS A PROP, AND THAT IS THE WHOLE SMALL-SIZE STORY.** The artwork is
+drawn at 2 units on a 183-unit width — 1.1% — which is right for a lock-up a
+few hundred pixels wide and lands on a third of a device pixel at the 30px the
+nav renders it at. Measured at real size, the ladder is:
+
+| where | width | weight |
+| --- | --- | --- |
+| the stacked lock-up | a few hundred px | 2 — the artwork's hairline |
+| inline beside the wordmark (the default) | ~30px | 5 |
+| `favicon-32.svg` | 32px | 6 |
+| `icon-180-apple-touch.svg` | 180px | 3.5 |
+| `icon-512.svg` | 512px | 2.5 |
+
+The default of 5 is 2.7%, within a whisker of the 2.5% the old mark used, so
+the existing call sites read as they did. A simplified small-size mark was
+drawn and tested and turned out not to be needed: the full mark at weight 6
+still reads at 32px.
+
+**The stacked lock-up** — mark between two rules, wordmark, gold rule,
+`MADRASAH · CONGREGATION` — is `components/ui/brand-lockup.tsx`, and it closed
+the page from 22 December in place of the oversized ghosted wordmark the
+supplied footer used. Its proportions are the artwork's own, expressed against
+the wordmark's width so the whole thing scales from one `font-size`.
+**Its children are divs and spans, never `<p>`**, because `.ftr p{margin:0}`
+outranks every class in it and silently flattened the spacing first time
+round — the strapline sat on the rule. That was found by measuring the
+rendered boxes; it is invisible in the source.
+
+**THE WORDMARK IS STILL THE SITE'S OWN SERIF, NOT THE LOGO'S.** See the open
+item below before changing it.
 
 ## What MasjidOne delivers — FIVE products, and this list is canonical
 
@@ -933,6 +993,27 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   door, the arch — lose 7 to 16 dB through a phone speaker. That is correct
   for low thuds and was left alone deliberately, but it means they are nearly
   inaudible on a handset.
+
+- **The logo's wordmark is waiting on the vector original.** The founder said
+  on 22 December 2026 that he would send it. Until it arrives the lock-up and
+  every `.brand` set the wordmark as live text in `Instrument Serif`, so the
+  structure is the logo's and the lettering is not — the supplied artwork's
+  serif is a different, sturdier face.
+  **Do not solve this by tracing the PNG.** It was tried: 1244px is a web
+  preview, not source art, and the best trace came to 45 kB of path data for
+  `Masjid` and `One` that still went soft when enlarged. Loosening the tolerance
+  did not help and more upscaling made it worse.
+  **When the vector lands** it replaces exactly one element — `.lockup__word`
+  in `components/ui/brand-lockup.tsx` — plus the `Masjid<i>One</i>` text in the
+  five `.brand` call sites if it is wanted there too. Outlines are preferable
+  to naming the font: they add no fifth family to a site already fetching four,
+  and they are faithful rather than close.
+  **`assets/logo-src/` is the previous logo and is now superseded.** It
+  documents "concept A2" — the old mark, `#C0A46A` on `#0C2A21`, wordmark in
+  Newsreader — across nine SVGs and eleven PNG lock-ups, none of which were
+  regenerated on 22 December because the site does not read them. Treat that
+  folder as history until it is rebuilt from the new artwork; do not copy a
+  rule out of its README without checking it against this file first.
 
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.

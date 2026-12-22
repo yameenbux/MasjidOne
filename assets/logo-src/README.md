@@ -1,3 +1,11 @@
+> **SUPERSEDED, 22 DECEMBER 2026.** Everything below describes the previous
+> logo — "concept A2", brass `#C0A46A` on the bottle-green `#0C2A21`, wordmark
+> in Newsreader. The site now carries a different mark, a different palette and
+> a different serif; see the logo section in `CLAUDE.md`. The files in `svg/`
+> and `png/` here were NOT regenerated, because nothing on the site reads them.
+> Kept as history. Do not take a colour, a size rule or the wordmark family out
+> of this file without checking it against `CLAUDE.md` first.
+
 # MasjidOne logo · concept A2
 
 Dome between two minarets, the seam running through the base rule. Brass

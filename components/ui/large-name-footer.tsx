@@ -1,5 +1,6 @@
 import * as React from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 import { DEMO_HREF } from "@/lib/site";
 
 /**
@@ -110,10 +111,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="ftr__wordmark" aria-hidden="true">
-          <span>
-            Masjid<i>One</i>
-          </span>
+        <div className="ftr__lockup">
+          <BrandLockup />
         </div>
 
         <a className="to-top" href={`${BASE}/#top`}>
