@@ -1143,13 +1143,27 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   three ways: passes clean, fails readably on a planted drift, skips when the
   source is unreachable. First CI run green.
 
-  **Still open: the pipe, and which source feeds it.** The guard reports drift;
-  it does not prevent it, and somebody still copies the file by hand.
-  **Sync here must mean an automated rebuild, never a live fetch** — take the
-  baked copy away and a TV goes blank when the Wi-Fi does. **Which source is a
-  product decision**: `build.py` says the app repo, but MasjidOne's own pitch
-  is that the platform holds the timetable and every surface runs off it.
-  Settle that before building the pipe.
+  **THE PIPE IS BUILT TOO** (`1314c76`). `scripts/sync-timetable.mjs` pulls
+  each year from the app repo and `.github/workflows/sync-timetable.yml` runs
+  it at 06:11 UTC, before the guard, so on a day the times have moved the pull
+  request is already waiting when the guard goes red. **It opens a PR and does
+  not push**, deliberately: these files decide what a television in a prayer
+  hall tells people about when to pray, and a bot pushing to main would put a
+  mistake made in the app repo onto the wall at the next 2am reload with
+  nobody awake. The job rebuilds and runs the whole suite first, so the times
+  a person is asked to approve already built and passed. Verified by
+  dispatching it: in sync, so it correctly did nothing and opened nothing.
+  **Sync here means an automated rebuild, never a live fetch** — take the
+  baked copy away and a TV goes blank when the Wi-Fi does.
+
+  **One thing is still genuinely open, and it is yours, not a coding task:
+  which source feeds the pipe.** `build.py` says the app repo, so that is what
+  it uses. MasjidOne's own pitch is that the platform holds the timetable and
+  every surface runs off it — and the site now says so in
+  `components/client-taiyabah.tsx`. If the platform is meant to be canonical,
+  one constant at the top of `sync-timetable.mjs` is the whole of the change,
+  and the app's own JSON becomes a build artefact like the screens' already
+  is.
 
   **A correction worth keeping, because the mistake is the instructive part.**
   This entry previously recorded twelve failing tests in that repo, in the
