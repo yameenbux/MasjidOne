@@ -10,6 +10,7 @@ import {
   SiteFooter,
 } from "@/components/site-sections";
 import { SiteBehaviour } from "@/components/site-behaviour";
+import { ClientTaiyabah } from "@/components/client-taiyabah";
 /* The opening. Replaced the card-spread hero on 21 December 2026 with the
    scroll-scrubbed arrival section, kept to its supplied design and layout and
    carrying MasjidOne's information. It brings its own bar, so SiteHeader is
@@ -42,6 +43,7 @@ export default function Home() {
         <Stack />
         <Modules />
         <Previews />
+        <ClientTaiyabah />
         <Setup />
         <Trust />
         <Contact />

@@ -47,6 +47,7 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 | `components/ui/arrival-palace-scroll.tsx` | the opening: a scroll-scrubbed film with the type cut to it. Adopted as supplied and kept to its design; carries its own `--aps-*` tokens |
 | `components/site-sections.tsx` | header, hero, join, modules, previews, trust, contact, footer |
 | `components/site-behaviour.tsx` | client-side behaviour for those sections |
+| `components/client-taiyabah.tsx` | the one named customer, with live captures of their three surfaces. Content rules 5 and 6 both bend here and only here |
 | `lib/security-policy.ts` | the Content Security Policy, derived from the constants above it |
 
 `site-sections.tsx` was mechanically ported from the original HTML, so it is
@@ -109,7 +110,12 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
 > under `/demo/`, and the live support console at `/admin/`. All three were
 > rethemed together, which is why the demo's sign-in is now near-black too.
 >
-> **A masjid's surfaces carry the masjid's design, not ours.** The founding
+> **A masjid's surfaces carry the masjid's design, not ours.**
+> *(Read that carefully: it means their surfaces should look like THEM rather
+> than like MasjidOne. **We** do the designing — see "designed for that masjid"
+> below. On 24 December 2026 this line was misread as meaning the masjid
+> supplies the design, and copy saying "their app, their design" nearly
+> shipped. It undersells the work and it is wrong.)* The founding
 > masjid's portal is plum (`#3C0B2A`) and gold (`#C6A24C`) set in Fraunces, and that is correct
 > and must stay that way. The product is *powered by* MasjidOne; it does not
 > *look like* MasjidOne. Every masjid is meant to be its own in colour and
@@ -491,12 +497,14 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    another masjid's name used as advertising. The furthest any public copy goes
    is **"a mosque in Bolton"**.
 
-   **ONE MASJID IS NAMED, IN EXACTLY ONE PLACE. Changed 24 December 2026 at the
-   founder's instruction, with Taiyabah Masjid's written permission held.** The
-   FAQ answer to "Is the madrasah portal built, or is it still coming?" in
-   `components/ui/faq-section.tsx` now says **"at Taiyabah Masjid in Bolton"**.
-   Everywhere else still says "a mosque in Bolton", and that is the whole of
-   the exception rather than the start of a migration.
+   **ONE MASJID IS NAMED, IN EXACTLY TWO PLACES. Changed 24 December 2026 at
+   the founder's instruction, with Taiyabah Masjid's written permission held**,
+   which covers the name, the mark and the captures. The two places are the FAQ
+   answer to "Is the madrasah portal built, or is it still coming?" in
+   `components/ui/faq-section.tsx`, which now says **"at Taiyabah Masjid in
+   Bolton"**, and **`components/client-taiyabah.tsx`**, the section on the home
+   page. Everywhere else still says "a mosque in Bolton", and that is the whole
+   of the exception rather than the start of a migration.
 
    **Why one and not all ten.** A customer's name repeated down a page is
    advertising with their name, which is the thing this rule objects to. One
@@ -553,8 +561,18 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    The rule is about anything a prospect, a crawler or a passer-by can read,
    and **this repository is public**, so it covers code comments and committed
    documentation too, not just rendered copy.
-6. **No social proof.** No customer counts, logos, testimonials or "popular"
-   badges — there are no customers yet. The one judgement of our own that was
+6. **No social proof, with one logo excepted.** No customer counts,
+   testimonials or "popular" badges.
+
+   **The exception, 24 December 2026, founder's instruction:** Taiyabah
+   Masjid's mark appears in `components/client-taiyabah.tsx`, with their
+   written permission. It is a logo on a marketing site, which this rule
+   otherwise bars outright, and it is allowed because of what sits under it:
+   three **live captures** of their hall screen, their website and their app,
+   each of which a committee can go and check — the app is on both stores. The
+   proof is the working software, not the mark. A logo with nothing verifiable
+   beneath it is exactly what this rule still forbids, so do not read this as
+   permission for a logo wall, a second masjid, or a count. The one judgement of our own that was
    allowed was the pricing block's "Recommended" badge, and it went with the
    block on 27 November 2026. Nothing on the site now ranks a plan, because
    there are no plans on the site to rank.
@@ -1097,6 +1115,36 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   22 December 2026, and acceptable because these are generic illustrations
   rather than a real masjid's screens. Do not copy it onto a surface that
   represents one.
+
+- **The "one timetable" claim is true but unguarded, and it was false for six
+  days.** `components/client-taiyabah.tsx` tells a visitor that the hall
+  screens, the website and the app all read one timetable. Found on
+  24 December 2026 to be untrue: the screens had been showing Fajr jamāʿah at
+  7:15 since the 18th and Isha at 7:30 pm since the 21st, where the app and
+  the website said 7:45 and 6:30. Eleven values across seven days. Corrected
+  in `yameenbux/Taiyabah-Mosque-Interactive-Screens` (`ea977de`) and live.
+
+  **The cause is structural, not a typo.** Each repo keeps its own
+  hand-maintained `data/timetable-YYYY.json`, and the screens bake the year
+  into the built HTML — which is *correct* for signage, because a TV must keep
+  working with no network, and the repo's README says so. What is missing is
+  any check that the copies agree. `build.py`'s own docstring already names
+  the app repo as the source; the copying is just manual, and nobody noticed
+  for six days.
+
+  **The cheap fix first, before the clever one.** A test in the screens repo
+  that fetches the app repo's timetable JSON and fails if it differs, run in
+  CI and on a daily schedule. Hours, and it would have caught this on the 18th.
+  Only then the pipe: a scheduled job that pulls from one source, rebuilds and
+  commits. **Sync here must mean an automated rebuild, never a live fetch** —
+  take the baked copy away and a TV goes blank when the Wi-Fi does.
+  **Which source is a product decision**: `build.py` says the app repo, but
+  MasjidOne's own pitch is that the platform holds the timetable and every
+  surface runs off it. Settle that before building the pipe.
+
+  **Until the guard exists, re-check the three surfaces agree before
+  re-capturing `public/clients/`** — a capture that contradicts the sentence
+  beside it is worse than no capture.
 
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.

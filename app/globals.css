@@ -849,6 +849,54 @@ html:not(.js) .stack__hint{display:none}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass);
   font-variation-settings:"wght" 600,"wdth" 92}
+/* ---- the one named customer: components/client-taiyabah.tsx --------------
+   Their plum and gold sitting against this page's near-black is deliberate,
+   not a clash to tidy: it is the section's whole argument, and the design
+   note in CLAUDE.md says never to harmonise a masjid's surfaces with ours.
+   Nothing here hardcodes a colour — the captures carry their own. */
+#taiyabah h2 em{font-style:italic;display:block}
+.tb-mark{margin:0 0 var(--s3)}
+.tb-mark img{display:block;height:3.9rem;width:auto}
+
+.tb-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s4);margin-top:var(--s5)}
+.tb-unit{margin:0;flex:0 1 auto;min-width:0}
+.tb-unit figcaption{margin-top:var(--s2);font-size:var(--t-small);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-2)}
+.tb-shell{display:block;background:var(--paper-2);border:var(--hair) solid var(--rule-2);
+  border-radius:.4rem;padding:.4rem}
+.tb-shell img{display:block;width:100%;height:auto;border-radius:.2rem}
+
+.tb-unit--tv{width:min(27rem,100%)}
+.tb-neck{display:block;width:1rem;height:1rem;background:var(--rule-2);margin-inline:auto}
+.tb-foot{display:block;width:8rem;height:.3rem;background:var(--rule-2);margin-inline:auto;
+  border-radius:.2rem}
+
+.tb-unit--lap{width:min(21.5rem,100%)}
+.tb-unit--lap .tb-shell{border-radius:.4rem .4rem 0 0}
+.tb-base{display:block;width:calc(100% + 3.4rem);margin-left:-1.7rem;height:.45rem;
+  background:var(--rule-2);border-radius:0 0 .35rem .35rem}
+
+.tb-unit--ph{width:7.4rem}
+.tb-unit--ph .tb-shell{border-radius:1.2rem;padding:.3rem}
+.tb-unit--ph .tb-shell img{border-radius:1rem}
+
+.tb-what{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:var(--s4);margin:var(--s5) 0 0}
+.tb-what>div{min-width:0}
+.tb-what dt{font-size:var(--t-small);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.tb-what dd{margin:var(--s1) 0 0;color:var(--ink-2);line-height:1.65}
+.tb-note{margin-top:var(--s4);font-size:var(--t-small);line-height:1.6;color:var(--ink-2);
+  max-width:48rem}
+
+/* At 360px three devices cannot sit side by side, and the page body must never
+   scroll sideways, so the two wide ones take the full column instead. */
+@media (max-width:52rem){
+  .tb-unit--tv,.tb-unit--lap{width:100%}
+  /* the deck overhangs the screen by design, which at 360px is 3px of
+     sideways scroll on the whole page. Full width, no overhang, below 52rem. */
+  .tb-base{width:100%;margin-left:0}
+}
+
 .panel{padding-top:var(--s4)}
 .panel[hidden]{display:none}
 .shot{width:100%;height:auto;display:block;border:var(--hair) solid var(--rule);background:var(--paper-2)}
