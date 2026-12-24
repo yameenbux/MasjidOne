@@ -1151,12 +1151,19 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   is that the platform holds the timetable and every surface runs off it.
   Settle that before building the pipe.
 
-  **Also found, and not ours to leave:** twelve tests in that repo were already
-  failing before any of this, every one in the **foyer donate-QR and
-  foyer-content.json** suites — the donation path on the foyer TVs. Confirmed
-  pre-existing by running the suite on the unmodified checkout. That is why CI
-  runs the one check rather than `npm test`; the suite belongs in CI once those
-  twelve are green.
+  **A correction worth keeping, because the mistake is the instructive part.**
+  This entry previously recorded twelve failing tests in that repo, in the
+  foyer donate-QR suites, and CI was built around avoiding them. They were
+  failing in one checkout only — `Cannot find module 'pngjs'`, a declared
+  devDependency that had simply never been installed. With `npm install` run
+  the suite is 192 tests, 191 pass, 0 fail. The donate path was always fine,
+  and the whole suite now runs in CI (`08d3358`).
+  Checking that the same twelve failed on the *unmodified* checkout was right,
+  and it did prove the failures were not caused by the change in hand. It did
+  not prove they were caused by the repository, which is what got written
+  down. **"Not mine" and "theirs" are different findings**, and this file has
+  made that error before — see the `DROP FUNCTION` entry, "an accurate
+  observation with the wrong implied cause".
 
   **Until the guard exists, re-check the three surfaces agree before
   re-capturing `public/clients/`** — a capture that contradicts the sentence
