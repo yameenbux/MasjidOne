@@ -490,6 +490,53 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    to trust with five hundred children's details should not first be shown
    another masjid's name used as advertising. The furthest any public copy goes
    is **"a mosque in Bolton"**.
+
+   **ONE MASJID IS NAMED, IN EXACTLY ONE PLACE. Changed 24 December 2026 at the
+   founder's instruction, with Taiyabah Masjid's written permission held.** The
+   FAQ answer to "Is the madrasah portal built, or is it still coming?" in
+   `components/ui/faq-section.tsx` now says **"at Taiyabah Masjid in Bolton"**.
+   Everywhere else still says "a mosque in Bolton", and that is the whole of
+   the exception rather than the start of a migration.
+
+   **Why one and not all ten.** A customer's name repeated down a page is
+   advertising with their name, which is the thing this rule objects to. One
+   mention, in the answer where a committee is actually testing whether the
+   thing is real, does the work that ten would only dilute.
+
+   **What made it worth doing was not the name.** Their site went live on
+   their own domain between 22 and 24 December 2026 — `taiyabahmasjid.com` now
+   serves the MasjidOne-built site rather than the WordPress one that stood
+   there, the staging build at `taiyabahwebsite.ysbdesigns.uk` is retired, and
+   the footer carries the `powered-by` credit back to us. So there is now a
+   real mosque's website a committee can open on their own phone, which is
+   evidence a template competitor cannot fake. The name is only what lets
+   somebody go and look.
+
+   **The cutover silently broke `/admin/`, and that is the lesson to keep.**
+   `MASJID_PORTALS` and `MASJID_SCREENS` in `lib/platform.ts` still pointed at
+   the staging host, which now 404s — so the support console's "what the
+   building is displaying" preview framed a dead page and the staff door was a
+   dead link. Both are repointed at `https://www.taiyabahmasjid.com`. Nothing
+   failed a build, because a hostname that resolves to a 404 is not a type
+   error. **A masjid changing domain is a code change in this repository**, and
+   `MASJID_SCREENS` feeds `frame-src`, so it is also a CSP change: verified in
+   a browser across twelve routes, zero violations, and their site sends no
+   `X-Frame-Options`, so the preview does frame.
+
+   **Those two constants were also publishing the masjid's name on every page
+   all along**, in the CSP `<meta>` tag — including the 404 — because a
+   hostname carried it. The commit that introduced them is titled "Stop naming
+   the masjid, everywhere a stranger can read it". Moot now that the name is
+   permitted, but the shape of the mistake is not: this rule covers hostnames,
+   not just prose.
+
+   **What it does NOT license.** No customer name in
+   `components/structured-data.tsx` — a customer does not belong in our
+   JSON-LD. No logos, no testimonials, no counts; content rule 6 is untouched.
+   And naming them does not move any usage claim: as of 24 December the
+   madrasah side still has no register submitted and no fee charged, so
+   "built, and in a masjid" remains the limit there. Naming a masjid makes an
+   overstated claim easier to check, not harder.
    This is a position, not a limitation — say so when asked, because it lands
    correctly with the people you are selling to. If a prospect wants a
    reference, seek that masjid's permission and introduce them directly.

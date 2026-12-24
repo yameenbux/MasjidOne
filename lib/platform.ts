@@ -42,7 +42,7 @@ export const PLATFORM_ANON_KEY = "sb_publishable_mOPuQKVP8WCTlBF2Qa1DVw_r_Tra5OO
  * at which point my_masjids() can return it and this map goes away.
  */
 export const MASJID_PORTALS: Record<string, string> = {
-  taiyabah: "https://taiyabahwebsite.ysbdesigns.uk/portal/",
+  taiyabah: "https://www.taiyabahmasjid.com/portal/",
 };
 
 /**
@@ -61,7 +61,7 @@ export const MASJID_PORTALS: Record<string, string> = {
  * public face, and a masjid may well change one without the other.
  */
 export const MASJID_SCREENS: Record<string, string> = {
-  taiyabah: "https://taiyabahwebsite.ysbdesigns.uk/",
+  taiyabah: "https://www.taiyabahmasjid.com/",
 };
 
 /**
