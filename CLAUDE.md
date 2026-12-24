@@ -1132,15 +1132,31 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   the app repo as the source; the copying is just manual, and nobody noticed
   for six days.
 
-  **The cheap fix first, before the clever one.** A test in the screens repo
-  that fetches the app repo's timetable JSON and fails if it differs, run in
-  CI and on a daily schedule. Hours, and it would have caught this on the 18th.
-  Only then the pipe: a scheduled job that pulls from one source, rebuilds and
-  commits. **Sync here must mean an automated rebuild, never a live fetch** —
-  take the baked copy away and a TV goes blank when the Wi-Fi does.
-  **Which source is a product decision**: `build.py` says the app repo, but
-  MasjidOne's own pitch is that the platform holds the timetable and every
-  surface runs off it. Settle that before building the pipe.
+  **THE GUARD IS BUILT** (`4cd5c20`, 24 December 2026).
+  `tests/source.test.mjs` in the screens repo fetches each year from the app
+  repo and compares whole day records — a wrong hijri date is also a wrong
+  screen. `.github/workflows/timetable-source.yml` runs it on push and daily
+  at 06:43 UTC; **daily is the part that matters**, because the drift is caused
+  by a change made in the *other* repo and a push-only check would have stayed
+  green through all six days. It skips rather than fails when offline, and it
+  avoids `tests/helpers.mjs`, which loads Playwright at module scope. Proven
+  three ways: passes clean, fails readably on a planted drift, skips when the
+  source is unreachable. First CI run green.
+
+  **Still open: the pipe, and which source feeds it.** The guard reports drift;
+  it does not prevent it, and somebody still copies the file by hand.
+  **Sync here must mean an automated rebuild, never a live fetch** — take the
+  baked copy away and a TV goes blank when the Wi-Fi does. **Which source is a
+  product decision**: `build.py` says the app repo, but MasjidOne's own pitch
+  is that the platform holds the timetable and every surface runs off it.
+  Settle that before building the pipe.
+
+  **Also found, and not ours to leave:** twelve tests in that repo were already
+  failing before any of this, every one in the **foyer donate-QR and
+  foyer-content.json** suites — the donation path on the foyer TVs. Confirmed
+  pre-existing by running the suite on the unmodified checkout. That is why CI
+  runs the one check rather than `npm test`; the suite belongs in CI once those
+  twelve are green.
 
   **Until the guard exists, re-check the three surfaces agree before
   re-capturing `public/clients/`** — a capture that contradicts the sentence
