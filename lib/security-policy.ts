@@ -92,6 +92,19 @@ const MASJID_ORIGINS = origins(
 const FONTS_CSS = "https://fonts.googleapis.com";
 const FONTS_FILES = "https://fonts.gstatic.com";
 
+/* The mirror the arrival section's film and its poster are served from. It
+   feeds media-src (the film is a <video>) and img-src (the poster is an
+   <img>). Name it in neither and the section fails silently -- a blocked
+   media load throws nothing at build time.
+
+   IT NO LONGER FEEDS connect-src, as of 21 December 2026. The section's
+   ambience used to be fetched from here with fetch() and decoded into
+   buffers, which is the only reason connect-src ever named it. The sound is
+   now eight files in public/audio/, so the fetches are same-origin. If a
+   future change pulls any of them back off this origin, connect-src has to
+   name it again. See components/ui/arrival-palace-scroll.tsx. */
+const MEDIA_CDN = "https://cdn.21st.dev";
+
 const DIRECTIVES: Record<string, string[]> = {
   "default-src": ["'self'"],
 
@@ -108,7 +121,7 @@ const DIRECTIVES: Record<string, string[]> = {
   /* data: for the inline SVG previews and the TOTP enrolment QR code, which
      supabase-js returns as a data URI. The platform origin serves the `brand`
      bucket's images to the support console. */
-  "img-src": ["'self'", "data:", "blob:", ...API_ORIGINS],
+  "img-src": ["'self'", "data:", "blob:", MEDIA_CDN, ...API_ORIGINS],
 
   "connect-src": ["'self'", ...API_ORIGINS, ...FORM_ORIGINS],
 
@@ -116,7 +129,7 @@ const DIRECTIVES: Record<string, string[]> = {
      with no masjid configured, which correctly forbids framing anything. */
   "frame-src": ["'self'", ...MASJID_ORIGINS],
 
-  "media-src": ["'self'"],
+  "media-src": ["'self'", MEDIA_CDN],
   "worker-src": ["'self'", "blob:"],
   "manifest-src": ["'self'"],
 

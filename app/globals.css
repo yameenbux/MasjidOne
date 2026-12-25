@@ -7,72 +7,86 @@
    Paper, bottle green and brass, expressed as HSL triples.
    --------------------------------------------------------------- */
 @layer base {
+  /* The same values in all three blocks. The site is one surface now: a
+     near-black ground with ivory type and a single gold accent, which is the
+     arrival section's own palette carried out across every page. There is
+     nothing left to toggle between, so the toggle is gone from the header --
+     see components/site-sections.tsx. The blocks are kept rather than
+     collapsed because the house rule is that all three stay in sync, and a
+     future light variant has to be written into all three or it will break
+     in one of them. */
   :root {
-    --background: 47 27% 94%;      /* paper      */
-    --foreground: 154 28% 10%;     /* ink        */
-    --card: 47 27% 94%;
-    --card-foreground: 154 28% 10%;
-    --popover: 47 27% 94%;
-    --popover-foreground: 154 28% 10%;
-    --primary: 162 56% 11%;        /* board      */
-    --primary-foreground: 47 27% 94%;
-    --secondary: 40 41% 58%;       /* board brass*/
-    --secondary-foreground: 162 56% 11%;
-    --muted: 46 24% 89%;
-    --muted-foreground: 152 10% 34%;
-    --accent: 38 47% 38%;          /* brass      */
-    --accent-foreground: 47 27% 94%;
-    --destructive: 0 62% 46%;
-    --destructive-foreground: 47 27% 94%;
-    --border: 46 17% 80%;
-    --input: 46 17% 80%;
-    --ring: 38 47% 38%;
+    --background: 30 5% 8%;        /* base       */
+    --foreground: 35 44% 92%;      /* ivory      */
+    --card: 40 6% 11%;
+    --card-foreground: 35 44% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 35 44% 92%;
+    --primary: 37 47% 60%;         /* gold leads */
+    --primary-foreground: 30 5% 8%;
+    --secondary: 40 6% 11%;
+    --secondary-foreground: 37 47% 60%;
+    --muted: 40 6% 11%;
+    --muted-foreground: 37 8% 58%;
+    --accent: 37 47% 60%;
+    --accent-foreground: 30 5% 8%;
+    --destructive: 0 62% 56%;
+    --destructive-foreground: 35 44% 92%;
+    --border: 38 7% 22%;
+    --input: 38 7% 22%;
+    --ring: 37 47% 60%;
     --radius: 0.5rem;
-    --font-archivo: "Archivo";
-    --font-newsreader: "Newsreader";
+    --font-sans: "Albert Sans";
+    --font-serif: "Instrument Serif";
   }
   .dark, :root[data-theme="dark"] {
-    --background: 171 45% 6%;
-    --foreground: 45 27% 88%;
-    --card: 158 44% 10%;
-    --card-foreground: 45 27% 88%;
-    --popover: 158 44% 10%;
-    --popover-foreground: 45 27% 88%;
-    --primary: 38 48% 60%;         /* brass leads in the dark */
-    --primary-foreground: 171 45% 6%;
-    --secondary: 158 44% 10%;
-    --secondary-foreground: 38 48% 60%;
-    --muted: 162 40% 8%;
-    --muted-foreground: 150 9% 61%;
-    --accent: 38 48% 60%;
-    --accent-foreground: 171 45% 6%;
+    --background: 30 5% 8%;        /* base       */
+    --foreground: 35 44% 92%;      /* ivory      */
+    --card: 40 6% 11%;
+    --card-foreground: 35 44% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 35 44% 92%;
+    --primary: 37 47% 60%;         /* gold leads */
+    --primary-foreground: 30 5% 8%;
+    --secondary: 40 6% 11%;
+    --secondary-foreground: 37 47% 60%;
+    --muted: 40 6% 11%;
+    --muted-foreground: 37 8% 58%;
+    --accent: 37 47% 60%;
+    --accent-foreground: 30 5% 8%;
     --destructive: 0 62% 56%;
-    --destructive-foreground: 45 27% 88%;
-    --border: 157 27% 15%;
-    --input: 157 27% 15%;
-    --ring: 38 48% 60%;
+    --destructive-foreground: 35 44% 92%;
+    --border: 38 7% 22%;
+    --input: 38 7% 22%;
+    --ring: 37 47% 60%;
+    --radius: 0.5rem;
+    --font-sans: "Albert Sans";
+    --font-serif: "Instrument Serif";
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --background: 171 45% 6%;
-      --foreground: 45 27% 88%;
-      --card: 158 44% 10%;
-      --card-foreground: 45 27% 88%;
-      --popover: 158 44% 10%;
-      --popover-foreground: 45 27% 88%;
-      --primary: 38 48% 60%;
-      --primary-foreground: 171 45% 6%;
-      --secondary: 158 44% 10%;
-      --secondary-foreground: 38 48% 60%;
-      --muted: 162 40% 8%;
-      --muted-foreground: 150 9% 61%;
-      --accent: 38 48% 60%;
-      --accent-foreground: 171 45% 6%;
-      --destructive: 0 62% 56%;
-      --destructive-foreground: 45 27% 88%;
-      --border: 157 27% 15%;
-      --input: 157 27% 15%;
-      --ring: 38 48% 60%;
+    --background: 30 5% 8%;        /* base       */
+    --foreground: 35 44% 92%;      /* ivory      */
+    --card: 40 6% 11%;
+    --card-foreground: 35 44% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 35 44% 92%;
+    --primary: 37 47% 60%;         /* gold leads */
+    --primary-foreground: 30 5% 8%;
+    --secondary: 40 6% 11%;
+    --secondary-foreground: 37 47% 60%;
+    --muted: 40 6% 11%;
+    --muted-foreground: 37 8% 58%;
+    --accent: 37 47% 60%;
+    --accent-foreground: 30 5% 8%;
+    --destructive: 0 62% 56%;
+    --destructive-foreground: 35 44% 92%;
+    --border: 38 7% 22%;
+    --input: 38 7% 22%;
+    --ring: 37 47% 60%;
+    --radius: 0.5rem;
+    --font-sans: "Albert Sans";
+    --font-serif: "Instrument Serif";
     }
   }
 }
@@ -86,65 +100,104 @@
    :root  /  @media (prefers-color-scheme: dark)  /  [data-theme="dark"]
    ============================================================ */
 :root{
-  --paper:#F3F1EA; --paper-2:#EAE7DD;
+  --paper:#141312; --paper-2:#1D1C1A;
   /* THE ONE SURFACE THAT MUST NOT FOLLOW THE THEME. A QR code has to be dark
-     on light to scan, so a plate that goes dark in dark mode produces a code
-     no camera can read. It is declared in all three theme blocks with the same
-     value rather than hardcoded at the rule, so it is still a token and still
-     greppable — the rule about hex literals is about findability, and a value
-     that is deliberately constant is not an exception to it. */
+     on light to scan, so a plate that goes dark produces a code no camera can
+     read. Declared in all three blocks with the same value rather than
+     hardcoded at the rule: the hex-literal rule is about findability, and a
+     value that is deliberately constant is not an exception to it. */
   --qr-plate:#FFFFFF;
-  --board:#0C2A21; --board-ink:#EDE9DD;
-  --board-rule:#2C4C40; --board-ink-2:#93A69B; --board-brass:#C0A46A;
-  /* Darkened twice, both times to clear AA for normal text. #8E6D33 measured
-     4.24:1 on --paper; #886831 fixed that but still read 4.17:1 on --paper-2,
-     which is the surface the module cards use. #7D5F2D clears both: 5.17:1 on
-     --paper and 4.79:1 on --paper-2. */
-  --brass:#7D5F2D; --brass-2:#C0A46A;
-  --ink:#12201A; --ink-2:#4E5F57;
-  --rule:#D5D1C4; --rule-2:#B4AE9D;
-  --cta-bg:#0C2A21; --cta-fg:#F3F1EA;
-  /* Scrim under a caption sitting on a screenshot. Theme-invariant on purpose:
-     it darkens photography, not the page, so it does not flip with the theme. */
-  /* .72 left the brass tag at 4.06:1 over the lightest capture, under AA for
-     normal text. .80 puts it at 5.4:1 and the caption at 10.7:1. */
+  /* The board was a bottle green prayer-time board. It is now the raised
+     surface of the same near-black ground, because the page itself is dark
+     and a green panel on it would be the only green left on the site. */
+  --board:#1D1C1A; --board-ink:#F3EBE0;
+  --board-rule:#38352F; --board-ink-2:#9C958A; --board-brass:#C9A468;
+  /* One gold, light and dark alike. Measured on --paper: 8.1:1, so it clears
+     AA for normal text with room to spare -- the old brass had to be darkened
+     twice to clear 4.5:1 on paper, and that pressure is gone now the ground
+     is dark. --brass-2 is the dimmer cut, for a rule or a hover. */
+  --brass:#C9A468; --brass-2:#A8884F;
+  /* Ivory at 15.9:1 and the soft ivory at 6.4:1, both on --paper. */
+  --ink:#F3EBE0; --ink-2:#9C958A;
+  --rule:#2A2825; --rule-2:#3C3934;
+  --cta-bg:#C9A468; --cta-fg:#141312;
+  /* Scrim under a caption sitting on a screenshot. Theme-invariant on
+     purpose: it darkens photography, not the page. */
   --shade-1:rgb(0 0 0 / .80); --shade-2:rgb(0 0 0 / .52);
-  /* Spinning-border CTA. Existing palette values only. */
-  --beam:#C0A46A; --beam-rim:#2C4C40; --beam-sheen:#2C4C40;
-  /* Static connector in the modules diagram. It has to carry the diagram's
-     meaning on its own for anyone with prefers-reduced-motion, so it is a
-     step stronger than --rule-2. */
-  --beam-line:#857F6E;
-  --btn-fill:#C0A46A; --btn-fill-fg:#0C2A21;
-  color-scheme:light;
+  --beam:#C9A468; --beam-rim:#3C3934; --beam-sheen:#F3EBE0;
+  /* Static connector in the modules diagram. It carries the diagram's meaning
+     on its own for anyone with prefers-reduced-motion, so it is a step
+     stronger than --rule-2. */
+  --beam-line:#6B655B;
+  --btn-fill:#C9A468; --btn-fill-fg:#141312;
+  color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#081513; --paper-2:#0D1E19;
-    --qr-plate:#FFFFFF;          /* unchanged on purpose — see :root */
-    --board:#0E241C; --board-ink:#E7E3D7;
-    --board-rule:#2A4A3C; --board-ink-2:#8DA096; --board-brass:#C9A567;
-    --brass:#C9A567; --brass-2:#8C7240;
-    --ink:#E9E5D9; --ink-2:#92A49B;
-    --rule:#1D322A; --rule-2:#2B4438;
-    --cta-bg:#C9A567; --cta-fg:#081513;
-    --beam:#E7E3D7; --beam-rim:#8C7240; --beam-sheen:#E7E3D7;
-    --beam-line:#4A7563;
-    --btn-fill:#0E241C; --btn-fill-fg:#C9A567;
-    color-scheme:dark;
+  --paper:#141312; --paper-2:#1D1C1A;
+  /* THE ONE SURFACE THAT MUST NOT FOLLOW THE THEME. A QR code has to be dark
+     on light to scan, so a plate that goes dark produces a code no camera can
+     read. Declared in all three blocks with the same value rather than
+     hardcoded at the rule: the hex-literal rule is about findability, and a
+     value that is deliberately constant is not an exception to it. */
+  --qr-plate:#FFFFFF;
+  /* The board was a bottle green prayer-time board. It is now the raised
+     surface of the same near-black ground, because the page itself is dark
+     and a green panel on it would be the only green left on the site. */
+  --board:#1D1C1A; --board-ink:#F3EBE0;
+  --board-rule:#38352F; --board-ink-2:#9C958A; --board-brass:#C9A468;
+  /* One gold, light and dark alike. Measured on --paper: 8.1:1, so it clears
+     AA for normal text with room to spare -- the old brass had to be darkened
+     twice to clear 4.5:1 on paper, and that pressure is gone now the ground
+     is dark. --brass-2 is the dimmer cut, for a rule or a hover. */
+  --brass:#C9A468; --brass-2:#A8884F;
+  /* Ivory at 15.9:1 and the soft ivory at 6.4:1, both on --paper. */
+  --ink:#F3EBE0; --ink-2:#9C958A;
+  --rule:#2A2825; --rule-2:#3C3934;
+  --cta-bg:#C9A468; --cta-fg:#141312;
+  /* Scrim under a caption sitting on a screenshot. Theme-invariant on
+     purpose: it darkens photography, not the page. */
+  --shade-1:rgb(0 0 0 / .80); --shade-2:rgb(0 0 0 / .52);
+  --beam:#C9A468; --beam-rim:#3C3934; --beam-sheen:#F3EBE0;
+  /* Static connector in the modules diagram. It carries the diagram's meaning
+     on its own for anyone with prefers-reduced-motion, so it is a step
+     stronger than --rule-2. */
+  --beam-line:#6B655B;
+  --btn-fill:#C9A468; --btn-fill-fg:#141312;
+  color-scheme:dark;
   }
 }
 :root[data-theme="dark"],.dark{
-  --paper:#081513; --paper-2:#0D1E19;
-  --qr-plate:#FFFFFF;            /* unchanged on purpose — see :root */
-  --board:#0E241C; --board-ink:#E7E3D7;
-  --board-rule:#2A4A3C; --board-ink-2:#8DA096; --board-brass:#C9A567;
-  --brass:#C9A567; --brass-2:#8C7240;
-  --ink:#E9E5D9; --ink-2:#92A49B;
-  --rule:#1D322A; --rule-2:#2B4438;
-  --cta-bg:#C9A567; --cta-fg:#081513;
-  --beam-line:#4A7563;
-  --btn-fill:#0E241C; --btn-fill-fg:#C9A567;
+  --paper:#141312; --paper-2:#1D1C1A;
+  /* THE ONE SURFACE THAT MUST NOT FOLLOW THE THEME. A QR code has to be dark
+     on light to scan, so a plate that goes dark produces a code no camera can
+     read. Declared in all three blocks with the same value rather than
+     hardcoded at the rule: the hex-literal rule is about findability, and a
+     value that is deliberately constant is not an exception to it. */
+  --qr-plate:#FFFFFF;
+  /* The board was a bottle green prayer-time board. It is now the raised
+     surface of the same near-black ground, because the page itself is dark
+     and a green panel on it would be the only green left on the site. */
+  --board:#1D1C1A; --board-ink:#F3EBE0;
+  --board-rule:#38352F; --board-ink-2:#9C958A; --board-brass:#C9A468;
+  /* One gold, light and dark alike. Measured on --paper: 8.1:1, so it clears
+     AA for normal text with room to spare -- the old brass had to be darkened
+     twice to clear 4.5:1 on paper, and that pressure is gone now the ground
+     is dark. --brass-2 is the dimmer cut, for a rule or a hover. */
+  --brass:#C9A468; --brass-2:#A8884F;
+  /* Ivory at 15.9:1 and the soft ivory at 6.4:1, both on --paper. */
+  --ink:#F3EBE0; --ink-2:#9C958A;
+  --rule:#2A2825; --rule-2:#3C3934;
+  --cta-bg:#C9A468; --cta-fg:#141312;
+  /* Scrim under a caption sitting on a screenshot. Theme-invariant on
+     purpose: it darkens photography, not the page. */
+  --shade-1:rgb(0 0 0 / .80); --shade-2:rgb(0 0 0 / .52);
+  --beam:#C9A468; --beam-rim:#3C3934; --beam-sheen:#F3EBE0;
+  /* Static connector in the modules diagram. It carries the diagram's meaning
+     on its own for anyone with prefers-reduced-motion, so it is a step
+     stronger than --rule-2. */
+  --beam-line:#6B655B;
+  --btn-fill:#C9A468; --btn-fill-fg:#141312;
   color-scheme:dark;
 }
 
@@ -167,13 +220,42 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ONE GRAIN LAYER FOR THE WHOLE PAGE. The arrival section used to carry its
+   own, pinned inside itself, and it stopped dead where that section ended:
+   measured at the seam, the ground above read 20.3 mean with variance and the
+   ground below exactly 19.00 flat, and the eye finds that edge across the full
+   width even though no pixel steps. The section's own note says the grain has
+   to "run on across the handover without a seam", so this is that intent
+   carried out rather than a departure from it.
+
+   The tile is still drawn once in components/ui/arrival-palace-scroll.tsx,
+   because it has to know the screen: 256 grains shown 256 / density CSS pixels
+   wide puts one grain on one device pixel. That effect now writes --grain and
+   --grain-size here instead of styling its own element. Until it has run the
+   variables are unset and this layer draws nothing, which is also what happens
+   with JavaScript off -- the page is simply ungrained, never broken.
+
+   Fixed rather than absolute, so it does not scroll against the page; above
+   everything, because that is what grain is; and pointer-events none, so it
+   never takes a click. */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  pointer-events:none;
+  background-image:var(--grain);
+  background-repeat:repeat;
+  background-size:var(--grain-size);
+  image-rendering:pixelated;
+}
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--font-archivo),system-ui,sans-serif; font-size:var(--t-body);
+  font-family:var(--font-sans),system-ui,sans-serif; font-size:var(--t-body);
   font-variation-settings:"wdth" 100; line-height:1.55;
   overflow-x:hidden; -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:var(--font-newsreader),Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.015em;margin:0}
+h1,h2,h3{font-family:var(--font-serif),Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.015em;margin:0}
 h1{font-size:var(--t-display)}
 h2{font-size:var(--t-h2)}
 h3{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.005em}
@@ -292,7 +374,7 @@ ul{margin:0;padding:0;list-style:none}
    on the board without a second copy of the file. */
 .brand__mark{height:1.5em;width:auto;flex:0 0 auto;color:var(--brass)}
 .ftr .brand__mark{color:var(--board-brass)}
-.brand i{font-family:var(--font-newsreader),Georgia,serif;font-style:italic;font-weight:400;color:var(--brass);font-size:1.2em}
+.brand i{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;color:var(--brass);font-size:1.2em}
 .nav{display:none;gap:var(--s3);margin-left:auto;font-size:var(--t-small);color:var(--ink-2)}
 .nav a{text-decoration:none;transition:color .2s ease}
 .nav a:hover{color:var(--brass)}
@@ -348,7 +430,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 html:not(.js) .stack__scrim{display:none}
 .stack__h1{
-  font-family:var(--font-newsreader),Georgia,serif;font-weight:400;
+  font-family:var(--font-serif),Georgia,serif;font-weight:400;
   font-size:clamp(1.9rem,5vw,4rem);line-height:1.04;letter-spacing:-.02em;
   margin:0;max-width:18ch;text-wrap:balance;color:var(--ink);
 }
@@ -539,7 +621,7 @@ html:not(.js) .stack__hint{display:none}
   font-variation-settings:"wdth" 82,"wght" 600;color:var(--ink-2);
 }
 .bento__h{margin:0;font-size:var(--t-h3);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-.bento__h--sm{font-family:var(--font-archivo),sans-serif;font-size:var(--t-body);
+.bento__h--sm{font-family:var(--font-sans),sans-serif;font-size:var(--t-body);
   font-variation-settings:"wght" 600;line-height:1.35;letter-spacing:-.005em}
 .bento__p{margin:0;color:var(--ink-2);font-size:var(--t-small);line-height:1.6}
 .bento__list{
@@ -557,7 +639,6 @@ html:not(.js) .stack__hint{display:none}
 .bento__cell--bridge .bento__tag{color:var(--board-brass)}
 .bento__cell--bridge .bento__p{color:var(--board-ink-2)}
 .bento__cell--bridge .tag--dev{color:var(--board-brass)}
-.bento__cell--cost{background:var(--paper-2)}
 
 
 /* The seam draws across the top of the bridge as it enters — the gap between
@@ -583,9 +664,9 @@ html:not(.js) .stack__hint{display:none}
 }
 
 .join__quote{margin:0}
-.join__quote p{max-width:44rem;font-family:var(--font-newsreader),Georgia,serif;font-style:italic;font-weight:300;
+.join__quote p{max-width:44rem;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:300;
   font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.28;letter-spacing:-.01em;margin:0}
-.join__quote cite{display:block;margin-top:var(--s2);font-family:var(--font-archivo),sans-serif;
+.join__quote cite{display:block;margin-top:var(--s2);font-family:var(--font-sans),sans-serif;
   font-style:normal;font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;
   font-variation-settings:"wdth" 82,"wght" 600;color:var(--ink-2)}
 
@@ -612,7 +693,7 @@ html:not(.js) .stack__hint{display:none}
   font-variation-settings:"wdth" 82,"wght" 600;color:var(--ink-2)}
 .cmp__head{padding:var(--s3) var(--s2);vertical-align:bottom;font-weight:400;width:23.33%}
 .cmp__name{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;
-  font-family:var(--font-newsreader),Georgia,serif;font-size:var(--t-h3);
+  font-family:var(--font-serif),Georgia,serif;font-size:var(--t-h3);
   line-height:1.25;letter-spacing:-.005em}
 .cmp__summary{display:block;margin-top:var(--s1);font-size:var(--t-small);
   line-height:1.5;color:var(--ink-2);max-width:16rem}
@@ -716,7 +797,7 @@ html:not(.js) .stack__hint{display:none}
    inside a circle of known diameter. On --t-h2 it kept growing with the
    viewport and overflowed the hub at 1280 and up (184px of text in a 176px
    circle). The header wordmark is sized the same way, for the same reason. */
-.dgm__mark{font-family:var(--font-newsreader),Georgia,serif;font-size:2.25rem;
+.dgm__mark{font-family:var(--font-serif),Georgia,serif;font-size:2.25rem;
   letter-spacing:-.015em;line-height:1;white-space:nowrap}
 .dgm__mark i{font-style:italic;color:var(--board-brass)}
 .dgm__hubsub{font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;
@@ -733,11 +814,20 @@ html:not(.js) .stack__hint{display:none}
 .mod p{margin:0;color:var(--ink-2);max-width:42rem}
 .tag{
   font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;
-  font-variation-settings:"wdth" 82,"wght" 600;font-family:var(--font-archivo),sans-serif;
+  font-variation-settings:"wdth" 82,"wght" 600;font-family:var(--font-sans),sans-serif;
   padding:.25em .6em;border:var(--hair) solid currentColor;white-space:nowrap;line-height:1.4;
 }
 .tag--live{color:var(--brass)}
 .tag--dev{color:var(--ink-2)}
+/* Was --board-brass, because this tag was born on the board-coloured plan
+   card. That card went with the pricing block; the only thing wearing this
+   class now is the featured column head in components/ui/comparison-02.tsx,
+   whose background is --paper-2. --board-brass is the brass mixed for the
+   dark board and scored 1.94:1 there — below the 3:1 floor, let alone 4.5.
+   --brass is the paper-context token and the one .tag--live already uses.
+   If a tag ever goes back on the board, override it in that context the way
+   .bento__cell--bridge .tag--dev does, rather than changing this. */
+.tag--rec{color:var(--brass)}
 
 /* ============================================================
    PREVIEWS — tabs
@@ -759,88 +849,59 @@ html:not(.js) .stack__hint{display:none}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass);
   font-variation-settings:"wght" 600,"wdth" 92}
+/* ---- the one named customer: components/client-taiyabah.tsx --------------
+   Their plum and gold sitting against this page's near-black is deliberate,
+   not a clash to tidy: it is the section's whole argument, and the design
+   note in CLAUDE.md says never to harmonise a masjid's surfaces with ours.
+   Nothing here hardcodes a colour — the captures carry their own. */
+#taiyabah h2 em{font-style:italic;display:block}
+.tb-mark{margin:0 0 var(--s3)}
+.tb-mark img{display:block;height:3.9rem;width:auto}
+
+.tb-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s4);margin-top:var(--s5)}
+.tb-unit{margin:0;flex:0 1 auto;min-width:0}
+.tb-unit figcaption{margin-top:var(--s2);font-size:var(--t-small);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-2)}
+.tb-shell{display:block;background:var(--paper-2);border:var(--hair) solid var(--rule-2);
+  border-radius:.4rem;padding:.4rem}
+.tb-shell img{display:block;width:100%;height:auto;border-radius:.2rem}
+
+.tb-unit--tv{width:min(27rem,100%)}
+.tb-neck{display:block;width:1rem;height:1rem;background:var(--rule-2);margin-inline:auto}
+.tb-foot{display:block;width:8rem;height:.3rem;background:var(--rule-2);margin-inline:auto;
+  border-radius:.2rem}
+
+.tb-unit--lap{width:min(21.5rem,100%)}
+.tb-unit--lap .tb-shell{border-radius:.4rem .4rem 0 0}
+.tb-base{display:block;width:calc(100% + 3.4rem);margin-left:-1.7rem;height:.45rem;
+  background:var(--rule-2);border-radius:0 0 .35rem .35rem}
+
+.tb-unit--ph{width:7.4rem}
+.tb-unit--ph .tb-shell{border-radius:1.2rem;padding:.3rem}
+.tb-unit--ph .tb-shell img{border-radius:1rem}
+
+.tb-what{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:var(--s4);margin:var(--s5) 0 0}
+.tb-what>div{min-width:0}
+.tb-what dt{font-size:var(--t-small);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.tb-what dd{margin:var(--s1) 0 0;color:var(--ink-2);line-height:1.65}
+.tb-note{margin-top:var(--s4);font-size:var(--t-small);line-height:1.6;color:var(--ink-2);
+  max-width:48rem}
+
+/* At 360px three devices cannot sit side by side, and the page body must never
+   scroll sideways, so the two wide ones take the full column instead. */
+@media (max-width:52rem){
+  .tb-unit--tv,.tb-unit--lap{width:100%}
+  /* the deck overhangs the screen by design, which at 360px is 3px of
+     sideways scroll on the whole page. Full width, no overhang, below 52rem. */
+  .tb-base{width:100%;margin-left:0}
+}
+
 .panel{padding-top:var(--s4)}
 .panel[hidden]{display:none}
 .shot{width:100%;height:auto;display:block;border:var(--hair) solid var(--rule);background:var(--paper-2)}
 .cap{font-size:var(--t-small);color:var(--ink-2);margin-top:var(--s2);max-width:40rem}
 
-/* ============================================================
-   PRICING — begins/jamāʿah two-column rhythm, reused
-   ============================================================ */
-.price{border-top:var(--hair) solid var(--rule-2);margin-top:var(--s4)}
-.price__row{
-  display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s3);align-items:baseline;
-  padding-block:var(--s3);border-bottom:var(--hair) solid var(--rule);
-}
-.price__row h3{grid-column:1;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-/* Specificity note: must out-rank `.price__row p` (0,1,1) below, hence 0,2,0. */
-.price__row .price__fig{grid-column:2;grid-row:1;font-size:clamp(1.6rem,3vw,2.2rem);
-  font-family:var(--font-newsreader),Georgia,serif;letter-spacing:-.02em;white-space:nowrap;
-  color:var(--ink);align-self:baseline}
-.price__row .price__fig small{font-family:var(--font-archivo),sans-serif;font-size:var(--t-small);
-  color:var(--ink-2);letter-spacing:0;margin-left:.35rem}
-.price__row p{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:var(--t-small);max-width:44rem}
-.price__note{margin-top:var(--s3);font-size:var(--t-small);color:var(--ink-2);max-width:42rem}
-
-/* Payment-terms toggle. Square, hairline — the segmented control from the
-   reference component, minus the pill and the confetti. */
-.seg{display:inline-flex;margin-top:var(--s4);border:var(--hair) solid var(--rule-2)}
-.seg__btn{
-  font:inherit;font-size:var(--t-small);font-variation-settings:"wght" 500,"wdth" 92;
-  background:transparent;border:0;color:var(--ink-2);padding:.72em 1.1em;cursor:pointer;
-  border-radius:0;transition:color .2s ease,background-color .28s ease;
-}
-.seg__btn + .seg__btn{border-left:var(--hair) solid var(--rule-2)}
-.seg__btn[aria-pressed="false"]:hover{color:var(--ink)}
-.seg__btn[aria-pressed="true"]{
-  background:var(--cta-bg);color:var(--cta-fg);font-variation-settings:"wght" 600,"wdth" 92;
-}
-.seg__hint{margin-top:var(--s2);font-size:var(--t-small);color:var(--ink-2);max-width:42rem}
-
-/* Included-feature list. CSS tick, so no decorative SVG needing an aria-label. */
-.feat{display:grid;gap:.5rem}
-.feat li{position:relative;padding-left:1.5rem;font-size:var(--t-small);color:var(--ink-2)}
-.feat li::before{
-  content:"";position:absolute;left:.2rem;top:.4em;width:.5rem;height:.26rem;
-  border-left:1.5px solid var(--brass);border-bottom:1.5px solid var(--brass);
-  transform:rotate(-45deg);
-}
-
-/* Plan cards. The card grid from the reference component, in the board
-   vernacular: square corners, hairline borders, no shadow, left-aligned. */
-.plans{display:grid;gap:var(--s3);margin-top:var(--s4)}
-@media (min-width:52em){
-  .plans{grid-template-columns:repeat(2,1fr);gap:var(--s4);align-items:start}
-  /* The reference lifts its emphasised card. A static offset does the same
-     job without fighting the reveal transform. */
-  .plan--board{margin-top:calc(var(--s4) * -1)}
-}
-.plan{
-  display:flex;flex-direction:column;gap:var(--s3);
-  padding:var(--s4);border:var(--hair) solid var(--rule-2);
-}
-.plan__hd{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
-.plan__hd h3{margin:0}
-.plan__fig{
-  margin:0;font-family:var(--font-newsreader),Georgia,serif;letter-spacing:-.02em;
-  font-size:clamp(2.4rem,4.4vw,3.2rem);line-height:1;color:var(--ink);
-}
-.plan__fig small{
-  font-family:var(--font-archivo),sans-serif;font-size:var(--t-small);color:var(--ink-2);
-  letter-spacing:0;margin-left:.4rem;
-}
-.plan__desc{margin:0;color:var(--ink-2);font-size:var(--t-small)}
-.plan .btn{align-self:flex-start;margin-top:auto;padding-top:.85em}
-
-/* The emphasised plan is the prayer board itself. */
-.plan--board{background:var(--board);border-color:var(--board-rule);color:var(--board-ink)}
-.plan--board h3,.plan--board .plan__fig{color:var(--board-ink)}
-.plan--board .plan__fig small,.plan--board .plan__desc,.plan--board .feat li{color:var(--board-ink-2)}
-.plan--board .feat li::before{border-color:var(--board-brass)}
-.tag--rec{color:var(--board-brass)}
-
-/* ID beats `.price__row .price__fig` (0,2,0) without !important. */
-#setup-fig[data-waived]{color:var(--brass)}
 
 /* Blur-in reveal, borrowed from the reference hero. Used once, on the ask. */
 .js .rv--blur{
@@ -936,18 +997,43 @@ html:not(.js) .stack__hint{display:none}
   transition:color .2s ease;display:inline-block}
 .ftr__list a:hover,.ftr__list a:focus-visible{color:var(--board-ink)}
 
-/* The oversized wordmark. Clipped by its own container so a long name can
-   never push the page sideways, and it fades into the board it sits on. */
-.ftr__wordmark{overflow:hidden;line-height:.78;user-select:none;
-  margin-top:var(--s2);border-top:var(--hair) solid var(--board-rule);
-  padding-top:var(--s3)}
-.ftr__wordmark span{
-  display:block;font-family:var(--font-newsreader),Georgia,serif;font-weight:400;
-  font-size:clamp(2.6rem,16.5vw,10rem);letter-spacing:-.035em;white-space:nowrap;
-  background-image:linear-gradient(to bottom,var(--board-rule),var(--board));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.ftr__wordmark i{font-style:italic}
+/* THE FULL LOCK-UP CLOSES THE PAGE, as of 22 December 2026. It replaced the
+   oversized ghosted wordmark that used to sit here — a single huge "MasjidOne"
+   faded into the board with a background-clip gradient. That was the supplied
+   large-name-footer device; the lock-up is the actual logo, it is centred like
+   everything else on the site since the December retheme, and it is the one
+   place on the page with room for the mark, the rule and the strapline at a
+   size where the hairline reads. To put the ghost back, this block and the
+   markup in components/ui/large-name-footer.tsx are the only two places. */
+.ftr__lockup{margin-top:var(--s2);border-top:var(--hair) solid var(--board-rule);
+  padding-top:var(--s3);display:flex;justify-content:center}
+.ftr__lockup .lockup{font-size:clamp(2.1rem,8.5vw,5rem)}
+
+/* Proportions are the artwork's own, against the wordmark's width, so the
+   whole lock-up scales from the one font-size above. See the table in
+   components/ui/brand-lockup.tsx. */
+.lockup{display:inline-flex;flex-direction:column;align-items:center;
+  user-select:none;line-height:1}
+.lockup__top{display:flex;align-items:flex-end;gap:.155em;width:83%;margin:0}
+.lockup__rule{flex:1;height:var(--hair);background:var(--board-rule);
+  margin-bottom:.08em}
+.lockup__mark{width:1.18em;height:auto;flex:none;color:var(--board-brass)}
+.lockup__word{margin:.30em 0 0;font-family:var(--font-serif),Georgia,serif;
+  font-weight:400;font-size:1em;letter-spacing:-.02em;white-space:nowrap;
+  color:var(--board-ink)}
+.lockup__word i{font-style:italic;color:var(--board-brass)}
+.lockup__bar{width:93%;height:.028em;min-height:1px;background:var(--board-brass);
+  /* .34 rather than the artwork's .30 because the wordmark's box is tight to
+     line-height 1 and the j descender hangs into the gap. */
+  margin:.34em 0 0;border-radius:.02em}
+/* MARGINS HERE ARE IN THE STRAPLINE'S OWN EM, WHICH IS .15 OF THE LOCK-UP'S.
+   The artwork's .32em gap is therefore .32/.15 = 2.13em at this size; writing
+   .32em lands it on the rule, which is what it did first time round.
+   text-indent cancels the trailing letter-space so tracked text centres on
+   its glyphs rather than sitting a half-space to the left. */
+.lockup__strap{width:86%;margin:2.13em 0 0;text-align:center;text-indent:.2em;
+  font-size:.15em;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--board-ink-2);white-space:nowrap}
 .ftr p{margin:0}
 .to-top{
   margin-left:auto;display:inline-flex;align-items:center;gap:.5rem;
@@ -967,11 +1053,11 @@ html:not(.js) .stack__hint{display:none}
   transition-delay:calc(var(--i,0) * 70ms)}
 .js .rv.in{opacity:1;transform:none}
 
-/* The pricing cards reveal via framer-motion, so their starting offset is an
+/* The module cards reveal via framer-motion, so their starting offset is an
    inline style baked into the static export rather than a class. Same contract
    as .rv: with no JS there is nothing to animate it away, so the cards would
-   sit 50px low for good. Neutralise it when the js class is absent. */
-html:not(.js) .price-card{transform:none !important;opacity:1 !important}
+   sit 30px low for good. Neutralise it when the js class is absent.
+   (A .price-card twin stood here until the pricing block went.) */
 html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 
 /* Radix mounts nothing for a collapsed accordion item, so without JavaScript
@@ -2205,7 +2291,7 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   max-width:42rem;
 }
 .cform__donehead{
-  margin:0 0 var(--s1); font-family:var(--font-newsreader),Georgia,serif;
+  margin:0 0 var(--s1); font-family:var(--font-serif),Georgia,serif;
   font-size:clamp(1.25rem,3vw,1.6rem); color:var(--ink);
 }
 .cform__done p{color:var(--ink-2); line-height:1.7}
@@ -2224,7 +2310,7 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 }
 .cform__asidehead{
   margin:var(--s3) 0 var(--s2); color:var(--ink-2);
-  font-family:var(--font-archivo),sans-serif; font-weight:600;
+  font-family:var(--font-sans),sans-serif; font-weight:600;
   font-size:var(--t-label); letter-spacing:.14em; text-transform:uppercase;
 }
 .cform__aside > .cform__asidehead:first-child{margin-top:0}
@@ -2807,7 +2893,7 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 
 .dpush__h{
   margin:var(--s3) 0 var(--s2); color:var(--ink-2);
-  font-family:var(--font-archivo),sans-serif; font-weight:600;
+  font-family:var(--font-sans),sans-serif; font-weight:600;
   font-size:var(--t-label); letter-spacing:.14em; text-transform:uppercase;
 }
 .dpush__list{margin:0; padding:0; list-style:none}
@@ -3573,54 +3659,19 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 .lscr__note strong{color:var(--ink)}
 .lscr__cap a{color:var(--brass)}
 
-/* ===================================================================
-   PREVIEW — banded pricing selector and the full band table.
-   Uses existing tokens only, so no new entries are needed in :root,
-   the prefers-color-scheme block or [data-theme="dark"].
-   Deliberately NOT in the pricing block's centred card idiom: that is
-   the one adopted-as-supplied exception and it does not spread.
-   =================================================================== */
-.pband{ max-width:var(--wrap); margin:0 auto; padding:0 var(--s3); }
-.pband__q{ font-family:var(--f-serif,"Newsreader",Georgia,serif); font-size:var(--t-h3);
-           color:var(--ink); margin:0 0 var(--s2); }
-.pband__row{ display:flex; flex-wrap:wrap; gap:0; border-top:var(--hair) solid var(--rule);
-             border-bottom:var(--hair) solid var(--rule); }
-.pband__btn{ flex:1 1 auto; min-width:8.5rem; appearance:none; background:transparent;
-             border:0; border-right:var(--hair) solid var(--rule);
-             padding:var(--s2) var(--s2); font:inherit; font-size:var(--t-small);
-             color:var(--ink-2); cursor:pointer; text-align:left;
-             border-bottom:2px solid transparent; }
-.pband__btn:last-child{ border-right:0; }
-.pband__btn:hover{ color:var(--ink); background:var(--paper-2); }
-.pband__btn.is-on{ color:var(--ink); font-weight:600; border-bottom-color:var(--brass);
-                   background:var(--paper-2); }
-.pband__btn:focus-visible{ outline:2px solid var(--brass); outline-offset:-2px; }
-
-.pband__table{ max-width:var(--wrap); margin:var(--s4) auto 0; padding:0 var(--s3);
-               overflow-x:auto; }
-.pband__table table{ width:100%; min-width:30rem; border-collapse:collapse;
-                     font-variant-numeric:tabular-nums; }
-.pband__table caption{ text-align:left; font-size:var(--t-small); color:var(--ink-2);
-                       padding-bottom:var(--s2); }
-.pband__table th, .pband__table td{ text-align:left; padding:var(--s2) var(--s2) var(--s2) 0;
-                                    border-bottom:var(--hair) solid var(--rule);
-                                    font-size:var(--t-small); font-weight:400; }
-.pband__table thead th{ font-size:var(--t-label); letter-spacing:.12em;
-                        text-transform:uppercase; color:var(--brass); font-weight:600;
-                        border-bottom:var(--hair) solid var(--ink); }
-.pband__table tbody th{ color:var(--ink); font-weight:600; }
-.pband__table td span{ color:var(--ink-2); font-size:.8em; }
-.pband__table tr.is-on{ background:var(--paper-2); }
-.pband__table tr.is-on td, .pband__table tr.is-on th{ color:var(--ink); font-weight:600; }
-.pband__setup th, .pband__setup td{ color:var(--ink-2); }
 
 /* ---------------------------------------------------------------------------
-   Martyn's Law page and the pricing banner that points at it.
+   Martyn's Law page.
 
-   Plain type, hairline rules, left aligned — the house style, not the pricing
-   block's centred cards. The banner in particular must NOT look like a third
-   plan: it sits under the band table at footnote weight, because what it
-   advertises cannot be bought yet.
+   Plain type, hairline rules, left aligned — the house style, and now the
+   only style there is: this comment used to contrast these rules against the
+   pricing block's centred cards and warn that the banner feeding this page
+   must not read as a third plan. Both the block and the banner went on
+   27 November 2026, along with the standalone Safe figure. Nothing here is a
+   deviation from anything any more.
+
+   What has not changed is why the page is understated: what it advertises
+   cannot be bought yet. Keep it at footnote weight.
    --------------------------------------------------------------------------- */
 
 .mlist { margin: 0 0 1.4rem; padding: 0; list-style: none; }

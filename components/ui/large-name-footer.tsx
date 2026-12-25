@@ -1,5 +1,6 @@
 import * as React from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 import { DEMO_HREF } from "@/lib/site";
 
 /**
@@ -87,10 +88,18 @@ export function Footer() {
               masajid.
             </p>
             <p className="ftr__legal">
+              {/* THE REGISTERED NAME STAYS HERE, and only here, on the
+                  marketing surfaces. The Companies (Trading Disclosures)
+                  Regulations require a company to disclose its registered
+                  name on its website, and the copyright line is where that
+                  conventionally lives. The sentence that used to repeat it
+                  underneath went on 21 December 2026 along with every other
+                  mention in copy — see the note in CLAUDE.md. Do not remove
+                  this line to finish that job: it is a legal disclosure, not
+                  branding, and the privacy and terms pages name the company
+                  for the same reason. */}
               &copy; <span className="num" id="yr">2026</span> YSB Ventures Ltd.
               All rights reserved.
-              <br />
-              MasjidOne is a product of YSB Ventures Ltd.
             </p>
           </div>
 
@@ -102,10 +111,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="ftr__wordmark" aria-hidden="true">
-          <span>
-            Masjid<i>One</i>
-          </span>
+        <div className="ftr__lockup">
+          <BrandLockup />
         </div>
 
         <a className="to-top" href={`${BASE}/#top`}>

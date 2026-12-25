@@ -43,9 +43,11 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 | Path | What lives there |
 | --- | --- |
 | `app/globals.css` | shadcn tokens **and** the MasjidOne design system |
-| `app/page.tsx` | section composition |
+| `app/page.tsx` | section composition. **No `SiteHeader`**: the arrival section brings its own bar, so the home page has no sticky nav and no header CTA. The footer carries the navigation. |
+| `components/ui/arrival-palace-scroll.tsx` | the opening: a scroll-scrubbed film with the type cut to it. Adopted as supplied and kept to its design; carries its own `--aps-*` tokens |
 | `components/site-sections.tsx` | header, hero, join, modules, previews, trust, contact, footer |
 | `components/site-behaviour.tsx` | client-side behaviour for those sections |
+| `components/client-taiyabah.tsx` | the one named customer, with live captures of their three surfaces. Content rules 5 and 6 both bend here and only here |
 | `lib/security-policy.ts` | the Content Security Policy, derived from the constants above it |
 
 `site-sections.tsx` was mechanically ported from the original HTML, so it is
@@ -62,7 +64,18 @@ anybody changing this repository, and all three break quietly rather than
 loudly, which is why they are rules rather than notes.
 
 1. **A new external origin must be added to `lib/security-policy.ts`, or the
-   browser will refuse it.** Not an error you will see in a build: a blocked
+   browser will refuse it.** There is now one: `MEDIA_CDN`, the mirror the
+   arrival section's film and poster come from, in `media-src` and `img-src`.
+   It is the first third-party origin the site has ever loaded from, and until
+   December the only origins were Google Fonts and Supabase. If that film is
+   ever replaced with a self-hosted one, take the origin back out in the same
+   commit.
+   **It left `connect-src` on 21 December 2026** and must not be put back
+   without a reason. The arrival section's ambience was the only thing that
+   ever `fetch`ed from it; the sound is now eight files in `public/audio/`, so
+   those fetches are same-origin. `connect-src` is the directive that
+   `/admin/` exercises, so a change to it is checked by attempting a sign-in
+   with the console open, not by a build. Not an error you will see in a build: a blocked
    `fetch`, font or frame fails at runtime, in a console nobody has open. The
    policy is *derived* — `MASJID_SCREENS` feeds `frame-src`,
    `NEXT_PUBLIC_FORM_ENDPOINT` feeds `connect-src` and `form-action` — so adding
@@ -91,11 +104,18 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
 > **WHOSE DESIGN IS THIS?** Ask it before styling anything, because the answer
 > is not always MasjidOne's.
 >
-> The palette below — bottle green, paper, brass, Newsreader — is **MasjidOne's
-> own**, and belongs on MasjidOne's own surfaces: this marketing site, the
-> demonstration under `/demo/`, and the live support console at `/admin/`.
+> The palette below — near-black, ivory, gold, Instrument Serif, and the bottle
+> green and paper it replaced in December 2026 — is **MasjidOne's own**, and
+> belongs on MasjidOne's own surfaces: this marketing site, the demonstration
+> under `/demo/`, and the live support console at `/admin/`. All three were
+> rethemed together, which is why the demo's sign-in is now near-black too.
 >
-> **A masjid's surfaces carry the masjid's design, not ours.** The founding
+> **A masjid's surfaces carry the masjid's design, not ours.**
+> *(Read that carefully: it means their surfaces should look like THEM rather
+> than like MasjidOne. **We** do the designing — see "designed for that masjid"
+> below. On 24 December 2026 this line was misread as meaning the masjid
+> supplies the design, and copy saying "their app, their design" nearly
+> shipped. It undersells the work and it is wrong.)* The founding
 > masjid's portal is plum (`#3C0B2A`) and gold (`#C6A24C`) set in Fraunces, and that is correct
 > and must stay that way. The product is *powered by* MasjidOne; it does not
 > *look like* MasjidOne. Every masjid is meant to be its own in colour and
@@ -156,34 +176,126 @@ Do not introduce new colours, fonts or spacing scales. Use what's defined.
 > If you find yourself designing a theming system, you have taken the wrong
 > turning that this paragraph exists to mark.
 
-- **Typography:** `Newsreader` (serif) for headings and pull quotes,
-  `Archivo` (sans) for everything else, loaded via `<link>` in `app/layout.tsx`.
-  Numbers in timetables and prices use `font-variant-numeric: tabular-nums`.
-- **Colour** is defined entirely through CSS custom properties. The palette is
-  a deep bottle green (`--board`), a paper off-white (`--paper`) and a brass
-  accent (`--brass`), derived from a UK mosque prayer-time board — which is
-  also why dividers are hairlines and prayer rows use a two-column
-  begins/jamāʿah rhythm. Keep that vernacular.
+- **THE PALETTE AND THE TYPE CHANGED ON 21 DECEMBER 2026.** The site was a
+  bottle green prayer-time board in `Newsreader` and `Archivo` on paper. It is
+  now the arrival section's own language, carried across every page: a
+  near-black ground, ivory type and a single gold accent, set in
+  `Instrument Serif` and `Albert Sans`. Anything below describing green, paper
+  or brass is describing what was here before December; this bullet is the
+  record of why, so nobody "restores" a palette that was deliberately replaced.
+  The prayer-board derivation is gone with it — the hairlines and the
+  begins/jamāʿah two-column rhythm remain in the markup because they are good,
+  not because a board is still being quoted.
+- **Typography:** `Instrument Serif` for headings, pull quotes and the
+  statement, in its italic cut for a headline and upright for a statement;
+  `Albert Sans` for everything else, including the tracked uppercase labels.
+  Both load via the one `<link>` in `app/layout.tsx`, alongside the two faces
+  the previous system used — `Newsreader` and `Archivo` are still fetched and
+  still referenced by the fallback chains, so do not remove them from that
+  stylesheet without grepping first. Numbers in timetables use
+  `font-variant-numeric: tabular-nums`.
+  **The CSS variables were renamed**: `--font-archivo` → `--font-sans`,
+  `--font-newsreader` → `--font-serif`, in `app/globals.css` and
+  `tailwind.config.ts`. The names are families-agnostic now, so the next change
+  of face is a value, not a rename.
+- **Colour** is still defined entirely through CSS custom properties, and that
+  is what made the change a one-file job: roughly 800 `var()` references across
+  the site picked it up at once. The ground is `--paper` (`#141312`), the
+  raised surface `--paper-2` (`#1D1C1A`), the type `--ink` (`#F3EBE0`) and
+  `--ink-2` (`#9C958A`), the accent `--brass` (`#C9A468`). `--board` is no
+  longer green: it is the raised near-black, because a green panel would be the
+  only green left on the site.
+  **Measured, not assumed:** ink 15.9:1, soft ink 6.4:1 and the gold 8.1:1, all
+  on `--paper`; every text node on twelve routes was checked against its own
+  computed background and clears AA. The old brass had to be darkened twice to
+  clear 4.5:1 on a light ground — that pressure is gone now the ground is dark.
 - **Two token systems, kept in agreement.** `app/globals.css` defines the raw
   MasjidOne tokens *and* the shadcn HSL tokens (`--background`, `--primary`,
   …) carrying the same palette. Change one, change the other, or the shadcn
-  components drift from the rest of the page. (The example used to be the
-  pricing block, deleted 27 November 2026; the accordion, switch and label
-  still read their tokens from the shadcn names, so the rule stands.)
-- **Theme blocks must stay in sync.** Any new token goes in all of: `:root`,
-  the `@media (prefers-color-scheme: dark)` block, and
-  `:root[data-theme="dark"], .dark`. Forgetting one silently breaks dark mode.
-  The theme toggle sets both `data-theme` and shadcn's `.dark` class.
+  components drift from the rest of the page.
+- **THERE IS NO LIGHT THEME, AND THE TOGGLE IS GONE.** All three theme blocks
+  carry the same values, so the control had nothing to switch between and was
+  removed from `SiteHeader`. The blocks are kept rather than collapsed, and the
+  sync rule still stands: any new token goes in all of `:root`, the
+  `@media (prefers-color-scheme: dark)` block, and
+  `:root[data-theme="dark"], .dark`. A light variant means writing it into all
+  three and restoring the button — the machinery in
+  `components/site-behaviour.tsx` is still there and simply finds no `#theme`.
 - Never hardcode a hex value in a rule or an SVG. Use `var(--token)`.
-  Two unavoidable exceptions: `<meta name="theme-color">` and the favicon and
-  app-icon files in `public/`, none of which can read a CSS variable. The
-  in-page mark is inlined as `components/ui/brand-mark.tsx` and draws in
-  `currentColor` precisely so it is not a third exception.
-- Left-aligned, generous whitespace, hairline rules. **There is no longer a
-  centred, card-based exception to this.** The pricing block was it, adopted
-  as supplied and quarantined to itself, and it went on 27 November 2026.
-  Do not revive that styling for something else on the strength of this
-  bullet having once allowed it.
+  Two unavoidable exceptions: `<meta name="theme-color">` (now `#141312`) and
+  the favicon and app-icon files in `public/`, none of which can read a CSS
+  variable. The in-page mark is inlined as `components/ui/brand-mark.tsx` and
+  draws in `currentColor` precisely so it is not a third exception.
+  **THOSE EXCEPTIONS ARE EXACTLY WHAT THE DECEMBER RETHEME MISSED, and it went
+  unnoticed for a day.** Changing `:root` carried roughly 800 `var()`
+  references at once, which is why the retheme felt like a one-file job — and
+  every asset that *cannot* read a variable was left on the old palette.
+  Found 22 December: `favicon-32.svg`, `icon-180-apple-touch.svg` and
+  `icon-512.svg` still had the bottle-green `#0C2A21` ground and the old
+  `#C0A46A` brass, and `social-card.png` — the Open Graph image behind every
+  link preview of this site — was **90.6% `#0C2A21`**. All of them are
+  regenerated now. **After any palette change, re-render `public/`**: the
+  compiler cannot see a PNG and neither can `var()`.
+  **`components/ui/arrival-palace-scroll.tsx` is the one file that does not
+  follow this**, and deliberately: it was adopted as supplied, carries its own
+  `--aps-*` tokens, and the site palette above was derived *from* it. Keep its
+  tokens in step with the ones here rather than rewriting it.
+- **Centred, generous whitespace, hairline rules.** This reverses what stood
+  here before. The old system was left-aligned and said plainly that there was
+  no centred exception left; the arrival section is centred on a single axis,
+  the sections below it follow, and that is now the house style rather than a
+  deviation from it.
+
+
+### The logo
+
+**THE MARK WAS REDRAWN ON 22 DECEMBER 2026 from the logo the founder
+supplied**, and it is a different mark from the one it replaced rather than a
+variant of it: airier and wider, hairline, the lamp hung from above instead of
+sitting on the dome, the dome on its own base block, and no rule running under
+the whole thing. `components/ui/brand-mark.tsx` carries it.
+
+**It is measured geometry, not a trace.** Every shape is an arc, a line or a
+circle, taken off the artwork by scanning it; the file stays under a kilobyte
+and is crisp at any size. Tracing the supplied PNG instead came to 9 kB of
+path data for the mark alone, following the antialiasing rather than the
+design. Fit against the artwork is 0.74 IoU, the rest being fringe on a
+two-unit stroke — the overlay shows no visible departure.
+
+**The viewBox aspect is 1.68 where the old one was 1.67**, which is the only
+reason this was a drop-in: all eight call sites size the mark by height or
+width and not one of them needed touching.
+
+**WEIGHT IS A PROP, AND THAT IS THE WHOLE SMALL-SIZE STORY.** The artwork is
+drawn at 2 units on a 183-unit width — 1.1% — which is right for a lock-up a
+few hundred pixels wide and lands on a third of a device pixel at the 30px the
+nav renders it at. Measured at real size, the ladder is:
+
+| where | width | weight |
+| --- | --- | --- |
+| the stacked lock-up | a few hundred px | 2 — the artwork's hairline |
+| inline beside the wordmark (the default) | ~30px | 5 |
+| `favicon-32.svg` | 32px | 6 |
+| `icon-180-apple-touch.svg` | 180px | 3.5 |
+| `icon-512.svg` | 512px | 2.5 |
+
+The default of 5 is 2.7%, within a whisker of the 2.5% the old mark used, so
+the existing call sites read as they did. A simplified small-size mark was
+drawn and tested and turned out not to be needed: the full mark at weight 6
+still reads at 32px.
+
+**The stacked lock-up** — mark between two rules, wordmark, gold rule,
+`MADRASAH · CONGREGATION` — is `components/ui/brand-lockup.tsx`, and it closed
+the page from 22 December in place of the oversized ghosted wordmark the
+supplied footer used. Its proportions are the artwork's own, expressed against
+the wordmark's width so the whole thing scales from one `font-size`.
+**Its children are divs and spans, never `<p>`**, because `.ftr p{margin:0}`
+outranks every class in it and silently flattened the spacing first time
+round — the strapline sat on the rule. That was found by measuring the
+rendered boxes; it is invisible in the source.
+
+**THE WORDMARK IS STILL THE SITE'S OWN SERIF, NOT THE LOGO'S.** See the open
+item below before changing it.
 
 ## What MasjidOne delivers — FIVE products, and this list is canonical
 
@@ -384,6 +496,55 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    to trust with five hundred children's details should not first be shown
    another masjid's name used as advertising. The furthest any public copy goes
    is **"a mosque in Bolton"**.
+
+   **ONE MASJID IS NAMED, IN EXACTLY TWO PLACES. Changed 24 December 2026 at
+   the founder's instruction, with Taiyabah Masjid's written permission held**,
+   which covers the name, the mark and the captures. The two places are the FAQ
+   answer to "Is the madrasah portal built, or is it still coming?" in
+   `components/ui/faq-section.tsx`, which now says **"at Taiyabah Masjid in
+   Bolton"**, and **`components/client-taiyabah.tsx`**, the section on the home
+   page. Everywhere else still says "a mosque in Bolton", and that is the whole
+   of the exception rather than the start of a migration.
+
+   **Why one and not all ten.** A customer's name repeated down a page is
+   advertising with their name, which is the thing this rule objects to. One
+   mention, in the answer where a committee is actually testing whether the
+   thing is real, does the work that ten would only dilute.
+
+   **What made it worth doing was not the name.** Their site went live on
+   their own domain between 22 and 24 December 2026 — `taiyabahmasjid.com` now
+   serves the MasjidOne-built site rather than the WordPress one that stood
+   there, the staging build at `taiyabahwebsite.ysbdesigns.uk` is retired, and
+   the footer carries the `powered-by` credit back to us. So there is now a
+   real mosque's website a committee can open on their own phone, which is
+   evidence a template competitor cannot fake. The name is only what lets
+   somebody go and look.
+
+   **The cutover silently broke `/admin/`, and that is the lesson to keep.**
+   `MASJID_PORTALS` and `MASJID_SCREENS` in `lib/platform.ts` still pointed at
+   the staging host, which now 404s — so the support console's "what the
+   building is displaying" preview framed a dead page and the staff door was a
+   dead link. Both are repointed at `https://www.taiyabahmasjid.com`. Nothing
+   failed a build, because a hostname that resolves to a 404 is not a type
+   error. **A masjid changing domain is a code change in this repository**, and
+   `MASJID_SCREENS` feeds `frame-src`, so it is also a CSP change: verified in
+   a browser across twelve routes, zero violations, and their site sends no
+   `X-Frame-Options`, so the preview does frame.
+
+   **Those two constants were also publishing the masjid's name on every page
+   all along**, in the CSP `<meta>` tag — including the 404 — because a
+   hostname carried it. The commit that introduced them is titled "Stop naming
+   the masjid, everywhere a stranger can read it". Moot now that the name is
+   permitted, but the shape of the mistake is not: this rule covers hostnames,
+   not just prose.
+
+   **What it does NOT license.** No customer name in
+   `components/structured-data.tsx` — a customer does not belong in our
+   JSON-LD. No logos, no testimonials, no counts; content rule 6 is untouched.
+   And naming them does not move any usage claim: as of 24 December the
+   madrasah side still has no register submitted and no fee charged, so
+   "built, and in a masjid" remains the limit there. Naming a masjid makes an
+   overstated claim easier to check, not harder.
    This is a position, not a limitation — say so when asked, because it lands
    correctly with the people you are selling to. If a prospect wants a
    reference, seek that masjid's permission and introduce them directly.
@@ -400,8 +561,18 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    The rule is about anything a prospect, a crawler or a passer-by can read,
    and **this repository is public**, so it covers code comments and committed
    documentation too, not just rendered copy.
-6. **No social proof.** No customer counts, logos, testimonials or "popular"
-   badges — there are no customers yet. The one judgement of our own that was
+6. **No social proof, with one logo excepted.** No customer counts,
+   testimonials or "popular" badges.
+
+   **The exception, 24 December 2026, founder's instruction:** Taiyabah
+   Masjid's mark appears in `components/client-taiyabah.tsx`, with their
+   written permission. It is a logo on a marketing site, which this rule
+   otherwise bars outright, and it is allowed because of what sits under it:
+   three **live captures** of their hall screen, their website and their app,
+   each of which a committee can go and check — the app is on both stores. The
+   proof is the working software, not the mark. A logo with nothing verifiable
+   beneath it is exactly what this rule still forbids, so do not read this as
+   permission for a logo wall, a second masjid, or a count. The one judgement of our own that was
    allowed was the pricing block's "Recommended" badge, and it went with the
    block on 27 November 2026. Nothing on the site now ranks a plan, because
    there are no plans on the site to rank.
@@ -660,6 +831,357 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   **The keys are credentials.** They live in the Supabase dashboard and in
   Stripe, and nowhere else. This repository is public and git history is
   permanent.
+
+- **The opening film is a palace, and it should be a mosque.** The arrival
+  section was adopted as supplied, film included, and that film is a
+  Rajasthani hotel courtyard. The founder asked on 21 December 2026 for a
+  mosque in its place. Two routes were priced that day and both need spend:
+  Higgsfield quoted **56 credits** for an 8-second 16:9 clip but refuses video
+  generation below a **Plus plan**; Runway has no plan gate on this workspace
+  but quoted **320 credits** against a balance of **7**. Nothing was bought.
+
+  **The re-encode is a solved problem, so do not rediscover it.** A scrubbed
+  film needs a full picture every quarter-second, because a decoder can only
+  start from one and every seek walks forward from the last. Proven on this
+  repository's own footage:
+
+      ffmpeg -i in.mp4 -vf "scale=1280:720,fps=24" \
+             -c:v libx264 -preset slow -crf 23 \
+             -g 6 -keyint_min 6 -sc_threshold 0 \
+             -movflags +faststart -an out.mp4
+
+  Measured on eight seconds of `how-masjidone-works.mp4`: ordinary playback
+  encoding gave keyframes a second apart and 24 frames of decode per seek at
+  353 kB; the recipe above gave exactly 0.250s and 6 frames at 945 kB. So
+  **scrub encoding costs about 2.7x the bytes** at the same CRF. The supplied
+  palace film is 5.9 MB for the same length and size, because foliage and
+  water cost far more than a screen recording — budget 3-6 MB at 720p for real
+  footage, not 945 kB.
+
+  **What replacing it involves, in one change:** drop the file into
+  `public/media/`, point the four `FILM_*` constants in
+  `components/ui/arrival-palace-scroll.tsx` at it, retune `TRAVEL` and
+  `GATE_TIME` to the new film's beats (the curve maps scroll to film seconds,
+  and the gate sound fires at 2.8s into the current take), set `HALT` a frame
+  short of the end, and **take `MEDIA_CDN` back out of
+  `lib/security-policy.ts`** — a self-hosted film returns the site to zero
+  third-party origins, which is where it was until December. The sound already
+  came home on 21 December, so by then `MEDIA_CDN` feeds only `media-src` and
+  `img-src` and the film is the last thing holding it there.
+
+- **The arrival section's ambience is a masjid, and it is ours.** Replaced on
+  21 December 2026, at the founder's request, because the supplied rig was a
+  garden: birds, a fountain, a peacock. It is now a prayer hall, a courtyard,
+  an ablution fountain, children chanting the qāʿidah along a corridor, and a
+  distant town, plus footsteps on carpet, a far-off door, air through the arch
+  and — over the whole opening — the call to prayer.
+  Nine files in `public/audio/`, 1.5 MB in total, fetched only on the first
+  click of the sound control — never on load. The madrasah loop is the biggest
+  of them at 363 kB, because it runs 31 seconds rather than 20: see the note on
+  pace below for why that length is deliberate rather than bloat to be trimmed.
+
+  **It is the same rig, not a new one.** Same five loop slots, same routing
+  (the hall bypasses the lowpass, because walls do not muffle the room you are
+  standing in), same `KLANG` curves, same `TIP` ceilings, same triggers. Only
+  what each slot carries changed, and each file lines up one-for-one with the
+  palace track it replaced.
+
+  **The invariant, because breaking it is silent: every file is loudness-matched
+  to the track it replaced**, −21 to −27 LUFS. `TIP` and `KLANG` were tuned
+  against those levels, so dropping in a replacement without matching its
+  loudness unbalances the whole mix and nothing will tell you.
+
+  **The hall bed hissed on the first take, and was fixed hours later.** Worth
+  reading before building any flat bed for this rig, because loudness matching
+  alone did not catch it. The first prayer-hall tone put its 2–8 kHz only
+  **0.8 dB** below its own 400 Hz–2 kHz body — the brightest thing in the mix,
+  where the palace `room` it replaced sat 4.2 dB down and the courtyard 15 dB
+  down. Bright flat noise on the one layer that bypasses the lowpass is heard
+  as tape hiss, not as a room, and no loudness measurement says so.
+  Three things together fixed it, and a rebuild needs all three: two 2-pole
+  lowpasses at 2.5 kHz took the hiss band to **7.8 dB** down, which is
+  physically right as well as quieter (carpet absorbs more the higher you go);
+  a slow ±1.5 dB drift was added, because static noise is the other half of
+  why a bed reads as a generator rather than a space; and `TIP.hall` came down
+  **0.75 → 0.62**. That last one is not an arbitrary trim — 0.75 was tuned for
+  a track with events in it, which a listener's ear latches onto instead of
+  the bed, and a flat bed cannot carry the same ceiling. Net at the ear: 5 dB
+  less in the hiss band, 2 dB more body.
+  **The lesson: for a bed, measure the hiss band (2–8 kHz against 400 Hz–2 kHz),
+  not just the loudness.** Every other layer in this rig passes it already.
+
+  **THE OPENING IS A CALL TO PRAYER THAT BECOMES A MADRASAH.** Added
+  21 December 2026 at the founder's request. The adhān carries the grounds and
+  the opening line, gives way across the arch, and the children come up to meet
+  it — the two curves cross at **film second 2.85**, the same beat `GATE_TIME`
+  fires the air through the stone.
+
+  **`KLANG.adhan` and `KLANG.madrasah` are one gesture, not two settings.**
+  Change one without the other and the middle is either a gap or a muddle. If
+  the call is ever re-cut, check it still carries at full to 1.6s, because that
+  is where the opening line is read.
+
+  **It is the one layer that is not a loop, and `SOUND` does not hold it.** A
+  call that loops is not a call. It has its own gain node and its own
+  non-looping source, started by `adhan()` the way `gate()` starts the arch,
+  and **re-armed past film second 3.6** so returning to the top of the page
+  hears it again instead of the silence it left behind. `adhan()` returns
+  whether it actually began, so its one shot is not spent while the sound is
+  still off or the buffer has not arrived — the arch deliberately does not do
+  this, and that asymmetry is on purpose rather than an oversight.
+  Adding any further single sound means fixing **both** ends of the
+  `puffer.slice(…, -3)` arithmetic where the buffers are unpacked.
+
+  **THE RECORDING IS THIRD-PARTY AND UNLICENSED, AND THAT WAS DECIDED WITH THE
+  COSTS KNOWN** — by the founder, on 21 December 2026, when the alternatives
+  were put to him. It is `Adhan-Makkah.mp3` from praytimes.org: a named
+  muezzin's voice at the Ḥaram, carrying no licence statement, now published on
+  a commercial site from a public repository. It is also **8 kbps, 11.025 kHz
+  mono, encoded by iTunes 7 in 2006** — nothing exists above 4.7 kHz, and the
+  noise between phrases sits 11 dB higher against the signal than any other
+  file in the rig. Both were measured and put to him before it went live; he
+  chose to ship it. So this is a record, not a reopening: do not quietly swap
+  it or quietly leave it.
+  **The clean replacements, in the order they were offered:** a muezzin at the
+  founding masjid with the committee's written permission, which would also be
+  the only real-world audio anywhere on this site; or an adhān under a clear
+  commercial or Creative Commons licence. Either is a drop-in — one file at
+  `public/audio/adhan.mp3`, loudness-matched to −26.5 LUFS, with no code
+  change at all.
+  **One thing was tried and rejected on measurement.** A downward expander
+  lifted the gap depth from −13.0 dB to −15.6 dB, but shortened the reverb
+  decay from 990 ms to 840 ms — a 15% bite out of the tail, on a recording
+  whose entire character is a vast reverberant room. The straight cut ships
+  instead. A lowpass above 4.7 kHz changed nothing measurable, which is simply
+  confirmation that there is nothing up there to remove.
+
+  **THE MADRASAH IS THE LAYER THE OPENING IS BUILT AROUND**, changed
+  21 December 2026 at the founder's request: it comes up on the approach and
+  it stays. It used to enter at film second 2.2 — four fifths of the way to
+  the gate — so a visitor was already under the arch before a single child was
+  audible, and at `TIP` 0.3 it was audible only if you knew to listen. It now
+  starts under the opening line, is near its ceiling by the gate at 2.85s, and
+  holds to the end at 0.48. The reasoning is not decorative: joining the
+  madrasah to the congregation is the one claim content rule 2 says is
+  actually defensible, so the madrasah should be the one sound that does not
+  fade. Measured across the scroll: 0.11 at the top, 0.36 on the approach,
+  0.48 at the gate, holding 0.42–0.45 after.
+
+  **THE CHILDREN CHANT THE QĀʿIDAH, NOT THE QURʾĀN, and that is a decision.**
+  Changed 21 December 2026 when the founder asked for "kids praying quraan".
+  The layer is now children repeating the Arabic alphabet after a teacher —
+  alif, bā, tā — in call and response, heard along a corridor. To anyone who
+  has sat in a madrasah that is unmistakably a madrasah, which is the whole
+  point, and it reaches it without any of what follows.
+
+  Three reasons it is not recitation, in order of how hard they are to argue
+  with. **First, and decisive: a text-to-sound model cannot produce real
+  Qurʾān.** It produces Arabic-sounding nonsense syllables. Garbled
+  pseudo-Qurʾān on a masjid's own marketing site is worse than either
+  alternative, and no amount of prompting fixes it — the model has no text to
+  be faithful to. **Second, adab, which is a different question from the music
+  ruling and must not be confused with it:** recitation is not music and
+  carries none of that prohibition, but there is a widely-held position —
+  strongest in exactly the Deobandi and Hanafi constituency this sells into —
+  that the Qurʾān should not play as background a person is not actively
+  listening to (Qurʾān 7:204). Scroll-scrubbing sharpens it: the level would be
+  tied to a mouse wheel. **Third, real recitation means real children**, which
+  needs a recording, a masjid's written permission, and a safeguarding
+  judgement — see content rule 5. If the founder ever wants that, it is a
+  supplied file, never a generated one.
+  The alphabet sidesteps all three: it is not Qurʾānic text, so the adab
+  question does not arise, and simple repeated syllables are the one thing the
+  model does convincingly.
+
+  **PACE IS THE WHOLE THING, and the first qāʿidah take got it wrong.** The
+  founder's note was that it "sounds like a chant", and he was right: measured,
+  it ran one call-and-answer every **0.90 seconds**, which is a chant — fast,
+  metrical, insistent. Patient teaching is nearer one every two to three
+  seconds. The current take runs one every **2.82 s**, 3.1x slower, and works
+  down through twelve named letters rather than cycling four, so it reads as a
+  class getting through the alphabet rather than repeating a refrain.
+
+  **How to hit a pace, since prompting alone will not.** Generate several and
+  measure the envelope's modulation peak between 0.2 and 12 Hz — that peak *is*
+  the exchange rate, and a spread of four takes on one prompt ran 0.43 to
+  0.68 Hz, so picking by ear from one take is picking blind. Then finish with
+  `rubberband=tempo=` rather than regenerating: it moves the rate
+  proportionally and exactly (0.85 took 2.34 s to 2.75 s per exchange) and, as
+  measured, barely touches the consonants — the 1–4 kHz band moved 0.5 dB
+  across a stretch range from 1.0 down to 0.70. Below about 0.78 it stops
+  helping, lengthening the pauses instead of spacing the letters.
+
+  **The crossfade length is load-bearing, and it must be re-searched after any
+  change of pace.** On speech the step across the loop turn swings wildly with
+  the fade length — +7.6 dB to −2.0 dB on this take — because the overlap lands
+  either phrase-on-phrase or phrase-on-gap. Search it rather than picking one:
+  2.0 s lands this take at +0.04 dB, where the previous, faster take needed
+  4.0 s. On noise none of this matters; here it does.
+
+  **Earlier takes, kept as a record of the model's failure modes.** The first
+  attempt at "children repeating in unison" came back as flat washes on three
+  of four generations, with their 2–8 Hz speech-rate modulation 11–13 dB below
+  the fourth — asked for unison repetition, the model averages everything into
+  a murmur. Asking instead for named letters with long pauses between them
+  fixed that, and all four of the second batch came back usable.
+
+  **Why no instrumental "Islamic tune".** It was considered and argued against:
+  a large share of UK mosque committees, Deobandi and Hanafi especially, and
+  Bolton particularly, hold instrumental music impermissible, so a nashīd bed
+  would cost the sale with exactly the visitor the site is for. That argument is
+  about *music*, and it never applied to recitation; see the paragraph above for
+  the separate reasons recitation is not used either.
+
+  **Generated, measured, and not listened to.** The files are ElevenLabs
+  text-to-sound, except the prayer-hall tone, which is **synthesised shaped
+  noise** (`bass=g=-24:f=450:w=0.6,treble=g=-4:f=3000:w=0.7,highpass=f=180`
+  over pink noise, two independent channels for width) because two attempts at
+  generating it came back as a single whistling tone at 629 Hz. Each loop was
+  checked for 1/3-octave spectral flatness (0.14–0.54, against 0.23–0.53 for
+  the tracks they replace), for how much survives a phone speaker (−0.3 to
+  −2.7 dB through a 600 Hz high-pass, where the first attempt lost up to
+  11.5 dB), for the hiss band above, and for a continuous loop turn (within
+  1.3 dB across the wrap, crossfaded). They were verified in a browser as well —
+  nine fetches, nine decodes, five loops running, the call firing and re-arming
+  on return to the top, the gate firing on cue, no CSP violation on twelve
+  routes including a sign-in attempt at `/admin/`.
+
+  **Three of the nine have now been heard and signed off by the founder** —
+  the call, the hall bed and the madrasah layer — and all three of the changes
+  he asked for came from listening, not from measuring: the hall hissed, and
+  the madrasah was wrong twice over, once for not being children at all and
+  once for being a chant. Measurement caught none of those on its own, which is
+  the standing lesson here and the reason this paragraph is not simply a list
+  of passed tests. **The other six have still not been listened to by
+  anybody.** Play them once with headphones before treating the mix as
+  finished, and note that the three single sounds — footsteps, the far-off
+  door, the arch — lose 7 to 16 dB through a phone speaker. That is correct
+  for low thuds and was left alone deliberately, but it means they are nearly
+  inaudible on a handset.
+
+- **The logo's wordmark is waiting on the vector original.** The founder said
+  on 22 December 2026 that he would send it. Until it arrives the lock-up and
+  every `.brand` set the wordmark as live text in `Instrument Serif`, so the
+  structure is the logo's and the lettering is not — the supplied artwork's
+  serif is a different, sturdier face.
+  **Do not solve this by tracing the PNG.** It was tried: 1244px is a web
+  preview, not source art, and the best trace came to 45 kB of path data for
+  `Masjid` and `One` that still went soft when enlarged. Loosening the tolerance
+  did not help and more upscaling made it worse.
+  **When the vector lands** it replaces exactly one element — `.lockup__word`
+  in `components/ui/brand-lockup.tsx` — plus the `Masjid<i>One</i>` text in the
+  five `.brand` call sites if it is wanted there too. Outlines are preferable
+  to naming the font: they add no fifth family to a site already fetching four,
+  and they are faithful rather than close.
+  **`assets/logo-src/` is the previous logo and is now superseded.** It
+  documents "concept A2" — the old mark, `#C0A46A` on `#0C2A21`, wordmark in
+  Newsreader — across nine SVGs and eleven PNG lock-ups, none of which were
+  regenerated on 22 December because the site does not read them. Treat that
+  folder as history until it is rebuilt from the new artwork; do not copy a
+  rule out of its README without checking it against this file first.
+
+- **The email signature is built and deployed, and it is waiting on two legal
+  values.** `assets/email-signature/` carries both variants — 720px with the
+  three products for new mail, 600px without them for replies — and its README
+  has the install steps per client and the Outlook constraints. Added
+  22 December 2026.
+
+  **Two placeholders are in both files on purpose.** `[COMPANY NUMBER]` and
+  `[REGISTERED OFFICE ADDRESS]`. The Companies (Trading Disclosures)
+  Regulations 2008 require a limited company's business email to carry its
+  registered name, number, place of registration and registered office; three
+  of the four are there. **The same gap is on the website** — `app/terms/page.tsx`
+  names YSB Ventures Ltd with no number, and those regulations cover websites
+  too. Fix both together. `Yameen Bux` in the files was inferred from a GitHub
+  handle and has never been confirmed.
+
+  **Two more assets that cannot read a `var()`.** `public/email/mark.png` and
+  `public/email/devices.png` deploy with the site because a signature cannot
+  carry local files, and their URLs are absolute. They are generated from
+  `devices.src.html` and `mark.src.html` in the same folder, so **re-render them
+  after any palette change** — exactly the failure the December retheme already
+  demonstrated once. Moving or renaming them breaks every signature already
+  installed in a mail client, on messages already sent included.
+
+  **Every contact detail is live text, never part of an image**, because clients
+  block images by default. Flattening the band into one PNG would look identical
+  in testing and lose the whole signature for anyone with images off. The device
+  screens are abstract — bars, dots and two gold times, no example pupil data —
+  which is both honest at 118px and unable to leak a child's record.
+
+  **It depicts one thing the product does not do:** the mark sits at the top of
+  all three screens, where `components/ui/powered-by.tsx` deliberately puts our
+  credit at the *bottom*, the masjid's name carrying the top. Instructed on
+  22 December 2026, and acceptable because these are generic illustrations
+  rather than a real masjid's screens. Do not copy it onto a surface that
+  represents one.
+
+- **The "one timetable" claim is true but unguarded, and it was false for six
+  days.** `components/client-taiyabah.tsx` tells a visitor that the hall
+  screens, the website and the app all read one timetable. Found on
+  24 December 2026 to be untrue: the screens had been showing Fajr jamāʿah at
+  7:15 since the 18th and Isha at 7:30 pm since the 21st, where the app and
+  the website said 7:45 and 6:30. Eleven values across seven days. Corrected
+  in `yameenbux/Taiyabah-Mosque-Interactive-Screens` (`ea977de`) and live.
+
+  **The cause is structural, not a typo.** Each repo keeps its own
+  hand-maintained `data/timetable-YYYY.json`, and the screens bake the year
+  into the built HTML — which is *correct* for signage, because a TV must keep
+  working with no network, and the repo's README says so. What is missing is
+  any check that the copies agree. `build.py`'s own docstring already names
+  the app repo as the source; the copying is just manual, and nobody noticed
+  for six days.
+
+  **THE GUARD IS BUILT** (`4cd5c20`, 24 December 2026).
+  `tests/source.test.mjs` in the screens repo fetches each year from the app
+  repo and compares whole day records — a wrong hijri date is also a wrong
+  screen. `.github/workflows/timetable-source.yml` runs it on push and daily
+  at 06:43 UTC; **daily is the part that matters**, because the drift is caused
+  by a change made in the *other* repo and a push-only check would have stayed
+  green through all six days. It skips rather than fails when offline, and it
+  avoids `tests/helpers.mjs`, which loads Playwright at module scope. Proven
+  three ways: passes clean, fails readably on a planted drift, skips when the
+  source is unreachable. First CI run green.
+
+  **THE PIPE IS BUILT TOO** (`1314c76`). `scripts/sync-timetable.mjs` pulls
+  each year from the app repo and `.github/workflows/sync-timetable.yml` runs
+  it at 06:11 UTC, before the guard, so on a day the times have moved the pull
+  request is already waiting when the guard goes red. **It opens a PR and does
+  not push**, deliberately: these files decide what a television in a prayer
+  hall tells people about when to pray, and a bot pushing to main would put a
+  mistake made in the app repo onto the wall at the next 2am reload with
+  nobody awake. The job rebuilds and runs the whole suite first, so the times
+  a person is asked to approve already built and passed. Verified by
+  dispatching it: in sync, so it correctly did nothing and opened nothing.
+  **Sync here means an automated rebuild, never a live fetch** — take the
+  baked copy away and a TV goes blank when the Wi-Fi does.
+
+  **One thing is still genuinely open, and it is yours, not a coding task:
+  which source feeds the pipe.** `build.py` says the app repo, so that is what
+  it uses. MasjidOne's own pitch is that the platform holds the timetable and
+  every surface runs off it — and the site now says so in
+  `components/client-taiyabah.tsx`. If the platform is meant to be canonical,
+  one constant at the top of `sync-timetable.mjs` is the whole of the change,
+  and the app's own JSON becomes a build artefact like the screens' already
+  is.
+
+  **A correction worth keeping, because the mistake is the instructive part.**
+  This entry previously recorded twelve failing tests in that repo, in the
+  foyer donate-QR suites, and CI was built around avoiding them. They were
+  failing in one checkout only — `Cannot find module 'pngjs'`, a declared
+  devDependency that had simply never been installed. With `npm install` run
+  the suite is 192 tests, 191 pass, 0 fail. The donate path was always fine,
+  and the whole suite now runs in CI (`08d3358`).
+  Checking that the same twelve failed on the *unmodified* checkout was right,
+  and it did prove the failures were not caused by the change in hand. It did
+  not prove they were caused by the repository, which is what got written
+  down. **"Not mine" and "theirs" are different findings**, and this file has
+  made that error before — see the `DROP FUNCTION` entry, "an accurate
+  observation with the wrong implied cause".
+
+  **Until the guard exists, re-check the three surfaces agree before
+  re-capturing `public/clients/`** — a capture that contradicts the sentence
+  beside it is worse than no capture.
 
 - Do not add a captcha. reCAPTCHA is a Google tracker and would trigger the
   cookie banner this site deliberately avoids. The form has a honeypot.

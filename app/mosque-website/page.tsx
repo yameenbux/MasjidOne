@@ -5,7 +5,7 @@ import { openGraphFor } from "@/lib/site";
 export const metadata: Metadata = {
   title: "A managed mosque website",
   description:
-    "A managed website for UK masajid, current because nobody has to remember to update it: today's prayer times, the next jamāʿah and your notices publish to the site, the app and the hall screens at once.",
+    "A managed website for UK masajid that keeps itself current: today's prayer times, the next jamāʿah and your notices, published to the site as they change.",
   alternates: { canonical: "/mosque-website/" },
   openGraph: openGraphFor("/mosque-website/"),
 };

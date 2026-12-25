@@ -17,6 +17,10 @@ import { useEffect } from "react";
 export function SiteBehaviour() {
   useEffect(() => {
     const root = document.documentElement;
+    /* Normally a no-op: app/layout.tsx sets this in the parser, before the
+       first paint, because setting it here instead cost 0.16 CLS — see the
+       comment there. Kept as a backstop so the page still upgrades if that
+       inline script is ever blocked (a stricter CSP, an extension). */
     root.classList.add("js");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: Array<() => void> = [];

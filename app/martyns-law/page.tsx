@@ -40,7 +40,7 @@ const SOURCE = {
 export const metadata: Metadata = {
   title: "Martyn's Law for mosques — what your masjid will need",
   description:
-    "Martyn's Law applies to places of worship where 200 or more people may be present. What the standard tier asks for, what it does not, and how MasjidOne will help you prepare and keep the records.",
+    "Martyn's Law covers places of worship where 200 or more may be present. What the standard tier asks, what it does not, and how we will help you prepare.",
   alternates: { canonical: "/martyns-law/" },
   openGraph: openGraphFor("/martyns-law/"),
 };

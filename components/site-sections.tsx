@@ -34,14 +34,14 @@ export function SiteHeader() {
     <a className="brand" href={`${BASE}/#top`}><BrandMark className="brand__mark" />Masjid<i>One</i></a>
     <SectionNav />
     <div className="hdr__end">
-      <button className="icon-btn" id="theme" type="button" aria-pressed="false" aria-label="Switch to dark theme">
-        <svg className="sun" viewBox="0 0 16 16" role="img" aria-label="Light theme" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <circle cx="8" cy="8" r="3.2"/><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4"/>
-        </svg>
-        <svg className="moon" viewBox="0 0 16 16" role="img" aria-label="Dark theme" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/>
-        </svg>
-      </button>
+      {/* THE THEME TOGGLE IS GONE, 21 December 2026. The site is one
+          surface now -- near-black ground, ivory type, one gold accent -- and
+          all three theme blocks in app/globals.css carry the same values, so
+          the control had nothing left to switch between. A toggle that
+          visibly does nothing is worse than no toggle. The machinery in
+          components/site-behaviour.tsx is left in place and simply finds no
+          #theme element, so a light variant can be brought back by writing it
+          into all three blocks and restoring this button. */}
       <SpinningBorderLink href={`${BASE_PATH}${DEMO_HREF}`}>Request a demo</SpinningBorderLink>
     </div>
   </div>
@@ -54,7 +54,7 @@ export function Hero() {
 <section className="sect hero wrap">
   <div className="hero__grid">
     <div className="hero__copy">
-      <p className="eyebrow rv">YSB Ventures Ltd &middot; Bolton</p>
+      <p className="eyebrow rv">Bolton, England</p>
       <h1 className="rv" style={{ "--i": "1" } as React.CSSProperties}>The madrasah and the congregation, <em>on one system</em>.</h1>
       <p className="hero__sub rv" style={{ "--i": "2" } as React.CSSProperties}>
         Prayer times, the congregation app, your website, the hall screens and

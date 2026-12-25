@@ -5,7 +5,7 @@ import { openGraphFor } from "@/lib/site";
 export const metadata: Metadata = {
   title: "A congregation app for your masjid",
   description:
-    "A mosque app for UK masajid: your own jamāʿah times, reminders set per person rather than per masjid, announcements and janāzah notices, qibla, a Zakat calculator and one-tap giving.",
+    "A mosque app for UK masajid: your own jamāʿah times, reminders set per person rather than per masjid, janāzah notices, qibla and one-tap giving.",
   alternates: { canonical: "/mosque-app/" },
   openGraph: openGraphFor("/mosque-app/"),
 };
