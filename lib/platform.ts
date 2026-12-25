@@ -61,7 +61,7 @@ export const MASJID_PORTALS: Record<string, string> = {
  * public face, and a masjid may well change one without the other.
  */
 export const MASJID_SCREENS: Record<string, string> = {
-  taiyabah: "https://taiyabahscreens.ysbdesigns.uk/timetable.html",
+  taiyabah: "https://screens.taiyabahmasjid.com/timetable.html",
 };
 
 /**
