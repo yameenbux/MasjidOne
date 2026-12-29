@@ -48,6 +48,7 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 | `components/site-sections.tsx` | header, hero, join, modules, previews, trust, contact, footer |
 | `components/site-behaviour.tsx` | client-side behaviour for those sections |
 | `components/client-taiyabah.tsx` | the one named customer, with live captures of their three surfaces. Content rules 5 and 6 both bend here and only here |
+| `docs/invoice-reference.html` | the invoice: one A4 page, print to PDF. Design and template at once, and **blank on purpose** |
 | `lib/security-policy.ts` | the Content Security Policy, derived from the constants above it |
 
 `site-sections.tsx` was mechanically ported from the original HTML, so it is
@@ -540,7 +541,9 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
 
    **What it does NOT license.** No customer name in
    `components/structured-data.tsx` — a customer does not belong in our
-   JSON-LD. No logos, no testimonials, no counts; content rule 6 is untouched.
+   JSON-LD. **Nor in a committed invoice, quote or agreement** — see "Never
+   commit a filled invoice" under Things not to do, where this rule was
+   breached once and the reasoning is set out. No logos, no testimonials, no counts; content rule 6 is untouched.
    And naming them does not move any usage claim: as of 24 December the
    madrasah side still has no register submitted and no fee charged, so
    "built, and in a masjid" remains the limit there. Naming a masjid makes an
@@ -607,6 +610,30 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
 - Never commit secrets. `.env`, API keys, Supabase service keys, OneSignal
   keys and Cloudflare tokens stay out of git permanently — a key committed
   once lives in the history forever.
+- **Never commit a filled invoice, quote or agreement. A document is generated
+  and sent; it is not a file in this repository.** `docs/invoice-reference.html`
+  is the invoice design, and it is blank on purpose: every customer value is a
+  tinted `[PLACEHOLDER]`. Fill it outside the repository, print to PDF, send
+  the PDF.
+
+  **This was got wrong on 29 December 2026, on the first commit of that file.**
+  It carried a real masjid's name, the name of a person at that masjid, and the
+  figures of their agreement — a bespoke set-up price and monthly fee, neither
+  matching the published bands. It was caught before it reached the remote and
+  the commit was amended, so the name never entered pushed history. The reason
+  it happened is worth more than the fix: the details had been supplied *for the
+  invoice*, and nobody asked the separate question of whether they belonged in a
+  **committed file**. They never do.
+  Three things are being protected at once, and the first is the one that gets
+  forgotten: content rule 5 permits exactly two named masajid, both Taiyabah,
+  with written permission held; a named individual at a customer is worse again
+  and is personal data; and **a customer's commercial terms are theirs**,
+  doubly so when the deal differs from `PRICING_BANDS`, because publishing one
+  bespoke price also publishes that prices are bespoke.
+  **If invoicing is ever automated, the generator writes PDFs to storage, never
+  files to git.** The `invoices` and `invoice_lines` tables and `invoice_raise`
+  already do this correctly: the document is rendered from rows, and the rows
+  are behind RLS with no policies at all.
 - Do not add a server dependency. `output: 'export'` must keep working.
 - **Do not issue `DROP` or `DELETE` through the Supabase MCP tooling.** They
   hang: both wait on an interactive confirmation for destructive statements that
