@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>MasjidOne invoice — reference design</title>
+<!--
+  THE INVOICE. One A4 page, print to PDF from any browser.
+
+  This file is the design, and it is also the template. Everything that
+  changes per invoice carries a data-field attribute, and is flagged by a
+  numbered comment above its block, so a later generator can fill it without touching the
+  layout. Values in [SQUARE BRACKETS] are placeholders that must be filled
+  before this is sent to anybody.
+
+  WHY ITS COLOURS ARE NOT THE WEBSITE'S. The site moved from bottle green to
+  near-black on 21 December 2026. An invoice is a printed business document,
+  not a web surface: it is read on paper and in a mail client, it must survive
+  being photocopied, and it wants ink on cream rather than a dark ground. The
+  green and gold here were given for this document specifically. Do not
+  "bring it in line" with app/globals.css — that would be the same mistake in
+  reverse.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+  /* ---- the brand, for this document ------------------------------------ */
+  :root{
+    --green:#042721;        /* header band, headings, the rule under totals */
+    --gold:#B89F5B;         /* the mark, hairlines, the amount-due rule     */
+    --gold-dark:#8E7737;    /* gold on cream, where #B89F5B is too light    */
+    --cream:#F4EBDB;        /* the two boxes                                */
+    --paper:#FBF8F2;        /* the page                                     */
+    --ink:#1A1512;          /* body text                                    */
+    --ink-soft:#6B6258;     /* labels, secondary lines                      */
+    --rule:#DCD3C4;         /* hairlines on paper                           */
+  }
+
+  /* ---- page ------------------------------------------------------------- */
+  @page{ size:A4; margin:0 }
+  *{ box-sizing:border-box; margin:0; padding:0 }
+  html{ background:#8C8C8C }
+  body{
+    font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-variation-settings:"opsz" 16;
+    color:var(--ink); background:#8C8C8C;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    width:210mm; min-height:297mm; margin:10mm auto; background:var(--paper);
+    display:flex; flex-direction:column;
+    box-shadow:0 2mm 8mm rgba(0,0,0,.35);
+  }
+  @media print{
+    html,body{ background:#fff }
+    .sheet{ margin:0; box-shadow:none; width:auto; min-height:0 }
+    /* The green band is the design. Without this it prints as white paper. */
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  }
+
+  /* ---- 1. header band --------------------------------------------------- */
+  .band{
+    background:var(--green); color:var(--cream);
+    padding:14mm 16mm 12mm; display:flex; align-items:flex-start;
+    justify-content:space-between; gap:10mm;
+  }
+  .brand{ display:flex; align-items:center; gap:5mm }
+  .brand svg{ width:21mm; height:auto; display:block }
+  .brand .word{
+    font-variation-settings:"opsz" 32; font-size:7.6mm; line-height:1;
+    font-weight:600; letter-spacing:-.01em;
+  }
+  .brand .word i{ font-style:normal; color:var(--gold) }
+  .brand .strap{
+    margin-top:1.6mm; font-size:2.3mm; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--gold); font-weight:500;
+  }
+  .band .right{ text-align:right }
+  .band .title{
+    font-variation-settings:"opsz" 32; font-size:9mm; line-height:1;
+    font-weight:700; letter-spacing:.06em; color:var(--cream);
+  }
+  .band .num{
+    margin-top:2.4mm; font-size:4.2mm; font-weight:500; color:var(--gold);
+    font-variant-numeric:tabular-nums; letter-spacing:.04em;
+  }
+
+  /* ---- shared ----------------------------------------------------------- */
+  .body{ padding:11mm 16mm 0; flex:1 }
+  .label{
+    font-size:2.5mm; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:600;
+  }
+  .ph{ color:var(--gold-dark); font-weight:500 }   /* [PLACEHOLDER] */
+  .money{ font-variant-numeric:tabular-nums; white-space:nowrap }
+
+  /* ---- 2. from / bill to / details -------------------------------------- */
+  .meta{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:9mm }
+  .meta h2{ font-size:2.5mm; letter-spacing:.2em; text-transform:uppercase;
+            color:var(--ink-soft); font-weight:600; margin-bottom:3mm }
+  .meta .line{ font-size:3.3mm; line-height:1.55 }
+  .meta .line strong{ font-weight:600 }
+  .meta dl{ display:grid; grid-template-columns:auto 1fr; gap:1.6mm 4mm;
+            font-size:3.3mm; line-height:1.4 }
+  .meta dt{ color:var(--ink-soft) }
+  .meta dd{ text-align:right; font-variant-numeric:tabular-nums }
+
+  /* ---- 3. line items ---------------------------------------------------- */
+  .items{ width:100%; border-collapse:collapse; margin-top:10mm }
+  .items thead th{
+    font-size:2.5mm; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:600; text-align:left;
+    padding-bottom:2.5mm; border-bottom:.5mm solid var(--green);
+  }
+  .items thead th.r{ text-align:right }
+  .items td{ padding:4.5mm 0; border-bottom:.25mm solid var(--rule);
+             font-size:3.4mm; line-height:1.55; vertical-align:top }
+  .items td.r{ text-align:right; font-weight:600 }
+  .items .desc strong{ display:block; font-weight:600; margin-bottom:1mm }
+  .items .desc span{ color:var(--ink-soft); font-size:3.1mm }
+
+  /* ---- 4. totals -------------------------------------------------------- */
+  .totals{ margin-top:6mm; display:flex; justify-content:flex-end }
+  .totals table{ width:78mm; border-collapse:collapse }
+  .totals td{ padding:2.2mm 0; font-size:3.4mm }
+  .totals td.r{ text-align:right; font-variant-numeric:tabular-nums }
+  .totals .vat td{ color:var(--ink-soft) }
+  .totals .due td{
+    padding-top:3.5mm; border-top:.6mm solid var(--gold);
+    font-size:4.6mm; font-weight:700; color:var(--green);
+  }
+
+  /* ---- 5 & 6. the two boxes --------------------------------------------- */
+  .boxes{ display:grid; grid-template-columns:1fr 1fr; gap:7mm; margin-top:9mm }
+  .box{ background:var(--cream); padding:6mm 6.5mm; border-radius:1mm }
+  .box h3{ font-size:2.5mm; letter-spacing:.2em; text-transform:uppercase;
+           color:var(--gold-dark); font-weight:700; margin-bottom:3.5mm }
+  .box dl{ display:grid; grid-template-columns:auto 1fr; gap:1.8mm 5mm;
+           font-size:3.2mm; line-height:1.4 }
+  .box dt{ color:var(--ink-soft) }
+  .box dd{ font-weight:500; font-variant-numeric:tabular-nums }
+  .box .ref{ margin-top:4mm; font-size:3mm; line-height:1.5; color:var(--ink) }
+  .box .ref strong{ font-weight:600 }
+
+  .sched{ width:100%; border-collapse:collapse; font-size:3mm }
+  .sched td{ padding:1.7mm 0; border-bottom:.25mm solid rgba(0,0,0,.08) }
+  .sched td:nth-child(2){ padding-right:3mm; line-height:1.35 }
+  .sched tr:last-child td{ border-bottom:0 }
+  .sched td.n{ width:4.5mm; color:var(--ink-soft); font-variant-numeric:tabular-nums }
+  .sched td.a{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:500 }
+  .sched tr.this td{ font-weight:700; color:var(--green) }
+  .sched tr.this td.n::after{ content:"▸"; margin-left:.6mm; color:var(--gold-dark) }
+  .box .after{ margin-top:3.5mm; font-size:2.9mm; line-height:1.5; color:var(--ink-soft) }
+
+  /* ---- 7. notes --------------------------------------------------------- */
+  .notes{ margin-top:9mm; padding-left:4mm; border-left:.6mm solid var(--gold) }
+  .notes p{ font-size:3.2mm; line-height:1.6; max-width:150mm }
+
+  /* ---- 8. legal footer --------------------------------------------------- */
+  .foot{
+    margin-top:auto; padding:7mm 16mm 9mm; border-top:.25mm solid var(--rule);
+    font-size:2.7mm; line-height:1.6; color:var(--ink-soft);
+  }
+  .foot .vat{ color:var(--ink); font-weight:600 }
+  .foot b{ color:var(--ink); font-weight:600 }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- 1 ─ header band ─────────────────────────────────────────────────── -->
+  <header class="band">
+    <div class="brand">
+      <svg viewBox="0 0 183 109" fill="none" stroke="#B89F5B" stroke-width="5" stroke-linecap="butt" role="img" aria-label="MasjidOne">
+        <path d="M92.5 0V20"/><circle cx="92.5" cy="24.5" r="5" fill="#B89F5B" stroke="none"/>
+        <path d="M46 80A45.5 45.5 0 0 1 137 80"/><path d="M40.5 80.5H142.5"/>
+        <path d="M40.5 80.5V109M142.5 80.5V109"/>
+        <path d="M1 32.5A10 10 0 0 1 21 32.5"/><path d="M5 33V109M17 33V109"/>
+        <path d="M162.5 32.5A10 10 0 0 1 182.5 32.5"/><path d="M166.5 33V109M178.5 33V109"/>
+      </svg>
+      <div>
+        <div class="word">Masjid<i>One</i></div>
+        <div class="strap">Madrasah &middot; Congregation</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="title">INVOICE</div>
+      <!-- FIELD invoice.number -->
+      <div class="num ph" data-field="number">[MO-YYYY-NNN]</div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- 2 ─ from / bill to / details ──────────────────────────────────── -->
+    <section class="meta">
+      <div>
+        <h2>From</h2>
+        <div class="line">
+          <strong>YSB Ventures Ltd</strong><br>
+          trading as MasjidOne<br>
+          <span class="ph">[REGISTERED OFFICE ADDRESS]</span><br>
+          info@masjidone.co.uk
+        </div>
+      </div>
+      <div>
+        <h2>Bill to</h2>
+        <!-- FIELD customer.* -->
+        <div class="line" data-field="customer">
+          <strong><span class="ph">[CUSTOMER LEGAL NAME]</span></strong><br>
+          <span class="ph">[CUSTOMER TRADING NAME]</span><br>
+          <span class="ph">[CUSTOMER ADDRESS]</span><br>
+          For the attention of <span class="ph">[CONTACT NAME]</span>
+        </div>
+      </div>
+      <div>
+        <h2>Details</h2>
+        <dl>
+          <dt>Invoice</dt><dd class="ph" data-field="number">[MO-YYYY-NNN]</dd>
+          <dt>Issued</dt><dd class="ph" data-field="issued_on">[3 Jan 2027]</dd>
+          <dt>Due</dt><dd class="ph" data-field="due_on">[17 Jan 2027]</dd>
+          <dt>Terms</dt><dd data-field="terms">14 days</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3 ─ line items ───────────────────────────────────────────────── -->
+    <table class="items">
+      <thead>
+        <tr><th>Description</th><th class="r">Amount</th></tr>
+      </thead>
+      <tbody data-field="lines">
+        <tr>
+          <td class="desc">
+            <strong><span class="ph">[LINE TITLE, e.g. Set-up payment 1 of 4]</span></strong>
+            <span><span class="ph">[WHAT IS BEING CHARGED FOR, and the agreement it follows.
+            UK rules require a clear description, so name the work and date the
+            proposal.]</span></span>
+          </td>
+          <td class="r money ph">[0.00]</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 4 ─ totals ───────────────────────────────────────────────────── -->
+    <div class="totals">
+      <table>
+        <tr><td>Subtotal</td><td class="r money ph" data-field="subtotal">[0.00]</td></tr>
+        <tr class="vat"><td>VAT</td><td class="r">not charged</td></tr>
+        <tr class="due"><td>Amount due</td><td class="r money ph" data-field="total">[0.00]</td></tr>
+      </table>
+    </div>
+
+    <!-- 5 & 6 ─ how to pay / payment schedule ────────────────────────── -->
+    <div class="boxes">
+      <section class="box">
+        <h3>How to pay</h3>
+        <dl>
+          <dt>Account name</dt><dd class="ph">[ACCOUNT NAME]</dd>
+          <dt>Sort code</dt><dd class="ph">[SORT CODE]</dd>
+          <dt>Account no.</dt><dd class="ph">[ACCOUNT NUMBER]</dd>
+        </dl>
+        <p class="ref">Please pay by bank transfer and use
+          <strong data-field="number">[INVOICE NUMBER]</strong> as the payment reference, so the payment
+          can be matched to this invoice.</p>
+      </section>
+
+      <section class="box">
+        <h3>Payment schedule</h3>
+        <table class="sched" data-field="schedule">
+          <tr class="this"><td class="n">1</td><td class="ph">[MILESTONE]</td><td class="a ph">[0.00]</td></tr>
+          <tr><td class="n">2</td><td class="ph">[MILESTONE &middot; about DATE]</td><td class="a ph">[0.00]</td></tr>
+          <tr><td class="n">3</td><td class="ph">[MILESTONE &middot; about DATE]</td><td class="a ph">[0.00]</td></tr>
+          <tr><td class="n">4</td><td class="ph">[MILESTONE &middot; about DATE]</td><td class="a ph">[0.00]</td></tr>
+        </table>
+        <p class="after"><span class="ph">[The monthly fee of £0.00 starts one month
+          after launch and is invoiced separately.]</span></p>
+      </section>
+    </div>
+
+    <!-- 7 ─ notes ────────────────────────────────────────────────────── -->
+    <section class="notes" data-field="notes">
+      <p class="ph">[Anything the customer needs told plainly — for example that a
+      first payment is not refundable, and why.]</p>
+    </section>
+
+  </div>
+
+  <!-- 8 ─ legal footer ───────────────────────────────────────────────── -->
+  <footer class="foot">
+    <b>YSB Ventures Ltd</b>, trading as <b>MasjidOne</b>. Registered in England
+    and Wales, company number <span class="ph">[COMPANY NUMBER]</span>.
+    Registered office: <span class="ph">[REGISTERED OFFICE ADDRESS]</span>.<br>
+    <span class="vat">VAT: not charged.</span> YSB Ventures Ltd is not
+    registered for VAT.
+  </footer>
+
+</div>
+</body>
+</html>
