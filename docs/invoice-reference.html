@@ -68,7 +68,7 @@
   .num{ font-variant-numeric:tabular-nums }
 
   /* 1 ─ header ------------------------------------------------------------ */
-  .band{ background:var(--green); color:var(--cream); padding:10mm 15mm;
+  .band{ background:var(--green); color:var(--cream); padding:8mm 15mm;
          display:flex; align-items:center; justify-content:space-between }
   .brand{ display:flex; align-items:center; gap:4.5mm }
   .brand svg{ width:19mm; height:auto; display:block }
@@ -94,10 +94,10 @@
               color:var(--ink-soft) }
 
   /* 3 ─ the answer: amount and date --------------------------------------- */
-  .due{ margin-top:6mm; display:flex; align-items:stretch;
+  .due{ margin-top:5mm; display:flex; align-items:stretch;
         border:.3mm solid var(--gold); border-left:1.4mm solid var(--gold);
         background:var(--cream); border-radius:.8mm }
-  .due .cell{ padding:4.5mm 6mm }
+  .due .cell{ padding:4mm 6mm }
   .due .cell + .cell{ border-left:.3mm solid rgba(142,119,55,.3) }
   .due .amt{ flex:0 0 auto }
   .due .amt .v{ font-size:9mm; line-height:1; font-weight:700;
@@ -108,11 +108,11 @@
   .due .by .t{ margin-top:1.6mm; font-size:2.8mm; color:var(--ink-soft) }
 
   /* 4 ─ line items -------------------------------------------------------- */
-  .items{ width:100%; border-collapse:collapse; margin-top:6mm }
+  .items{ width:100%; border-collapse:collapse; margin-top:5mm }
   .items th{ text-align:left; padding-bottom:2.2mm;
              border-bottom:.45mm solid var(--green) }
   .items th.r{ text-align:right }
-  .items td{ padding:4mm 0; border-bottom:.2mm solid var(--rule);
+  .items td{ padding:3.4mm 0; border-bottom:.2mm solid var(--rule);
              font-size:3.3mm; line-height:1.5; vertical-align:top }
   .items td.r{ text-align:right; font-weight:600; white-space:nowrap;
                padding-left:6mm }
@@ -128,8 +128,8 @@
                font-weight:700; font-size:3.8mm; color:var(--green) }
 
   /* 5 ─ how to pay (full width: it is the action) ------------------------- */
-  .pay{ margin-top:6mm; background:var(--cream); border-radius:.8mm;
-        padding:5.5mm 6mm; display:grid;
+  .pay{ margin-top:5mm; background:var(--cream); border-radius:.8mm;
+        padding:5mm 6mm; display:grid;
         grid-template-columns:auto auto 1fr; gap:0 9mm; align-items:start }
   .pay h3{ grid-column:1/-1; margin-bottom:3.4mm; font-size:2.4mm;
            letter-spacing:.2em; text-transform:uppercase;
@@ -147,10 +147,10 @@
                 color:var(--ink-soft) }
 
   /* 6 ─ schedule ---------------------------------------------------------- */
-  .sched{ margin-top:5mm }
+  .sched{ margin-top:4mm }
   .sched h3{ margin-bottom:2.6mm }
   .sched table{ width:100%; border-collapse:collapse; font-size:3.1mm }
-  .sched td{ padding:2mm 0; border-bottom:.2mm solid var(--rule) }
+  .sched td{ padding:1.7mm 0; border-bottom:.2mm solid var(--rule) }
   .sched td.n{ width:6mm; color:var(--ink-soft) }
   .sched td.w{ width:30mm; text-align:right; font-size:2.8mm;
                color:var(--ink-soft) }
@@ -161,15 +161,20 @@
   .sched .after{ margin-top:2.6mm; font-size:2.9mm; color:var(--ink-soft) }
 
   /* 7 ─ notes ------------------------------------------------------------- */
-  .notes{ margin-top:5mm; margin-bottom:5mm; padding-left:3.6mm;
+  .notes{ margin-top:4mm; margin-bottom:4mm; padding-left:3.6mm;
           border-left:.6mm solid var(--gold) }
-  .notes p{ font-size:3.1mm; line-height:1.55 }
+  .notes p{ font-size:3.1mm; line-height:1.5 }
+  .notes p + p{ margin-top:1.8mm }
+  .notes strong{ font-weight:600 }
 
   /* 8 ─ footer ------------------------------------------------------------ */
   .foot{ margin-top:auto; padding:5mm 15mm 6mm;
          border-top:.2mm solid var(--rule);
          font-size:2.6mm; line-height:1.6; color:var(--ink-soft) }
   .foot b{ color:var(--ink); font-weight:600 }
+  .foot .fl{ display:flex; justify-content:space-between; align-items:flex-end;
+             gap:8mm }
+  .foot .site{ white-space:nowrap; color:var(--gold-dark); font-weight:600 }
   .foot .v{ color:var(--ink); font-weight:600 }
 </style>
 </head>
@@ -266,9 +271,11 @@
     <section class="pay">
       <h3>How to pay &mdash; bank transfer</h3>
       <dl>
+        <dt>By</dt><dd>Bank transfer</dd>
         <dt>Account name</dt><dd class="ph">[ACCOUNT NAME]</dd>
         <dt>Sort code</dt><dd class="ph num">[00-00-00]</dd>
         <dt>Account number</dt><dd class="ph num">[00000000]</dd>
+        <dt>Pay by</dt><dd class="ph num" data-field="due_on">[17 January 2027]</dd>
       </dl>
       <div></div>
       <div class="ref">
@@ -294,19 +301,24 @@
 
     <!-- 7 ─ notes -->
     <section class="notes" data-field="notes">
+      <p><strong>Please use the payment reference</strong> so we can match your
+        payment. We will send a receipt once it arrives.</p>
       <p class="ph">[Anything the customer needs told plainly &mdash; for example
-        that a first payment is not refundable, and why.]</p>
+        that a deposit is not refundable, and why.]</p>
+      <p>YSB Ventures Ltd is not registered for VAT, so no VAT is charged.</p>
     </section>
 
   </div>
 
   <!-- 8 ─ footer -->
   <footer class="foot">
-    <b>YSB Ventures Ltd</b>, trading as <b>MasjidOne</b>. Registered in England
-    and Wales, company number <span class="ph">[COMPANY NUMBER]</span>.
-    Registered office: <span class="ph">[REGISTERED OFFICE ADDRESS]</span>.<br>
-    <span class="v">VAT: not charged.</span> YSB Ventures Ltd is not registered
-    for VAT.
+    <div class="fl">
+      <span><b>MasjidOne</b> is a trading name of <b>YSB Ventures Ltd</b>,
+        registered in England &amp; Wales. Company no.
+        <span class="ph">[COMPANY NUMBER]</span>. Registered office:
+        <span class="ph">[REGISTERED OFFICE ADDRESS]</span>.</span>
+      <span class="site">masjidone.co.uk</span>
+    </div>
   </footer>
 
 </div>
