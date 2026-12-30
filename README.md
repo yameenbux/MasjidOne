@@ -10,12 +10,12 @@ The same family, on both.
 
 Built in Bolton, for masājid across the UK.
 
-![Next.js](https://img.shields.io/badge/Next.js-15-0C2A21?style=flat-square&labelColor=0C2A21&color=2C4C40)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-0C2A21?style=flat-square&labelColor=0C2A21&color=2C4C40)
-![Tailwind](https://img.shields.io/badge/Tailwind-3.4-0C2A21?style=flat-square&labelColor=0C2A21&color=2C4C40)
-![Supabase](https://img.shields.io/badge/Supabase-Postgres%2017-0C2A21?style=flat-square&labelColor=0C2A21&color=2C4C40)
-![Static export](https://img.shields.io/badge/build-static%20export-C0A46A?style=flat-square&labelColor=0C2A21)
-![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-7D5F2D?style=flat-square&labelColor=0C2A21)
+![Next.js](https://img.shields.io/badge/Next.js-15-2A2724?style=flat-square&labelColor=141312&color=2A2724)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-2A2724?style=flat-square&labelColor=141312&color=2A2724)
+![Tailwind](https://img.shields.io/badge/Tailwind-3.4-2A2724?style=flat-square&labelColor=141312&color=2A2724)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%2017-2A2724?style=flat-square&labelColor=141312&color=2A2724)
+![Static export](https://img.shields.io/badge/build-static%20export-C9A468?style=flat-square&labelColor=141312)
+![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-A8884F?style=flat-square&labelColor=141312)
 
 </div>
 
@@ -25,7 +25,8 @@ Built in Bolton, for masājid across the UK.
 > **Reading this without a technical background?** Start at *The problem*, *The
 > four surfaces* and *One evening, end to end*. Those three explain what
 > MasjidOne is and what it does for a masjid. Everything after *How the pieces
-> fit* is for whoever maintains the code.
+> fit* is for whoever maintains the code — and *Selected engineering
+> decisions* is the index to it.
 
 ### How to read the diagrams
 
@@ -65,16 +66,23 @@ colours, their domain.
 <img src="assets/diagrams/02-four-surfaces.svg" alt="The four surfaces: website, in-masjid screens, congregation app, madrasah portal" width="100%">
 
 > [!IMPORTANT]
-> **The madrasah portal is built. Parent access is not.** The portal holds a
-> masjid's roll, classes, staff and households, with registers and fees
-> configured. What is still in development is *parent access* — the half a
-> parent sees — and *Hifz and sabaq progress*. Those two are tagged "in
-> development" here, on the website and in the console, and they stay tagged
-> until they are real.
+> **The madrasah portal, parent access and Hifz/sabaq progress are all built.**
+> The portal holds a masjid's roll, classes, staff and households, with
+> registers and fees configured. Parent access — the half a parent sees — is
+> sixteen functions, all enforcing. Progress is the `madrasah_progress` table
+> and six more.
 >
-> This paragraph said all three were unbuilt until October 2026, which was
-> wrong and had been wrong for a while. Before you change a status claim
-> anywhere, **check the database** — see the warning below.
+> **One thing carries the "in development" tag: the screen heartbeat**, the
+> panel that answers whether a television is switched on and talking to us.
+> There is no screens table in the platform and no function takes a screen id.
+> Nothing else is tagged.
+>
+> This paragraph has now been wrong in both directions. It said all three were
+> unbuilt until October 2026; it then went on denying parent access and
+> progress for months more, while [the foot of this very file](#before-you-change-any-copy)
+> already said they were built. Before you change a status claim anywhere,
+> **query the database** — the test is whether the functions exist and enforce,
+> never whether rows do.
 
 ---
 
@@ -92,6 +100,25 @@ side already holds.
 > a madrasah system; plenty of those exist. The parent seeing their own child in
 > the app they already use for prayer times is the part nobody else does — and
 > it is the part still in development.
+
+---
+
+## Selected engineering decisions
+
+An index to the harder problems in this repository. Each one could have gone
+the other way, and each is written up below with the reasoning kept rather than
+the conclusion alone.
+
+| The problem | What was done | Written up |
+| :--- | :--- | :--- |
+| One database serving many masājid, with no tenant ever reaching another's rows | `masjid_id` on every table, enforced by Row Level Security rather than an `if` in the app. Tested by inserting a second masjid and running the whole public surface against both, inside a transaction that always rolls back | [One database](#why-one-database-and-not-one-per-masjid) |
+| Two views that would take the **first** masjid down on the day a second is inserted | Found while there is still only one. They fail closed rather than leaking, the parameterised replacements already exist, and the conversion is deliberately held until it can land in one commit across two repositories | [One database](#why-one-database-and-not-one-per-masjid) |
+| A content security policy on a host that cannot send a single security header | Built as a meta tag from the same constants the running code uses, so a new origin extends it on the next build. The three controls with no meta equivalent are named as **absent** rather than quietly implied | [Browser hardening](#browser-hardening-and-what-pages-cannot-send) |
+| A Direct Debit button that could never have worked from a browser | A cross-origin `POST` carrying `Authorization` is not a simple request, so the preflight has to be answered; the function returned `405` to everything that was not a `POST`. Caught before it failed in front of a committee | [The billing function](#the-billing-function-answers-a-preflight) |
+| `REVOKE EXECUTE … FROM anon` reporting success and changing nothing | Postgres grants `EXECUTE` to `PUBLIC` by default and `anon` inherits it, so the revoke has to be `FROM PUBLIC`. `has_function_privilege` is the only answer worth believing | [The support console](#the-live-support-console) |
+| A contact form that does not hand every enquiry to a third party's dashboard | A Worker of our own, posting to Resend. Both processors are named in the privacy notice, and the thirty-day retention is stated rather than glossed | [Where the form posts](#where-the-demo-request-form-posts) |
+| A sign-in box on a public URL that guards nothing real | The credentials are printed on the screen. A login that looks like it protects something and does not is a credential-harvesting shape | [The demonstration tenant](#the-demonstration-tenant) |
+| Diagrams that can be diffed rather than redrawn | Mermaid sources kept in the repo and built to SVG by one script that holds the palette and the animation, follows GitHub's theme, and guards `prefers-reduced-motion` | [The diagrams](#the-diagrams) |
 
 ---
 
