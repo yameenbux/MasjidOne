@@ -24,8 +24,13 @@ import { DEMO_HREF, BASE_PATH } from "@/lib/site";
 
 const COMMITMENTS: readonly { title: string; body: string }[] = [
   {
-    title: "One-click full export, always",
-    body: "Your data leaves in a standard format whenever you ask. Written into the agreement, not offered as a favour.",
+    // "Whenever you ask" understated what is actually built. The export
+    // functions are verified_admin-gated and SECURITY DEFINER: the masjid's
+    // own admin runs them from inside the portal behind their second factor.
+    // There is nobody to ask, which is a materially stronger promise and is
+    // the one a committee can test on the day they sign.
+    title: "Full export, run by you, not requested from us",
+    body: "Your own admin exports the roll, the families and the congregation from inside the portal, in a standard format, whenever you like. Written into the agreement rather than offered as a favour.",
   },
   {
     title: "Role-based access",
@@ -47,8 +52,33 @@ const QUESTIONS: readonly { q: string; a: string }[] = [
     a: "If the congregation side is all you need, you may well not need us — plenty of platforms do it. The reason to move is that your madrasah runs somewhere else entirely, so the same family exists twice and nothing reconciles. We join the two. That is the only thing we ask you to buy.",
   },
   {
-    q: "You are a small company in Bolton. What if you stop?",
-    a: "A fair question and the one we get asked most. The answer is contractual: one-click full export of everything, in a standard format, at any time, written into your agreement from day one. You are never holding data you cannot take somewhere else.",
+    // BOLTON CAME OUT HERE ON 1 JANUARY 2027 and this was the last place on
+    // the rendered home page still saying it. The site stopped describing
+    // ITSELF as Bolton that day; Taiyabah and Masjid-e-Salaam keep their own
+    // town, because that is theirs. The sweep missed this one and a check
+    // that counted occurrences read the single hit as the permitted Taiyabah
+    // mention — which is in a collapsed accordion and therefore not in the
+    // rendered text at all. Count plus assumption is not a check.
+    //
+    // A NINETY-DAY WIND-DOWN CLAUSE WAS DRAFTED FOR THIS ANSWER AND IS
+    // DELIBERATELY NOT HERE. It is a commitment, not a fact, and
+    // app/terms/page.tsx does not carry it: the terms cover the masjid
+    // leaving us (30 days, no exit fee, export at any point including
+    // after leaving) and say nothing about us leaving the masjid. Putting
+    // it on the page first would publish a promise the agreement does not
+    // back, which is the shape content rule 7 exists to prevent. If the
+    // founder decides on a notice period, the terms and this answer change
+    // in the SAME commit. Everything claimed below is already built and
+    // was verified against the live database and the terms page.
+    //
+    // THE ANSWER WAS ALSO TOO NARROW. It offered export and nothing else,
+    // which answers "can I get my records out" — a question no committee is
+    // actually asking. What they fear is the masjid's website going dark and
+    // the board in the prayer hall going blank. Export does not speak to
+    // either. The three mechanisms below are in descending order of how
+    // easily a committee can verify them, which is the order that persuades.
+    q: "You are a small company. What happens to us if you stop?",
+    a: "The fairest question on this page, and it deserves mechanisms rather than reassurance. Your data is yours and you take it yourself — a full export of the roll, the families and the congregation, run by your own admin from inside the portal whenever you like, not a request you send us and wait on. The hall screens hold their own timetable on the television, so they keep showing the right prayer times with no network and nobody maintaining them. Your agreement already charges no exit fee and says we will not hold data to a renewal. What you would lose is the person maintaining it. What you would not lose is your records, your website's content or your prayer times.",
   },
   {
     q: "Our madrasah runs on paper and WhatsApp. Is this too much?",
