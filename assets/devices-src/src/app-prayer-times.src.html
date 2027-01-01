@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_c.css">
+<style>
+.scroll{flex:1;min-height:0;overflow:hidden;padding:0 30px;position:relative;z-index:2}
+h1{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:42px;
+  color:var(--ink);line-height:1.06;letter-spacing:-.01em}
+h1 i{font-style:italic;color:var(--brass)}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.pc{background:var(--paper-2);border:1px solid var(--rule);border-radius:14px;
+  padding:20px 22px;margin-top:18px}
+.pc h2{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:24px;color:var(--ink)}
+.lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+
+.hero{padding-top:6px}
+.count{display:flex;align-items:center;gap:11px;margin-top:20px}
+.count .d{width:8px;height:8px;border-radius:50%;background:var(--brass);display:block}
+.count span{font-size:16px;color:var(--ink-2)}
+.big{font-family:var(--font-serif),Georgia,serif;font-size:96px;color:var(--brass);
+  line-height:.88;font-variant-numeric:tabular-nums;margin-top:14px}
+.sub{font-size:17px;color:var(--ink-2);margin-top:12px;line-height:1.55}
+.tr{display:flex;align-items:baseline;padding:17px 0;border-bottom:1px solid #262420}
+.tr .n{flex:1;font-size:19px;color:var(--ink)}
+.tr.on .n{color:var(--brass)}
+.tr .b{width:92px;text-align:right;font-size:17px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tr .j{width:104px;text-align:right;font-family:var(--font-serif),Georgia,serif;
+  font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tr.on .j{color:var(--brass)}
+.th{display:flex;padding:0 0 9px}
+.th div:first-child{flex:1}
+.th div:nth-child(2){width:92px;text-align:right}
+.th div:nth-child(3){width:104px;text-align:right}
+.rem{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
+.rem .v2{font-family:var(--font-serif),Georgia,serif;font-size:34px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1}
+.slider{height:4px;background:#2C2925;margin-top:18px;border-radius:2px;position:relative}
+.slider i{display:block;height:100%;width:40%;background:var(--brass);border-radius:2px}
+.slider b{position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);
+  width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--brass)}
+.ticks{display:flex;justify-content:space-between;margin-top:11px;font-size:12.5px;color:var(--ink-4)}
+
+</style></head><body><div class="win ph"><div class="wash "></div>
+<div class="status"><span>9:41</span><span class="ic">
+  <i style="width:20px;height:13px"></i><i style="width:17px;height:13px"></i>
+  <i style="width:27px;height:13px;border-radius:3px"></i></span></div>
+<div class="scroll"><div class="hero">
+  <div class="eyebrow">Masjid al&#8209;Bay&#257;n</div>
+  <h1>Next jam&#257;&#703;ah<br><i>&#703;Asr.</i></h1>
+  <div class="big">16:45</div>
+  <div class="count"><span class="d"></span><span>In 38 minutes &middot; doors from 16:30</span></div>
+  <p class="sub">The masjid&rsquo;s own timetable, set by the committee.
+    <span style="color:var(--ink-4)">Not calculated on your phone.</span></p>
+</div>
+<div class="pc" style="padding:18px 22px 4px">
+  <div class="th"><div class="lbl">Today</div><div class="lbl">Begins</div><div class="lbl">Jam&#257;&#703;ah</div></div>
+  <div class="tr"><span class="n">Fajr</span><span class="b">5:42</span><span class="j">6:15</span></div>
+  <div class="tr"><span class="n">Zuhr</span><span class="b">12:06</span><span class="j">13:00</span></div>
+  <div class="tr on"><span class="n">&#703;Asr</span><span class="b">14:21</span><span class="j">16:45</span></div>
+  <div class="tr"><span class="n">Maghrib</span><span class="b">16:08</span><span class="j">16:14</span></div>
+  <div class="tr"><span class="n">&#703;Isha</span><span class="b">17:44</span><span class="j">19:30</span></div>
+  <div class="tr"><span class="n">Jumu&#703;ah</span><span class="b">13:00</span><span class="j">13:45</span></div>
+</div>
+<div class="pc">
+  <div class="rem"><div><div class="lbl">Remind me before jam&#257;&#703;ah</div>
+    <div class="v2" style="margin-top:9px">20 minutes</div></div>
+    <span class="pill on">On</span></div>
+  <div class="slider"><i></i><b></b></div>
+  <div class="ticks"><span>Off</span><span>10</span><span>20</span><span>30</span><span>45</span><span>60</span></div>
+  <p style="font-size:14.5px;color:var(--ink-3);line-height:1.6;margin-top:16px">
+    Yours, not the masjid&rsquo;s. Everyone sets their own &mdash; how long it takes
+    <span style="color:var(--ink-4)">you</span> to get here.</p>
+</div>
+<div class="pc"><div class="lbl">Also from the masjid</div>
+  <p style="font-size:16px;color:var(--ink-2);line-height:1.6;margin-top:10px">
+    Jan&#257;zah after Zuhr today &middot; main hall</p></div>
+</div><div class="tabs"><div class="tab on"><span class="g"></span>Times</div><div class="tab"><span class="g"></span>Notices</div><div class="tab"><span class="g"></span>Give</div><div class="tab"><span class="g"></span>Du&#703;&#257;s</div><div class="tab"><span class="g"></span>Madrasah</div></div>
+</div></body></html>

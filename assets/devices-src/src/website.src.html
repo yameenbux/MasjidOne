@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_c.css">
+<!-- A MANAGED MOSQUE WEBSITE, AND THE ONE FILE HERE WITH A CAVEAT.
+     "Every masjid is designed, not themed" means a real masjid's site carries
+     the masjid's own colours and type, not MasjidOne's. This is a generic
+     interface preview of a fictional masjid, drawn in the house palette for
+     the same reason the email signature's device screens are — it represents
+     no real masjid, so it cannot misrepresent one. Do not copy this treatment
+     onto a capture of a customer's actual site: theirs is plum, or navy, or
+     whatever was designed for them, and that difference is the product. -->
+<style>
+.body{flex:1;display:flex;flex-direction:column;position:relative;min-height:0;overflow:hidden}
+.nav{flex:none;display:flex;align-items:center;gap:30px;padding:17px 46px;
+  border-bottom:1px solid var(--rule);background:rgba(20,19,18,.92);z-index:3}
+.brand{font-family:var(--font-serif),Georgia,serif;font-size:21px;color:var(--ink);margin-right:8px}
+.nav a{font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.nav a.on{color:var(--ink);box-shadow:0 10px 0 -8.5px var(--brass)}
+.next{margin-left:auto;display:flex;align-items:center;gap:11px;
+  border:1px solid var(--rule-2);border-radius:999px;padding:6px 14px 6px 11px}
+.next .d{width:6px;height:6px;border-radius:50%;background:var(--brass);display:block}
+.next span{font-size:12.5px;color:var(--ink-2)}
+.next b{color:var(--ink);font-weight:500}
+.hero{flex:none;padding:46px 46px 0;text-align:center;position:relative;z-index:2}
+h1{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:54px;
+  color:var(--ink);line-height:1.04;letter-spacing:-.01em}
+h1 i{font-style:italic;color:var(--brass)}
+.lede{font-size:15px;color:var(--ink-2);line-height:1.7;max-width:41ch;margin:16px auto 0}
+.times{margin:34px 46px 0;display:flex;border:1px solid var(--rule);border-radius:10px;
+  background:var(--paper-2);overflow:hidden;flex:none;z-index:2;position:relative}
+.t{flex:1;padding:15px 0 16px;text-align:center;border-right:1px solid var(--rule)}
+.t:last-child{border:none}
+.t.on{background:rgba(201,164,104,.07)}
+.t .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.t.on .n{color:var(--brass)}
+.t .b{font-size:13px;color:var(--ink-3);margin-top:10px;font-variant-numeric:tabular-nums}
+.t .j{font-family:var(--font-serif),Georgia,serif;font-size:27px;color:var(--ink);
+  line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.t.on .j{color:var(--brass)}
+.strip{display:flex;justify-content:center;gap:9px;margin-top:11px;flex:none;
+  font-size:11.5px;color:var(--ink-3)}
+/* the fold: a real site continues, so the cards below are cut by the frame */
+.below{margin:30px 46px 0;display:flex;gap:18px;flex:1;min-height:0;z-index:2;position:relative}
+.nc{flex:1;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:19px 21px}
+.nc h2{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:21px;color:var(--ink);margin-bottom:4px}
+.nt{padding:12px 0;border-bottom:1px solid #262420}
+.nt b{display:block;font-size:14px;color:var(--ink);font-weight:400}
+.nt span{font-size:12.5px;color:var(--ink-3)}
+</style></head><body><div class="win lg"><div class="wash top"></div>
+<div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+  <div class="url">masjid-al-bayan.org.uk</div></div>
+<div class="body">
+  <div class="nav"><span class="brand">Masjid al&#8209;Bay&#257;n</span>
+    <a href="#" class="on">Prayer times</a><a href="#">Notices</a><a href="#">Madrasah</a>
+    <a href="#">Give</a><a href="#">Hall hire</a><a href="#">About</a>
+    <div class="next"><span class="d"></span><span>Next jam&#257;&#703;ah <b>&#703;Asr 16:45</b> &middot; in 38 min</span></div></div>
+  <div class="hero"><h1>The masjid is open<br><i>for every prayer.</i></h1>
+    <p class="lede">Times below are the masjid&rsquo;s own, set by the committee &mdash;
+      not calculated by an app. The hall screens and the phone app read this same timetable.</p></div>
+  <div class="times">
+    <div class="t"><div class="n">Fajr</div><div class="b">5:42</div><div class="j">6:15</div></div>
+    <div class="t"><div class="n">Zuhr</div><div class="b">12:06</div><div class="j">13:00</div></div>
+    <div class="t on"><div class="n">&#703;Asr</div><div class="b">14:21</div><div class="j">16:45</div></div>
+    <div class="t"><div class="n">Maghrib</div><div class="b">16:08</div><div class="j">16:14</div></div>
+    <div class="t"><div class="n">&#703;Isha</div><div class="b">17:44</div><div class="j">19:30</div></div>
+    <div class="t"><div class="n">Jumu&#703;ah</div><div class="b">1st 13:00</div><div class="j">13:45</div></div>
+  </div>
+  <div class="strip"><span>Beginning time above, jam&#257;&#703;ah below</span><span>&middot;</span>
+    <span>Updated by the masjid, not by us</span><span>&middot;</span><span>Thursday 14 Jum&#257;d&#257; al&#8209;&#362;l&#257;</span></div>
+  <div class="below">
+    <div class="nc"><h2>Notices</h2>
+      <div class="nt"><b>Jan&#257;zah after Zuhr today</b><span>Main hall &middot; please be seated by 12:50</span></div>
+      <div class="nt"><b>Madrasah half term</b><span>Closed Monday to Friday next week</span></div>
+      <div class="nt"><b>Winter appeal &mdash; roof</b><span>&pound;18,400 of &pound;25,000 raised</span></div>
+      <div class="nt"><b>Qur&#702;&#257;n class for brothers</b><span>Saturdays after Fajr</span></div>
+    </div>
+    <div class="nc" style="flex:0 0 340px"><h2>This week</h2>
+      <div class="nt"><b>Sisters&rsquo; halaqah</b><span>Tuesday 18:30 &middot; upstairs</span></div>
+      <div class="nt"><b>Hall available</b><span>Saturday evening &middot; book online</span></div>
+      <div class="nt"><b>New shoe racks</b><span>Please use the foyer entrance</span></div>
+      <div class="nt"><b>Food bank collection</b><span>Friday, before and after Jumu&#703;ah</span></div>
+    </div>
+  </div>
+</div></div></body></html>

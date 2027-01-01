@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_c.css">
+<style>
+.body{flex:1;display:flex;gap:18px;padding:18px;position:relative;min-height:0}
+.left{flex:1;min-width:0;z-index:2}
+.right{width:300px;flex:none;display:flex;flex-direction:column;gap:18px;z-index:3}
+.ch{padding:16px 20px 13px;border-bottom:1px solid var(--rule);display:flex;
+  align-items:flex-start;justify-content:space-between;gap:16px}
+h1{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:25px;color:var(--ink);line-height:1.15}
+.sub{font-size:12px;color:var(--ink-3);margin-top:4px}
+.cr{padding:11px 20px 10px;border-bottom:1px solid var(--rule)}
+.hdr{display:flex;padding:9px 20px;border-bottom:1px solid var(--rule);background:#181716}
+.hdr .nm{flex:1}
+.hdr .c{width:74px;text-align:center;flex:none}
+.rows{flex:1;overflow:hidden}
+.row .c{width:74px;text-align:center;flex:none}
+/* a permission is a control, not a glyph: a filled lozenge reads as something
+   you could click off, where a bare tick reads as decoration */
+.sw{display:inline-block;width:30px;height:17px;border-radius:999px;background:#2E2B26;
+  border:1px solid var(--rule-2);position:relative;vertical-align:middle}
+.sw i{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;
+  background:var(--ink-4);display:block}
+.sw.on{background:rgba(201,164,104,.22);border-color:var(--brass-dim)}
+.sw.on i{left:auto;right:2px;background:var(--brass)}
+.li{padding:15px 18px;flex:1;min-height:0;overflow:hidden}
+.lr{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;
+  border-bottom:1px solid #252320;font-size:12.5px;color:var(--ink-2)}
+.lr:last-child{border:none}.lr b{color:var(--ink);font-weight:400}
+</style></head><body><div class="win lg"><div class="wash"></div>
+<div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+  <div class="url">admin.masjidone.uk/settings/committee</div></div>
+<div class="body"><div class="behind"></div>
+  <div class="card left">
+    <div class="ch"><div><h1>Committee &amp; roles</h1>
+      <div class="sub">Masjid al-Bay&#257;n &middot; who may change what</div></div>
+      <div style="text-align:right"><div class="sr tnum" style="font-size:26px;color:var(--brass);line-height:1">9</div>
+        <div class="k" style="margin-top:5px">With access</div></div></div>
+    <div class="cr"><div class="chips"><span class="chip on">Active only<span class="x">&times;</span></span>
+      <span class="chip">All roles</span><span class="chip">Invited</span>
+      <span class="cnt">9 of 11 shown</span></div></div>
+    <div class="hdr"><div class="nm k">Person</div><div class="c k">Times</div>
+      <div class="c k">Notices</div><div class="c k">Money</div><div class="c k">Users</div></div>
+    <div class="rows">
+      <div class="row"><div class="av">TA</div><div class="nm"><b>Trustee A</b><span>Chair</span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div></div>
+      <div class="row"><div class="av">TB</div><div class="nm"><b>Trustee B</b><span>Treasurer</span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+      <div class="row"><div class="av">TC</div><div class="nm"><b>Trustee C</b><span>Secretary</span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+      <div class="row"><div class="av">I</div><div class="nm"><b>Imam</b><span>Imam</span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+      <div class="row"><div class="av">TA</div><div class="nm"><b>Teacher A</b><span>Head of madrasah</span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div></div>
+      <div class="row"><div class="av">TB</div><div class="nm"><b>Teacher B</b><span>Teacher</span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+      <div class="row"><div class="av">TC</div><div class="nm"><b>Teacher C</b><span>Teacher</span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+      <div class="row"><div class="av">VA</div><div class="nm"><b>Volunteer A</b><span>Notices</span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+      <div class="row"><div class="av">VB</div><div class="nm"><b>Volunteer B</b><span>Foyer screen</span></div><div class="c"><span class="sw on"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div><div class="c"><span class="sw"><i></i></span></div></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card" style="padding:16px 18px"><div class="k">Changes this month</div>
+      <div class="v tnum">14</div>
+      <div class="spark"><i style="height:35%"></i><i class="on" style="height:60%"></i>
+        <i style="height:45%"></i><i class="hi" style="height:88%"></i>
+        <i class="on" style="height:52%"></i><i style="height:30%"></i><i style="height:22%"></i></div>
+      <div style="font-size:11.5px;color:var(--ink-3);margin-top:9px">Every change is logged against a person</div></div>
+    <div class="card" style="padding:15px 18px"><div class="k">Who sees a child&rsquo;s record</div>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.65;margin-top:9px">
+        Their own teacher and the office. <span style="color:var(--ink-4)">Not the committee,
+        and not another child&rsquo;s parent.</span></div></div>
+    <div class="card li"><div class="k" style="margin-bottom:5px">Recently</div>
+      <div class="lr"><span>Teacher A given money access</span><b>2d</b></div>
+      <div class="lr"><span>Volunteer B added</span><b>5d</b></div>
+      <div class="lr"><span>Trustee C lost user access</span><b>1w</b></div>
+      <div class="lr"><span>Teacher D suspended</span><b>2w</b></div>
+      <div class="lr"><span>Imam given notices access</span><b>3w</b></div>
+      <div class="lr"><span>Volunteer A added</span><b>4w</b></div>
+      <div class="lr"><span>Trustee B given money access</span><b>5w</b></div>
+      <div class="lr"><span>Teacher C added</span><b>6w</b></div>
+      <div class="lr"><span>Trustee A added</span><b class="tnum">8w</b></div>
+      <div class="lr"><span>Madrasah roles separated</span><b class="tnum">9w</b></div>
+      <div class="lr"><span>First sign-in recorded</span><b class="tnum">11w</b></div>
+      <div class="lr"><span>Masjid created</span><b class="tnum">12w</b></div>
+      <div class="lr"><span>Two-factor made compulsory</span><b>7w</b></div>
+    </div>
+  </div>
+  <div class="toast" style="left:18px;bottom:72px"><span class="d"></span>
+    <span>Access updated<em>logged against Trustee A</em></span></div>
+</div>
+<div class="bar"><div class="l"><b>2 invitations pending</b> &middot; neither has signed in yet</div>
+  <div class="r"><span class="ago">Example roles. No real person at any masjid appears here.</span>
+    <span class="btn">Audit log</span><span class="btn p">Invite someone</span></div></div>
+</div></body></html>

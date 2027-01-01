@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_c.css">
+<!-- THE FOYER APPEAL BOARD. Ornament from _arch.py — see its docstring for
+     what is taken from the Taiyabah and Masjid-e-Salaam boards (the craft)
+     and what is not (their colour).
+
+     THE CODE SITS IN A NICHE. Putting the QR inside the same pointed arch the
+     hall board uses for a prayer makes the two screens read as one family,
+     and gives the single most functional element on the board a frame worth
+     looking at rather than a white square floating on black.
+
+     THE QR IS A DRAWING, NOT A WORKING CODE, on purpose: an interface preview
+     should not carry a scannable code that leads nowhere. It is built from
+     CSS cells with the three finder patterns a reader recognises. If a real
+     capture ever replaces this, its code must point at the masjid's own
+     giving page. -->
+<style>
+.win.tv{padding:0;background:radial-gradient(ellipse 120% 90% at 50% -10%,#221F1B 0%,#171512 42%,#100F0E 100%)}
+.band{position:absolute;inset:0;z-index:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'><g fill='none' stroke='%23C9A468' stroke-width='1' opacity='0.5'><rect x='19' y='19' width='54' height='54'/><rect x='19' y='19' width='54' height='54' transform='rotate(45 46 46)'/><circle cx='46' cy='46' r='27'/><path d='M46 0 V19 M46 73 V92 M0 46 H19 M73 46 H92'/></g></svg>");
+  background-repeat:repeat;opacity:.13;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 78% 52%,#000,transparent 72%);
+          mask-image:radial-gradient(ellipse 70% 80% at 78% 52%,#000,transparent 72%)}
+.hdr{flex:none;display:flex;align-items:center;justify-content:space-between;gap:26px;
+  padding:20px 44px 0;height:118px;z-index:3;position:relative}
+.lock{display:flex;align-items:center;gap:14px;flex:none}
+.lock .mk{width:44px;height:44px;border:1.5px solid var(--brass-dim);display:grid;place-items:center;flex:none}
+.nm3{font-family:var(--font-serif),Georgia,serif;font-size:25px;color:var(--ink);line-height:1.05}
+.tn{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);margin-top:4px}
+.ayah{flex:1;text-align:center;min-width:0}
+.ayah .a1{font-family:'Amiri',serif;font-size:25px;color:var(--brass);line-height:1.7;direction:rtl}
+.ayah .a2{font-size:12.5px;color:var(--ink-3);margin-top:2px;font-style:italic}
+.clk{text-align:right;flex:none;font-size:14px;color:var(--ink-2);line-height:1.7}
+.clk b{font-family:var(--font-serif),Georgia,serif;font-size:30px;color:var(--ink);
+  font-weight:400;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.clk span{color:var(--ink-4);font-size:12.5px}
+
+.main{flex:1;display:flex;gap:44px;padding:4px 44px 0;min-height:0;z-index:3;position:relative}
+.l{flex:1;min-width:0;display:flex;flex-direction:column}
+h1{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:46px;color:var(--ink);line-height:1.04}
+h1 i{font-style:italic;color:var(--brass)}
+.raised{display:flex;align-items:baseline;gap:17px;margin-top:20px}
+.big{font-family:var(--font-serif),Georgia,serif;font-size:86px;color:var(--brass);
+  line-height:.84;font-variant-numeric:tabular-nums}
+.of{font-size:19px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+/* the bar is a measured object, not a rounded rectangle: ticks at each
+   quarter and a marker at the head, so a passer-by can read the distance */
+.meter{margin-top:22px;flex:none}
+.track2{height:14px;background:#221F1B;border:1px solid var(--rule-2);position:relative;overflow:hidden}
+.track2 i{display:block;height:100%;width:73.6%;
+  background:linear-gradient(90deg,#8A7346,#D9B478)}
+.track2 u{position:absolute;top:-4px;left:73.6%;width:3px;height:22px;background:var(--ink);text-decoration:none}
+.ticks2{display:flex;justify-content:space-between;margin-top:9px;font-size:12.5px;color:var(--ink-4)}
+.pcline{display:flex;justify-content:space-between;margin-top:3px;font-size:15px;color:var(--ink-2)}
+.pcline b{color:var(--brass);font-weight:500}
+.ph{margin-top:20px;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.p{display:flex;align-items:center;gap:15px;padding:11px 0;border-top:1px solid #262420;flex:none}
+.p .m{width:21px;height:21px;border-radius:50%;border:1.5px solid var(--rule-2);flex:none;
+  display:grid;place-items:center;font-size:11px;color:var(--ink-4)}
+.p.done .m{background:rgba(201,164,104,.22);border-color:var(--brass);color:var(--brass)}
+.p .n{flex:1;font-size:17px;color:var(--ink-2)}
+.p.done .n{color:var(--ink)}
+.p .a{font-size:16px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.p.done .a{color:var(--brass)}
+
+.r{width:300px;flex:none;display:flex;flex-direction:column;align-items:center}
+.niche{position:relative;width:300px;height:548px;flex:none}
+.niche .shape{position:absolute;inset:0}
+.niche .pth{fill:#1C1A17;stroke:var(--brass-dim);stroke-width:1.5}
+.ninner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:158px}
+.scanlbl{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+.qr{width:176px;height:176px;background:var(--ink);padding:12px;display:grid;
+  grid-template-columns:repeat(21,1fr);grid-auto-rows:1fr;margin-top:16px;
+  box-shadow:0 0 0 7px rgba(201,164,104,.12)}
+.qr span{background:var(--ink)}
+.scan{font-size:17px;color:var(--ink-2);margin-top:17px;text-align:center;line-height:1.5}
+.ga{margin-top:14px;font-size:14.5px;color:var(--ink-2);text-align:center}
+.ga b{color:var(--brass);font-weight:500}
+
+.foot{flex:none;border-top:1px solid var(--rule);background:rgba(16,15,14,.85);
+  padding:13px 44px;display:flex;align-items:center;gap:26px;z-index:3;position:relative}
+.foot .lead{font-size:15px;color:var(--ink-2);white-space:nowrap}
+.foot .lead b{color:var(--ink);font-weight:500}
+.just{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14px;
+  color:var(--ink-3);white-space:nowrap}
+.just .g2{display:flex;align-items:baseline;gap:7px}
+.just b{color:var(--brass);font-weight:500;font-variant-numeric:tabular-nums}
+.just .hd{font-size:10.5px;white-space:nowrap;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-4)}
+</style></head><body><div class="win tv">
+  <div class="band"></div>
+  <div class="hdr">
+    <div class="lock"><span class="mk" style="color:var(--brass)"><svg class='ic' viewBox='0 0 24 24' width='25' height='25' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 2.6 4.5 8v12h15V8Z'/><path d='M12 20v-5h0a2.4 2.4 0 0 1 0 5Z' opacity='.6'/><path d='M12 2.6V.8'/></svg></span>
+      <div><div class="nm3">Masjid al&#8209;Bay&#257;n</div><div class="tn">Winter appeal</div></div></div>
+    <div class="ayah"><div class="a1">مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا</div>
+      <div class="a2">&ldquo;Who will lend to Allah a goodly loan?&rdquo;</div></div>
+    <div class="clk"><b>16:07</b>Thursday 6 November<br><span>Updated 4 minutes ago</span></div>
+  </div>
+
+  <div class="main">
+    <div class="l">
+      <h1>A new roof<br><i>over the prayer hall.</i></h1>
+      <div class="raised"><div class="big">&pound;18,400</div><div class="of">of &pound;25,000</div></div>
+      <div class="meter">
+        <div class="track2"><i></i><u></u></div>
+        <div class="ticks2"><span>&pound;0</span><span>&pound;6,250</span><span>&pound;12,500</span><span>&pound;18,750</span><span>&pound;25,000</span></div>
+        <div class="pcline"><span><b>73%</b> of the way there</span><span>412 donors &middot; 9 days left</span></div>
+      </div>
+      <div class="ph">
+        <div class="p done"><span class="m">&check;</span><span class="n">Survey and scaffolding</span><span class="a">&pound;4,200</span></div>
+        <div class="p done"><span class="m">&check;</span><span class="n">Strip the old covering</span><span class="a">&pound;6,800</span></div>
+        <div class="p done"><span class="m">&check;</span><span class="n">Timbers and insulation</span><span class="a">&pound;7,400</span></div>
+        <div class="p"><span class="m"></span><span class="n">Slate and flashing</span><span class="a">&pound;4,100</span></div>
+        <div class="p"><span class="m"></span><span class="n">Guttering and make good</span><span class="a">&pound;2,500</span></div>
+        <div class="p"><span class="m"></span><span class="n">Repaint the ceiling</span><span class="a">&pound;1,800</span></div>
+      </div>
+    </div>
+    <div class="r">
+      <div class="niche">
+        <svg class="shape" width="300" height="548" viewBox="0 0 300 548" aria-hidden="true">
+          <path class="pth" d="M0,548 L0,259.8 A300,300 0 0,1 150.0,0 A300,300 0 0,1 300,259.8 L300,548 Z"/></svg>
+        <div class="ninner">
+          <div class="scanlbl">Scan to give</div>
+          <div class="qr" id="qr"></div>
+          <div class="scan">Or in the app,<br>or the box in the foyer.</div>
+          <div class="ga">Gift Aid adds <b>25%</b> &middot; <b>0%</b> commission</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="lead">Every penny goes to the roof. <b>The masjid pays no platform fee.</b></span>
+    <div class="just"><span class="hd">Just given</span>
+      <span class="g2">A brother <b>&pound;50</b></span><span class="g2">Anonymous <b>&pound;20</b></span>
+      <span class="g2">A family <b>&pound;250</b></span><span style="color:var(--ink-4);font-size:12.5px">Interface preview &middot; example appeal</span></div>
+  </div>
+<script>
+/* Fixed seed, so the render is byte-stable and a diff means a real change. */
+var q=document.getElementById('qr'),s=7;
+function rnd(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff}
+function f(x,y,r,c){return (r>=y&&r<y+7&&c>=x&&c<x+7)?
+  ((r===y||r===y+6||c===x||c===x+6)||(r>=y+2&&r<=y+4&&c>=x+2&&c<=x+4)):null}
+for(var r=0;r<21;r++)for(var c=0;c<21;c++){
+  var v=f(0,0,r,c); if(v===null)v=f(14,0,r,c); if(v===null)v=f(0,14,r,c);
+  var on=v===null?rnd()>0.52:v;
+  var e=document.createElement('span');
+  e.style.background = on ? 'var(--paper)' : 'var(--ink)';
+  q.appendChild(e);}
+</script>
+</div></body></html>

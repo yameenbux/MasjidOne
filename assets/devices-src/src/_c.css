@@ -1,0 +1,135 @@
+/* ===========================================================================
+   THE SHARED GRAMMAR FOR ALL ELEVEN INTERFACE PREVIEWS.
+
+   Direction C (layered cards) with direction A's filter chips and standing
+   save bar folded in, chosen 1 January 2027. Every preview in public/devices/
+   is rendered from an HTML source beside this file, so a palette change is
+   now a stylesheet edit rather than eleven images nobody can re-colour.
+
+   WHAT THIS IS FIXING IS NOT THE PALETTE. The previews it replaces read as
+   generated because they are too tidy: nothing is ever cut off, every row is
+   complete, no control carries state, the density never varies. Checked
+   against real products on Mobbin, the tells are consistent — content bleeds
+   past the frame, counts are live, rows sit half-finished, something is
+   always mid-save. So every screen here is drawn MID-TASK, and every list
+   runs past the bottom of its frame rather than stopping neatly above it.
+
+   THREE SHAPES, fixed by what the site already asks for. Do not change one
+   without changing the width/height attributes at its call sites:
+     1320x840   admin-register, admin-fees, admin-committee, website
+     1300x766   hall-screen, foyer-appeal          (televisions, no chrome)
+      760x1585  the five app-* previews            (phones)
+
+   CONTENT RULE 8 APPLIES TO EVERY FILE HERE. These are interface previews,
+   not screenshots. Pupil and family names are Pupil One..., Family A...; the
+   masjid is the fictional Masjid al-Bayan that /demo/ already uses; no real
+   masjid is named and no real child's record appears. Each screen that shows
+   a pupil carries that sentence on its own face, so the image stays honest
+   even when it is lifted out of the page it was captured for.
+   =========================================================================== */
+
+:root{
+  --paper:#141312; --paper-2:#1D1C1A; --paper-3:#242220;
+  --rule:#38352F; --rule-2:#46423A;
+  --ink:#F3EBE0; --ink-2:#9C958A; --ink-3:#6B655C; --ink-4:#57524A;
+  --brass:#C9A468; --brass-dim:#8A7346;
+  --font-serif:'Instrument Serif'; --font-sans:'Albert Sans';
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0908;font-family:var(--font-sans),system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;display:grid;place-items:center}
+.sr{font-family:var(--font-serif),Georgia,serif;font-weight:400}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---- the frame ---------------------------------------------------------- */
+.win{background:#100F0E;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.win.lg{width:1320px;height:840px}
+.win.tv{width:1300px;height:766px;background:var(--paper)}
+.win.ph{width:760px;height:1585px;background:var(--paper)}
+/* the gold wash the arrival section uses, low and off-centre so it reads as
+   light in a room rather than as a gradient someone applied to a panel */
+.wash{position:absolute;inset:auto -15% -35%;height:85%;pointer-events:none;
+  background:radial-gradient(ellipse at 35% 100%,rgba(201,164,104,.10),transparent 60%)}
+.wash.top{inset:-25% -15% auto;height:70%;
+  background:radial-gradient(ellipse at 50% 0,rgba(201,164,104,.09),transparent 62%)}
+
+.chrome{height:38px;background:#0D0C0B;border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:0 16px;flex:none;z-index:4}
+.dots{display:flex;gap:7px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#32302B;display:block}
+.url{font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+
+/* ---- cards -------------------------------------------------------------- */
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;
+  box-shadow:0 22px 48px -18px rgba(0,0,0,.75);display:flex;flex-direction:column;min-height:0}
+/* a second plane, deliberately clipped by the frame: real windows are never
+   the whole of what is open */
+.behind{position:absolute;right:-46px;top:90px;width:300px;height:470px;background:#191816;
+  border:1px solid var(--rule);border-radius:10px;z-index:1;opacity:.5}
+
+.k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.k.br{color:var(--brass)}
+
+/* ---- A's filter chips --------------------------------------------------- */
+.chips{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chip{font-size:11.5px;padding:5px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2)}
+.chip.on{border-color:var(--brass-dim);color:var(--brass);background:rgba(201,164,104,.07)}
+.chip .x{color:var(--ink-3);margin-left:5px}
+.cnt{margin-left:auto;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---- A's standing bar --------------------------------------------------- */
+.bar{flex:none;background:#151413;border-top:1px solid var(--rule);
+  padding:11px 18px;display:flex;align-items:center;justify-content:space-between;z-index:4}
+.bar .l{font-size:12.5px;color:var(--ink-2)}
+.bar .l b{color:var(--brass);font-weight:500}
+.bar .r{display:flex;gap:10px;align-items:center}
+.ago{font-size:11.5px;color:var(--ink-3)}
+.btn{font-size:12.5px;padding:8px 14px;border:1px solid var(--rule-2);color:var(--ink-2);
+  background:none;border-radius:3px;display:inline-block}
+.btn.p{background:var(--brass);color:#181511;border-color:var(--brass);font-weight:600}
+
+/* ---- rows --------------------------------------------------------------- */
+.row{display:flex;align-items:center;gap:13px;padding:10.5px 20px;border-bottom:1px solid #252320}
+.av{width:30px;height:30px;border-radius:50%;background:var(--paper-3);color:var(--brass);
+  display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:13.5px;color:var(--ink);font-weight:400}
+.nm span{font-size:11.5px;color:var(--ink-3)}
+.seg{display:flex;gap:4px;flex:none}
+.seg i{width:17px;height:5px;border-radius:2px;background:#2F2C27;display:block}
+.seg i.y{background:var(--brass)} .seg i.n{background:#4A372A}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--rule-2);
+  color:var(--ink-2);flex:none;white-space:nowrap}
+.pill.due{border-color:#7A5C3A;color:var(--brass)}
+.pill.on{border-color:var(--brass-dim);color:var(--brass);background:rgba(201,164,104,.08)}
+
+/* ---- statistics --------------------------------------------------------- */
+.v{font-family:var(--font-serif),Georgia,serif;font-size:38px;color:var(--ink);line-height:1;margin-top:8px}
+.v small{font-size:15px;color:var(--ink-2);font-family:var(--font-sans),sans-serif;margin-left:5px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:38px;margin-top:13px}
+.spark i{flex:1;background:#2F2C27;border-radius:1px;display:block}
+.spark i.on{background:var(--brass-dim)} .spark i.hi{background:var(--brass)}
+
+/* ---- the floating toast: something is always mid-save ------------------- */
+.toast{position:absolute;z-index:6;background:#262320;border:1px solid var(--rule-2);
+  border-radius:7px;padding:10px 15px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 14px 30px -10px rgba(0,0,0,.8)}
+.toast .d{width:7px;height:7px;border-radius:50%;background:var(--brass);flex:none}
+.toast span{font-size:12.5px;color:var(--ink)}
+.toast em{font-style:normal;color:var(--ink-3);margin-left:5px;font-size:11.5px}
+
+/* ---- the honesty line --------------------------------------------------- */
+.note{position:absolute;z-index:6;font-size:10.5px;color:var(--ink-4)}
+
+/* ---- phone -------------------------------------------------------------- */
+.status{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 34px 0 40px;font-size:17px;color:var(--ink);font-weight:600;z-index:4}
+.status .ic{display:flex;gap:7px;align-items:center}
+.status .ic i{display:block;background:var(--ink);border-radius:2px}
+.tabs{height:108px;flex:none;background:#0E0D0C;border-top:1px solid var(--rule);
+  display:flex;align-items:flex-start;padding-top:14px;z-index:5}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;
+  font-size:12px;color:var(--ink-4)}
+.tab.on{color:var(--brass)}
+.tab .g{width:24px;height:24px;border:1.8px solid currentColor;border-radius:6px;display:block}
+.tab.on .g{background:rgba(201,164,104,.16)}

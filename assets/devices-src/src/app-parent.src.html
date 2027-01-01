@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_c.css">
+<style>
+.scroll{flex:1;min-height:0;overflow:hidden;padding:0 30px;position:relative;z-index:2}
+h1{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:42px;
+  color:var(--ink);line-height:1.06;letter-spacing:-.01em}
+h1 i{font-style:italic;color:var(--brass)}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.pc{background:var(--paper-2);border:1px solid var(--rule);border-radius:14px;
+  padding:20px 22px;margin-top:18px}
+.pc h2{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:24px;color:var(--ink)}
+.lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+
+.kid{display:flex;align-items:center;gap:15px;margin-top:4px}
+.kid .av2{width:54px;height:54px;border-radius:50%;background:var(--paper-3);color:var(--brass);
+  display:grid;place-items:center;font-size:18px;font-weight:600;flex:none}
+.kid b{display:block;font-size:24px;color:var(--ink);font-weight:400;
+  font-family:var(--font-serif),Georgia,serif}
+.kid span{font-size:14.5px;color:var(--ink-3)}
+.switch{margin-left:auto;font-size:13px;color:var(--brass);border:1px solid var(--brass-dim);
+  border-radius:999px;padding:6px 13px}
+.tonight{display:flex;align-items:center;gap:14px;margin-top:14px}
+.tick{width:46px;height:46px;border-radius:50%;background:rgba(201,164,104,.16);
+  border:1px solid var(--brass-dim);color:var(--brass);display:grid;place-items:center;
+  font-size:21px;flex:none}
+.tonight .t2{font-family:var(--font-serif),Georgia,serif;font-size:27px;color:var(--ink);line-height:1.2}
+.tonight .s2{font-size:14px;color:var(--ink-3);margin-top:3px}
+.wk{display:flex;gap:7px;margin-top:17px}
+.wk div{flex:1;text-align:center}
+.wk .dd{font-size:12px;color:var(--ink-4);margin-bottom:7px}
+.wk .bx{height:38px;border-radius:5px;background:#2B2823;display:grid;place-items:center;
+  font-size:15px;color:var(--ink-4)}
+.wk .bx.y{background:rgba(201,164,104,.18);color:var(--brass)}
+.wk .bx.n{background:#3A2A21;color:#B07A52}
+.sb{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;
+  border-bottom:1px solid #262420;font-size:16px;color:var(--ink-2)}
+.sb:last-child{border:none}
+.sb b{color:var(--ink);font-weight:400}
+.fee{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.fee .amt2{font-family:var(--font-serif),Georgia,serif;font-size:46px;color:var(--ink);
+  line-height:1;font-variant-numeric:tabular-nums}
+.btnw{display:block;text-align:center;background:var(--brass);color:#181511;font-weight:600;
+  font-size:17px;padding:15px 0;border-radius:9px;margin-top:17px}
+
+</style></head><body><div class="win ph"><div class="wash "></div>
+<div class="status"><span>9:41</span><span class="ic">
+  <i style="width:20px;height:13px"></i><i style="width:17px;height:13px"></i>
+  <i style="width:27px;height:13px;border-radius:3px"></i></span></div>
+<div class="scroll">
+  <div class="eyebrow">Parent access</div>
+  <div class="kid"><div class="av2">P1</div>
+    <div><b>Pupil One</b><span>Class 4B &middot; evening</span></div>
+    <span class="switch">Switch child</span></div>
+  <div class="pc"><div class="lbl">This evening</div>
+    <div class="tonight"><div class="tick">&check;</div>
+      <div><div class="t2">Marked present</div>
+        <div class="s2">18:04, by the class teacher</div></div></div>
+    <div class="wk">
+      <div><div class="dd">M</div><div class="bx y">&check;</div></div>
+      <div><div class="dd">T</div><div class="bx y">&check;</div></div>
+      <div><div class="dd">W</div><div class="bx n">&times;</div></div>
+      <div><div class="dd">T</div><div class="bx y">&check;</div></div>
+      <div><div class="dd">F</div><div class="bx">&middot;</div></div>
+    </div>
+    <p style="font-size:14px;color:var(--ink-4);line-height:1.6;margin-top:14px">
+      Wednesday was marked absent. <span style="color:var(--brass)">Tell the madrasah why &rsaquo;</span></p>
+  </div>
+  <div class="pc"><div class="lbl">Sabaq heard this week</div>
+    <div class="sb"><span>Monday</span><b>Juz&#702; 3 &middot; p. 9</b></div>
+    <div class="sb"><span>Tuesday</span><b>Juz&#702; 3 &middot; p. 11</b></div>
+    <div class="sb"><span>Thursday</span><b>Juz&#702; 3 &middot; p. 12</b></div>
+    <div class="sb" style="color:var(--ink-4)"><span>Teacher&rsquo;s note</span>
+      <b style="color:var(--ink-3)">Coming on well</b></div>
+  </div>
+  <div class="pc"><div class="lbl">Fees &middot; this month</div>
+    <div class="fee"><div><div class="amt2">&pound;40</div>
+      <div style="font-size:14px;color:var(--ink-3);margin-top:7px">One invoice for the family &middot; two children</div></div>
+      <span class="pill due">Due 1 Dec</span></div>
+    <span class="btnw">Pay now</span>
+    <p style="font-size:13.5px;color:var(--ink-4);line-height:1.6;margin-top:13px;text-align:center">
+      Example data. No real child&rsquo;s record appears here.</p>
+  </div>
+  <div class="pc"><div class="lbl">From the madrasah</div>
+    <p style="font-size:16px;color:var(--ink-2);line-height:1.6;margin-top:10px">
+      Half term from Monday. Classes resume the following week.</p></div>
+</div><div class="tabs"><div class="tab"><span class="g"></span>Times</div><div class="tab"><span class="g"></span>Notices</div><div class="tab"><span class="g"></span>Give</div><div class="tab"><span class="g"></span>Du&#703;&#257;s</div><div class="tab on"><span class="g"></span>Madrasah</div></div>
+</div></body></html>

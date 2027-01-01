@@ -1,88 +1,138 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<!--
-  SOURCE for public/devices/hall-screen.webp. Render with
-  scripts/render-devices.mjs, which screenshots it at 1300x766.
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@300;400;500&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_c.css">
+<!-- THE PRAYER HALL BOARD, FOURTH PASS, AND THE FIRST ONE THAT IS QUIET.
 
-  IT IS HTML RATHER THAN A PNG ON PURPOSE. The eleven files in
-  public/devices/ were PNGs with no source that a stylesheet could reach, so
-  the December retheme left every one of them on the retired bottle green
-  (#0C2B21 on #F3F1EB) while the site around them went near-black. It was
-  found on 1 January 2027 by measuring the files: this screen was 61.4%
-  #0C2B21. That is the same failure the favicons and the social card had, and
-  the same fix — keep a source the palette can reach, so a retheme is a
-  re-render.
+     The three before it each failed differently and the sequence is worth
+     keeping. A bordered grid: legible and completely flat. Five equal pointed
+     arches: decorated, but with no hierarchy, so it read as five tombstones.
+     Multifoil arches plus a crenellated parapet plus a repeating khatam
+     frieze plus an icon per prayer: authentic pieces, all true to the Gulf,
+     and together simply busy.
 
-  The tokens below are copied from app/globals.css rather than imported,
-  because this file is rendered standalone by a headless browser with no
-  build step. Keep them in step with globals.css; there is a check for that
-  in scripts/render-devices.mjs.
+     WHAT THE GCC LOOK ACTUALLY IS, and what this board finally does. Louvre
+     Abu Dhabi, Emirates Palace, the Diriyah identity, Qatar Museums: the
+     ornament in them is sparse and enormous, and almost all of the surface
+     is quiet. The work is done by space, by one gold line, and by setting
+     Arabic and Latin as equals. So: no arch containers, no frieze, no
+     crenellation, no per-prayer icons. One khatam medallion at four per cent
+     behind the board, hairline rules between the prayers, and the next
+     jamaah marked by gold type and a single rule above it rather than by a
+     filled slab.
 
-  Content rule 8: this is an INTERFACE PREVIEW, not a screenshot. Every time
-  is example data and no masjid is named.
--->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+     THE COLOUR IS STILL OURS. Taiyabah's board is plum, Masjid-e-Salaam's is
+     navy, because those were designed for them. -->
 <style>
-  :root{
-    --paper:#141312; --paper-2:#1D1C1A; --rule:#38352F;
-    --ink:#F3EBE0; --ink-2:#9C958A; --brass:#C9A468;
-    --font-serif:'Instrument Serif'; --font-sans:'Albert Sans';
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:1300px;height:766px}
-  body{background:#000;display:grid;place-items:center;
-       font-family:var(--font-sans),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .bezel{width:1300px;height:766px;background:#000;padding:18px 16px 26px;display:grid}
-  .screen{background:var(--paper);border-radius:3px;padding:34px 44px 0;
-          display:flex;flex-direction:column;position:relative;overflow:hidden}
-  /* the same gold wash the site's own sections carry, very low */
-  .screen::before{content:"";position:absolute;inset:-30% -10% auto;height:70%;
-    background:radial-gradient(ellipse at 50% 0,rgba(201,164,104,.07),transparent 65%);pointer-events:none}
-  .top{display:flex;align-items:baseline;justify-content:space-between;position:relative}
-  .brand{font-family:var(--font-serif),Georgia,serif;font-size:27px;letter-spacing:.03em;color:var(--ink)}
-  .brand i{font-style:italic;color:var(--brass)}
-  .brand .sep{color:var(--ink-2);margin:0 .5em;font-style:normal}
-  .brand .where{font-family:var(--font-sans),sans-serif;font-size:14px;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--ink-2)}
-  .clock{font-family:var(--font-serif),Georgia,serif;font-size:74px;line-height:1;color:var(--ink);
-    font-variant-numeric:tabular-nums}
-  table{width:100%;border-collapse:collapse;margin-top:22px;position:relative}
-  th{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);
-     font-weight:500;text-align:right;padding-bottom:14px}
-  th:first-child{text-align:left;color:var(--ink-2)}
-  td{font-size:37px;padding:16px 0;border-top:1px solid #46423A;color:var(--ink);
-     text-align:right;font-variant-numeric:tabular-nums}
-  td:first-child{text-align:left;font-size:34px;letter-spacing:.005em}
-  tr.dim td{color:var(--ink-2)}
-  tr.next td{color:var(--brass)}
-  tr.next td:first-child{position:relative;padding-left:22px}
-  tr.next td:first-child::before{content:"";position:absolute;left:0;top:50%;
-    width:9px;height:9px;margin-top:-4px;background:var(--brass)}
-  .foot{margin-top:auto;border-top:1px solid #46423A;padding:18px 0 22px;
-    display:flex;justify-content:space-between;align-items:center;
-    font-size:15px;color:var(--ink-2);letter-spacing:.03em;position:relative}
-  .foot b{color:var(--ink);font-weight:500}
-  .foot .mid{letter-spacing:.22em;text-transform:uppercase;font-size:13px}
-  .foot .in{color:var(--brass)}
-</style></head>
-<body><div class="bezel"><div class="screen">
-  <div class="top">
-    <div class="brand">Masjid<i>One</i><span class="sep">·</span><span class="where">Prayer hall</span></div>
-    <div class="clock">18:42</div>
+.win.tv{padding:0;background:
+  radial-gradient(ellipse 110% 80% at 50% 0%,#1C1A17 0%,#151311 52%,#0E0D0C 100%)}
+/* one motif, once, very large, almost invisible */
+.med{position:absolute;left:50%;top:50%;width:620px;height:620px;transform:translate(-50%,-50%);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'> <g fill='none' stroke='%23C9A468' stroke-width='1.1'>  <circle cx='200' cy='200' r='196'/><circle cx='200' cy='200' r='150'/>  <circle cx='200' cy='200' r='96'/>  <rect x='62' y='62' width='276' height='276'/>  <rect x='62' y='62' width='276' height='276' transform='rotate(45 200 200)'/>  <rect x='104' y='104' width='192' height='192' transform='rotate(22.5 200 200)'/>  <rect x='104' y='104' width='192' height='192' transform='rotate(67.5 200 200)'/> </g></svg>");background-size:contain;background-repeat:no-repeat;
+  opacity:.055;z-index:1;pointer-events:none}
+
+.hdr{flex:none;height:132px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 58px;z-index:3;position:relative}
+.nm3{font-family:var(--font-serif),Georgia,serif;font-size:31px;color:var(--ink);line-height:1.1}
+.nar{font-family:'Amiri',serif;font-size:19px;color:var(--brass);margin-top:5px;direction:rtl}
+.clk{text-align:right}
+.t3{font-family:var(--font-serif),Georgia,serif;font-size:62px;color:var(--ink);
+  line-height:.88;font-variant-numeric:tabular-nums}
+.t3 i{font-style:normal;font-size:23px;color:var(--ink-3);margin-left:6px}
+.d1{font-size:14px;color:var(--ink-2);margin-top:11px;font-weight:300}
+.d2{font-size:13px;color:var(--brass);margin-top:2px;font-weight:300}
+.rule{flex:none;height:1px;margin:0 58px;background:linear-gradient(90deg,
+  transparent,rgba(201,164,104,.42) 12%,rgba(201,164,104,.42) 88%,transparent);z-index:3;position:relative}
+
+.main{flex:1;display:flex;padding:0 58px;min-height:0;z-index:3;position:relative}
+.p{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+  justify-content:center;padding:34px 0;position:relative}
+.p + .p::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;
+  background:rgba(255,255,255,.055)}
+/* the next prayer is marked by a rule and by gold type, not by a filled panel */
+.mark{width:46px;height:2px;background:transparent;margin-bottom:2px}
+.p.now .mark{background:var(--brass)}
+.par{font-family:'Amiri',serif;font-size:21px;color:var(--ink-3);margin-top:24px;direction:rtl;font-weight:400}
+.p.now .par{color:var(--brass)}
+.pen{font-family:var(--font-serif),Georgia,serif;font-size:38px;color:var(--ink);
+  line-height:1.05;margin-top:3px}
+.p.now .pen{color:var(--brass)}
+.pcap{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-4);
+  margin-top:32px;font-weight:400}
+.pcap.jam{margin-top:22px}
+.pb{font-size:21px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:6px;font-weight:300}
+.pj{font-family:var(--font-serif),Georgia,serif;font-size:62px;color:var(--ink);
+  line-height:1;font-variant-numeric:tabular-nums;margin-top:4px}
+.p.now .pj{color:var(--brass)}
+.pin{font-size:14px;color:var(--brass);margin-top:16px;letter-spacing:.04em;font-weight:400}
+.pin.sp{visibility:hidden}
+
+.foot{flex:none;height:104px;display:flex;align-items:center;gap:46px;padding:0 58px;
+  z-index:3;position:relative}
+.fi{flex:none}
+.fk{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-4)}
+.fv{font-family:var(--font-serif),Georgia,serif;font-size:25px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;line-height:1.2;margin-top:5px}
+.note2{margin-left:auto;text-align:right;font-size:15.5px;color:var(--ink-2);
+  line-height:1.75;font-weight:300}
+.note2 b{color:var(--ink);font-weight:500}
+</style></head><body><div class="win tv">
+  <div class="med"></div>
+  <div class="hdr">
+    <div><div class="nm3">Masjid al&#8209;Bay&#257;n</div><div class="nar">مسجد البيان</div></div>
+    <div class="clk"><div class="t3">16:07<i>pm</i></div>
+      <div class="d1">Thursday 6 November</div>
+      <div class="d2">14 Jum&#257;d&#257; al&#8209;&#362;l&#257; 1448</div></div>
   </div>
-  <table>
-    <tr><th>Prayer</th><th>Begins</th><th>Jamā&#703;ah</th></tr>
-    <tr><td>Fajr</td><td>05:12</td><td>05:45</td></tr>
-    <tr class="dim"><td>Sunrise</td><td>06:41</td><td>&mdash;</td></tr>
-    <tr><td>&#7824;uhr</td><td>13:04</td><td>13:30</td></tr>
-    <tr><td>&#703;A&#7779;r</td><td>16:38</td><td>17:15</td></tr>
-    <tr class="next"><td>Maghrib</td><td>19:26</td><td>19:31</td></tr>
-    <tr><td>&#703;Ish&#257;&#702;</td><td>20:44</td><td>21:00</td></tr>
-  </table>
+  <div class="rule"></div>
+  <div class="main">
+      <div class="p">
+        <div class="mark"></div>
+        <div class="par">الفجر</div>
+        <div class="pen">Fajr</div>
+        <div class="pcap">Begins</div><div class="pb">5:42</div>
+        <div class="pcap jam">Jam&#257;&#703;ah</div><div class="pj">6:15</div>
+        <div class="pin sp"></div>
+      </div>
+      <div class="p">
+        <div class="mark"></div>
+        <div class="par">الظهر</div>
+        <div class="pen">Zuhr</div>
+        <div class="pcap">Begins</div><div class="pb">12:06</div>
+        <div class="pcap jam">Jam&#257;&#703;ah</div><div class="pj">13:00</div>
+        <div class="pin sp"></div>
+      </div>
+      <div class="p now">
+        <div class="mark"></div>
+        <div class="par">العصر</div>
+        <div class="pen">&#703;Asr</div>
+        <div class="pcap">Begins</div><div class="pb">14:21</div>
+        <div class="pcap jam">Jam&#257;&#703;ah</div><div class="pj">16:45</div>
+        <div class="pin">in 38 minutes</div>
+      </div>
+      <div class="p">
+        <div class="mark"></div>
+        <div class="par">المغرب</div>
+        <div class="pen">Maghrib</div>
+        <div class="pcap">Begins</div><div class="pb">16:08</div>
+        <div class="pcap jam">Jam&#257;&#703;ah</div><div class="pj">16:14</div>
+        <div class="pin sp"></div>
+      </div>
+      <div class="p">
+        <div class="mark"></div>
+        <div class="par">العشاء</div>
+        <div class="pen">&#703;Isha</div>
+        <div class="pcap">Begins</div><div class="pb">17:44</div>
+        <div class="pcap jam">Jam&#257;&#703;ah</div><div class="pj">19:30</div>
+        <div class="pin sp"></div>
+      </div>
+  </div>
+  <div class="rule"></div>
   <div class="foot">
-    <span>Jumu&#703;ah <b>13:15</b></span>
-    <span class="mid">Jan&#257;zah after &#7824;uhr tomorrow</span>
-    <span>Maghrib jamā&#703;ah <span class="in">in 24 min</span></span>
+    <div class="fi"><div class="fk">Sunrise</div><div class="fv">8:26</div></div>
+    <div class="fi"><div class="fk">Sunset</div><div class="fv">4:08</div></div>
+    <div class="fi"><div class="fk">Jumu&#703;ah</div><div class="fv">13:00 &middot; 13:45</div></div>
+    <div class="note2"><b>Jan&#257;zah</b> after Zuhr today &middot; main hall<br>
+      <b>Madrasah</b> half term from Monday</div>
   </div>
-</div></div></body></html>
+</div></body></html>
