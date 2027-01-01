@@ -4327,3 +4327,12 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   font-family:var(--font-sans),system-ui,sans-serif;
   font-size:var(--t-small);line-height:1.7;color:var(--ink-2);max-width:34rem;
 }
+
+/* "optional" beside a label. Seven of this form's eleven fields are
+   optional and none of them said so: a visitor saw eleven boxes, four
+   asterisks, and no way to tell that most of it could be skipped. The
+   asterisk marks what is required; this marks what is not, because only
+   one of those two is reassuring. Quiet on purpose — it is an aside to the
+   label, not a second label. */
+.cform__opt{font-size:var(--t-label);letter-spacing:.12em;text-transform:lowercase;
+  color:var(--ink-2);opacity:.8;font-weight:400;margin-left:.15em}

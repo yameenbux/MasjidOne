@@ -205,7 +205,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
         </p>
 
         <p className="cform__field">
-          <label htmlFor={id("role")}>Your role</label>
+          <label htmlFor={id("role")}>Your role <span className="cform__opt">optional</span></label>
           <select id={id("role")} name="role" defaultValue="">
             <option value="">Prefer not to say</option>
             {ROLES.map((r) => (
@@ -223,14 +223,14 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
         </p>
 
         <p className="cform__field">
-          <label htmlFor={id("phone")}>Phone</label>
+          <label htmlFor={id("phone")}>Phone <span className="cform__opt">optional</span></label>
           <input id={id("phone")} name="phone" type="tel" autoComplete="tel"
             inputMode="tel" />
           <span className="cform__hint">If you would rather we rang.</span>
         </p>
 
         <p className="cform__field cform__field--wide">
-          <label htmlFor={id("interest")}>What are you looking at?</label>
+          <label htmlFor={id("interest")}>What are you looking at? <span className="cform__opt">optional</span></label>
           <select id={id("interest")} name="interest" defaultValue="">
             <option value="">Prefer not to say</option>
             {INTEREST.map((i) => (
@@ -240,7 +240,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
         </p>
 
         <p className="cform__field">
-          <label htmlFor={id("pupils")}>Roughly how many pupils?</label>
+          <label htmlFor={id("pupils")}>Roughly how many pupils? <span className="cform__opt">optional</span></label>
           <select id={id("pupils")} name="pupils" defaultValue="">
             <option value="">Prefer not to say</option>
             {SIZES.map((s) => (
@@ -254,7 +254,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
         </p>
 
         <p className="cform__field">
-          <label htmlFor={id("timing")}>When would you want to start?</label>
+          <label htmlFor={id("timing")}>When would you want to start? <span className="cform__opt">optional</span></label>
           <select id={id("timing")} name="timing" defaultValue="">
             <option value="">Prefer not to say</option>
             {TIMING.map((t) => (
@@ -264,7 +264,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
         </p>
 
         <p className="cform__field cform__field--wide">
-          <label htmlFor={id("message")}>Anything else we should know?</label>
+          <label htmlFor={id("message")}>Anything else we should know? <span className="cform__opt">optional</span></label>
           <textarea id={id("message")} name="message" rows={4}
             placeholder="What you run now, what is not working, who needs to be in the meeting." />
           <span className="cform__hint">
