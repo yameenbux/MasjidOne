@@ -17,9 +17,11 @@ for ar, en, b, j, now in PR:
              (" on" if now else "", ar, en, b, j))
 
 css = '''
-.hero{position:relative;padding:%(g6)spx %(gut)spx %(g20)spx;overflow:hidden}
-.hero::before{content:"";position:absolute;left:-18%%;top:-46%%;width:136%%;height:150%%;
-  background:radial-gradient(ellipse at 50%% 50%%,rgba(201,164,104,.20),rgba(201,164,104,.05) 46%%,transparent 70%%)}
+/* the body is unpadded on this screen only; the hero carries the clearance */
+.body{padding-top:0}
+.hero{position:relative;padding:%(top)spx %(gut)spx %(g20)spx;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-18%%;top:-30%%;width:136%%;height:150%%;
+  background:radial-gradient(ellipse at 50%% 46%%,rgba(201,164,104,.19),rgba(201,164,104,.05) 48%%,transparent 72%%)}
 .hero>*{position:relative}
 .slm{font-family:'Amiri',serif;font-size:%(f26)spx;color:var(--brass);direction:rtl;
   text-align:center;margin-top:%(g4)spx}
@@ -37,6 +39,16 @@ css = '''
 .und{display:flex;align-items:center;justify-content:center;gap:%(g10)spx;margin-top:%(g14)spx}
 .und .pill{background:rgba(201,164,104,.16);color:var(--brass);font-weight:500}
 .und em{font-style:normal;font-size:%(f13)spx;color:var(--ink-3)}
+/* how far through the gap between adhan and jamaah we are. A still cannot
+   animate, so the one thing worth showing is a state that could only be true
+   right now -- which is also the difference between a screenshot of an app
+   and a drawing of one. */
+.trk{margin:%(g16)spx auto 0;width:%(trkw)spx;height:%(trkh)spx;border-radius:%(trkh)spx;
+  background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.trk i{position:absolute;left:0;top:0;bottom:0;width:38%%;border-radius:%(trkh)spx;
+  background:linear-gradient(90deg,rgba(201,164,104,.45),var(--brass))}
+.trkl{display:flex;justify-content:space-between;width:%(trkw)spx;margin:%(g6)spx auto 0;
+  font-size:%(f12)spx;color:var(--ink-4);font-variant-numeric:tabular-nums}
 
 .sheet{background:var(--paper-2);border-radius:%(sr)spx %(sr)spx 0 0;padding:%(g10)spx 0 0;
   margin-top:%(g4)spx;min-height:100%%}
@@ -58,11 +70,12 @@ css = '''
 .sun{margin:%(g12)spx %(gut)spx 0;background:rgba(201,164,104,.08);border-radius:%(cr)spx;
   padding:%(g12)spx %(g14)spx;font-size:%(f14)spx;color:var(--ink-2);text-align:center}
 .sun b{color:var(--ink);font-weight:500}
-''' % dict(S, gw=pt(38), gh=pt(5))
+''' % dict(S, gw=pt(38), gh=pt(5), trkw=pt(232), trkh=pt(4))
 
 body = '''<div class="nav">
-  <div><div class="nv">Masjid al&#8209;Bay<em>&#257;</em>n</div>
-    <div class="nsub">Greater Manchester</div></div>
+  <div class="lock"><span class="mk">%(mark)s</span>
+    <div><div class="nv">Masjid al&#8209;Bay<em>&#257;</em>n</div>
+      <div class="nsub">Greater Manchester</div></div></div>
   <div class="bell">%(bell)s<span class="badge">2</span></div></div>
 <div class="body">
   <div class="hero">
@@ -72,6 +85,8 @@ body = '''<div class="nav">
     <div class="pn">&#703;Asr <em>العصر</em></div>
     <div class="big">4:45<i>pm</i></div>
     <div class="und"><span class="pill">in 38 min</span><em>Begins 2:21 pm</em></div>
+    <div class="trk"><i></i></div>
+    <div class="trkl"><span>2:21</span><span>4:45</span></div>
   </div>
   <div class="sheet"><div class="grab"></div>
     <div class="shd"><b>Today</b><span>Begins &amp; jam&#257;&#703;ah</span></div>
@@ -92,7 +107,8 @@ body = '''<div class="nav">
       <div class="gr"><div class="t"><b>Madrasah half term from Monday</b>
         <span>Classes resume the following week.</span></div></div></div>
   </div>
-</div>''' % dict(rail=rail, bell=ic("bell", pt(19), 1.7), chev=ic("chev", pt(15), 2, "chev"))
+</div>''' % dict(rail=rail, bell=ic("bell", pt(19), 1.7), chev=ic("chev", pt(15), 2, "chev"),
+            mark=MARK % (pt(19), pt(19)))
 write('app-prayer-times', css, body, 'h')
 print('app-prayer-times')
 

@@ -3,19 +3,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@300;400;500;600&family=Amiri&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_c.css">
 <style>
-.win.ph{background:var(--paper);overflow:hidden}
+.win.ph{background:var(--paper);overflow:hidden;position:relative}
 
 /* ---- iOS chrome -------------------------------------------------------- */
-.sb{flex:none;height:105px;display:flex;align-items:flex-end;justify-content:space-between;
-  padding:0 35px 16px;position:relative;z-index:6}
+.sb{position:absolute;left:0;right:0;top:0;height:105px;display:flex;align-items:flex-end;
+  justify-content:space-between;padding:0 35px 16px;z-index:8;background:none}
 .sb b{font-size:33px;font-weight:600;color:#fff;letter-spacing:.01em}
 .island{position:absolute;left:50%;top:21px;transform:translateX(-50%);
   width:179px;height:60px;border-radius:60px;background:#000;z-index:7}
 .sbr{display:flex;align-items:center;gap:10px}
 .sbr i{display:block;background:#fff;border-radius:2px}
 
-.nav{flex:none;display:flex;align-items:center;justify-content:space-between;
-  padding:16px 35px 20px;position:relative;z-index:6}
+.nav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;
+  justify-content:space-between;padding:121px 35px 20px;z-index:6;
+  background:linear-gradient(to bottom,rgba(20,19,18,.88) 52%,rgba(20,19,18,0));
+  padding-bottom:39px}
+.lock{display:flex;align-items:center;gap:20px}
+.mk{width:70px;height:70px;border-radius:20px;border:1px solid rgba(201,164,104,.38);
+  display:flex;align-items:center;justify-content:center;color:var(--brass);flex:none}
 .nv{font-family:var(--font-serif),Georgia,serif;font-size:39px;color:var(--ink);line-height:1}
 .nv em{font-style:normal;color:var(--brass)}
 .nsub{font-size:21px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
@@ -28,7 +33,12 @@
   display:flex;align-items:center;justify-content:center;padding:0 8px}
 
 /* ---- the scrolling body ------------------------------------------------ */
-.body{flex:1;min-height:0;overflow:hidden;position:relative;z-index:3}
+/* the body runs the whole height; the chrome floats over it, which is what
+   gives the blur something to do and what lets a card pass under the bar */
+.body{position:absolute;inset:0;overflow:hidden;z-index:3;
+  padding-top:242px;padding-bottom:162px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 113px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 113px),transparent 100%)}
 
 /* a large title, the way iOS sets one */
 .lt{font-family:var(--font-serif),Georgia,serif;font-size:66px;color:var(--ink);
@@ -56,9 +66,16 @@
   font-size:29px;font-weight:500}
 
 /* ---- tab bar ----------------------------------------------------------- */
-.tabs2{flex:none;height:162px;display:flex;align-items:flex-start;padding-top:16px;
-  border-top:1px solid rgba(255,255,255,.07);background:rgba(20,19,18,.92);
-  position:relative;z-index:6}
+/* the scrim is the other half of the fade: the mask thins the content, this
+   darkens what is left, so a row passing under the bar dissolves instead of
+   being sliced */
+.scrim{position:absolute;left:0;right:0;bottom:162px;height:125px;z-index:5;
+  background:linear-gradient(to bottom,rgba(20,19,18,0),rgba(20,19,18,.92));pointer-events:none}
+.tabs2{position:absolute;left:0;right:0;bottom:0;height:162px;display:flex;
+  align-items:flex-start;padding-top:16px;z-index:6;
+  background:rgba(20,19,18,.72);backdrop-filter:saturate(180%) blur(26px);
+  -webkit-backdrop-filter:saturate(180%) blur(26px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-4)}
 .tb.on{color:var(--brass)}
 .tb span{font-size:20px;letter-spacing:.01em}
@@ -95,5 +112,5 @@
   <div class="chips"><span class="chip on">Morning</span><span class="chip">Evening</span>
     <span class="chip">Leaving home</span><span class="chip">Travel</span><span class="chip">Eating</span></div>
   <div class="dua"><div class="dtag">On waking</div><div class="dar">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</div><div class="dtl">Al&#7717;amdu li&rsquo;ll&#257;hi&rsquo;lladh&#299; a&#7717;y&#257;n&#257; ba&rsquo;da m&#257; am&#257;tan&#257; wa&#8209;ilayhi&rsquo;n&#8209;nush&#363;r</div><div class="den">&ldquo;All praise is for All&#257;h, who gave us life after He caused us to die, and to Him is the return.&rdquo;</div><div class="dft"><span>Bukh&#257;r&#299; 6312</span><span class="dacts"><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg></span></div></div><div class="dua"><div class="dtag">Morning and evening</div><div class="dar">اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا</div><div class="dtl">All&#257;humma bika a&#7779;ba&#7717;n&#257; wa bika amsayn&#257;</div><div class="den">&ldquo;O All&#257;h, by You we enter the morning and by You we enter the evening.&rdquo;</div><div class="dft"><span>Tirmidh&#299; 3391</span><span class="dacts"><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg></span></div></div><div class="dua"><div class="dtag">Leaving the house</div><div class="dar">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ</div><div class="dtl">Bismi&rsquo;ll&#257;hi tawakkaltu &lsquo;ala&rsquo;ll&#257;h</div><div class="den">&ldquo;In the name of All&#257;h, I place my trust in All&#257;h.&rdquo;</div><div class="dft"><span>Ab&#363; D&#257;w&#363;d 5095</span><span class="dacts"><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg></span></div></div><div class="dua"><div class="dtag">Entering the masjid</div><div class="dar">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</div><div class="dtl">All&#257;humma&rsquo;fta&#7717; l&#299; abw&#257;ba ra&#7717;matik</div><div class="den">&ldquo;O All&#257;h, open for me the doors of Your mercy.&rdquo;</div><div class="dft"><span>Muslim 713</span><span class="dacts"><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg></span></div></div>
-</div><div class="tabs2"><div class="tb on"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.4 10.6 12 3.6l8.6 7v8.2a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6Z'/></svg><span>Home</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='8.4'/><path d='M12 7.2V12l3.2 2'/></svg><span>Times</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg><span>Notices</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><span>Give</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2.8 9 12 4.6 21.2 9 12 13.4Z'/><path d='M6.6 11v4.8c0 1.4 2.4 2.6 5.4 2.6s5.4-1.2 5.4-2.6V11'/></svg><span>Madrasah</span></div><div class="home"></div></div>
+</div><div class="scrim"></div><div class="tabs2"><div class="tb on"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.4 10.6 12 3.6l8.6 7v8.2a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6Z'/></svg><span>Home</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='8.4'/><path d='M12 7.2V12l3.2 2'/></svg><span>Times</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg><span>Notices</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><span>Give</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2.8 9 12 4.6 21.2 9 12 13.4Z'/><path d='M6.6 11v4.8c0 1.4 2.4 2.6 5.4 2.6s5.4-1.2 5.4-2.6V11'/></svg><span>Madrasah</span></div><div class="home"></div></div>
 </div></body></html>

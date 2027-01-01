@@ -34,19 +34,24 @@ HEAD = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@300;400;500;600&family=Amiri&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_c.css">
 <style>
-.win.ph{background:var(--paper);overflow:hidden}
+.win.ph{background:var(--paper);overflow:hidden;position:relative}
 
 /* ---- iOS chrome -------------------------------------------------------- */
-.sb{flex:none;height:%(sb)spx;display:flex;align-items:flex-end;justify-content:space-between;
-  padding:0 %(gut)spx %(sbpad)spx;position:relative;z-index:6}
+.sb{position:absolute;left:0;right:0;top:0;height:%(sb)spx;display:flex;align-items:flex-end;
+  justify-content:space-between;padding:0 %(gut)spx %(sbpad)spx;z-index:8;background:none}
 .sb b{font-size:%(f17)spx;font-weight:600;color:#fff;letter-spacing:.01em}
 .island{position:absolute;left:50%%;top:%(isl)spx;transform:translateX(-50%%);
   width:%(islw)spx;height:%(islh)spx;border-radius:%(islh)spx;background:#000;z-index:7}
 .sbr{display:flex;align-items:center;gap:%(g5)spx}
 .sbr i{display:block;background:#fff;border-radius:2px}
 
-.nav{flex:none;display:flex;align-items:center;justify-content:space-between;
-  padding:%(g8)spx %(gut)spx %(g10)spx;position:relative;z-index:6}
+.nav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;
+  justify-content:space-between;padding:%(navtop)spx %(gut)spx %(g10)spx;z-index:6;
+  background:linear-gradient(to bottom,rgba(20,19,18,.88) 52%%,rgba(20,19,18,0));
+  padding-bottom:%(g20)spx}
+.lock{display:flex;align-items:center;gap:%(g10)spx}
+.mk{width:%(mk)spx;height:%(mk)spx;border-radius:%(mkr)spx;border:1px solid rgba(201,164,104,.38);
+  display:flex;align-items:center;justify-content:center;color:var(--brass);flex:none}
 .nv{font-family:var(--font-serif),Georgia,serif;font-size:%(f20)spx;color:var(--ink);line-height:1}
 .nv em{font-style:normal;color:var(--brass)}
 .nsub{font-size:%(f11)spx;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
@@ -59,7 +64,12 @@ HEAD = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
   display:flex;align-items:center;justify-content:center;padding:0 %(g4)spx}
 
 /* ---- the scrolling body ------------------------------------------------ */
-.body{flex:1;min-height:0;overflow:hidden;position:relative;z-index:3}
+/* the body runs the whole height; the chrome floats over it, which is what
+   gives the blur something to do and what lets a card pass under the bar */
+.body{position:absolute;inset:0;overflow:hidden;z-index:3;
+  padding-top:%(top)spx;padding-bottom:%(tb)spx;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100%% - %(fade)spx),transparent 100%%);
+  mask-image:linear-gradient(to bottom,#000 calc(100%% - %(fade)spx),transparent 100%%)}
 
 /* a large title, the way iOS sets one */
 .lt{font-family:var(--font-serif),Georgia,serif;font-size:%(f34)spx;color:var(--ink);
@@ -87,9 +97,16 @@ HEAD = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
   font-size:%(f15)spx;font-weight:500}
 
 /* ---- tab bar ----------------------------------------------------------- */
-.tabs2{flex:none;height:%(tb)spx;display:flex;align-items:flex-start;padding-top:%(g8)spx;
-  border-top:1px solid rgba(255,255,255,.07);background:rgba(20,19,18,.92);
-  position:relative;z-index:6}
+/* the scrim is the other half of the fade: the mask thins the content, this
+   darkens what is left, so a row passing under the bar dissolves instead of
+   being sliced */
+.scrim{position:absolute;left:0;right:0;bottom:%(tb)spx;height:%(scr)spx;z-index:5;
+  background:linear-gradient(to bottom,rgba(20,19,18,0),rgba(20,19,18,.92));pointer-events:none}
+.tabs2{position:absolute;left:0;right:0;bottom:0;height:%(tb)spx;display:flex;
+  align-items:flex-start;padding-top:%(g8)spx;z-index:6;
+  background:rgba(20,19,18,.72);backdrop-filter:saturate(180%%) blur(26px);
+  -webkit-backdrop-filter:saturate(180%%) blur(26px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:%(g4)spx;color:var(--ink-4)}
 .tb.on{color:var(--brass)}
 .tb span{font-size:%(f10)spx;letter-spacing:.01em}
@@ -113,7 +130,14 @@ S = dict(
   g20=pt(20), g24=pt(24), cr=pt(13), sr=pt(26),
   r=pt(16), btn=pt(38), bdg=pt(17), tb=pt(83), hi=pt(140), hih=pt(5),
   i1=pt(17), i2=pt(15), i3=pt(25), ih=pt(11),
+  top=pt(54+70), fade=pt(58), scr=pt(64), mk=pt(36), mkr=pt(10), navtop=pt(54+8),
 )
+
+MARK = ("<svg viewBox='0 0 24 24' width='%d' height='%d' fill='none' stroke='currentColor' "
+        "stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"
+        "<path d='M12 3.4c2.1 1.5 3.3 3.5 3.3 5.6 0 1.5-.7 2.6-1.5 3.4h-3.6c-.8-.8-1.5-1.9-1.5-3.4 0-2.1 1.2-4.1 3.3-5.6Z'/>"
+        "<path d='M5.6 20.6v-6.1a6.4 6.4 0 0 1 12.8 0v6.1'/>"
+        "<path d='M3.6 20.6h16.8'/><path d='M12 2v1.4'/></svg>")
 
 ICON = {
  "Home":     "<path d='M3.4 10.6 12 3.6l8.6 7v8.2a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6Z'/>",
@@ -132,7 +156,7 @@ def ic(name, size=24, sw=1.6, cls=""):
 
 TABS = [("Home","h"),("Times","t"),("Notices","n"),("Give","g"),("Madrasah","m")]
 def tabs(active):
-    out = '<div class="tabs2">'
+    out = '<div class="scrim"></div><div class="tabs2">'
     for label, key in TABS:
         out += '<div class="tb%s">%s<span>%s</span></div>' % (
             " on" if key == active else "", ic(label, pt(23), 1.7), label)
