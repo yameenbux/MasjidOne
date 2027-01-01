@@ -38,11 +38,9 @@ const TARGET_WIDTH = {
   "app-parent.png": 760,
   "app-qibla-zakat.png": 760,
 
-  // The founding masjid's captures. No longer referenced by the site — the hero and
-  // the previews both use the interface previews above — but kept here because
-  // the permission to use them stands and they are the only real-world
-  // evidence we hold. Re-running this script regenerates them into public/,
-  // where they would ship unused, so delete what you do not reference.
+  // The founding masjid's captures, and one retired preview. These are NOT
+  // emitted — see NOT_PUBLISHED below. They keep their entries only so that
+  // the widths are recorded if any of them is ever put back on a page.
   "taiyabah-website-laptop.png": 1400,
   "timetable_landscape_raw.png": 1400,
   "foyer_landscape_raw.png": 1300,
@@ -55,9 +53,32 @@ const TARGET_WIDTH = {
   "home.png": 640,
 };
 
+/**
+ * Sources that are re-encoded for nobody, and must NOT reach public/.
+ *
+ * This bit exists because the instruction that stood in its place — a comment
+ * saying "delete what you do not reference" — was duly ignored, and a run of
+ * this script quietly published eleven unused images, among them the founding
+ * masjid's own website, hall screen and app. Everything under public/ is
+ * served at a guessable URL whether or not a page links to it, and CLAUDE.md
+ * is explicit that the site shows no customer's captures. A comment asking
+ * the next person to tidy up is not a control; a list the script enforces is.
+ *
+ * `app-qibla-zakat` is ours, simply retired, and was still on the bottle green
+ * the December 2026 retheme left behind.
+ */
+const NOT_PUBLISHED = new Set([
+  "taiyabah-website-laptop.png", "timetable_landscape_raw.png", "foyer_landscape_raw.png",
+  "timetable_portrait_raw.png", "foyer_portrait_raw.png",
+  "times.png", "donate.png", "curriculum.png", "duas.png", "home.png",
+  "app-qibla-zakat.png",
+]);
+
 await mkdir(OUT, { recursive: true });
 
-const files = (await readdir(SRC)).filter((f) => f.endsWith(".png"));
+const files = (await readdir(SRC))
+  .filter((f) => f.endsWith(".png"))
+  .filter((f) => !NOT_PUBLISHED.has(f));
 if (files.length === 0) {
   console.error(`No PNG sources in ${SRC}`);
   process.exit(1);

@@ -1,89 +1,127 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@300;400;500;600&family=Amiri&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_c.css">
 <style>
-.scroll{flex:1;min-height:0;overflow:hidden;padding:0 30px;position:relative;z-index:2}
-h1{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:42px;
-  color:var(--ink);line-height:1.06;letter-spacing:-.01em}
-h1 i{font-style:italic;color:var(--brass)}
-.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
-.pc{background:var(--paper-2);border:1px solid var(--rule);border-radius:14px;
-  padding:20px 22px;margin-top:18px}
-.pc h2{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:24px;color:var(--ink)}
-.lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.win.ph{background:var(--paper);overflow:hidden}
 
-.kid{display:flex;align-items:center;gap:15px;margin-top:4px}
-.kid .av2{width:54px;height:54px;border-radius:50%;background:var(--paper-3);color:var(--brass);
-  display:grid;place-items:center;font-size:18px;font-weight:600;flex:none}
-.kid b{display:block;font-size:24px;color:var(--ink);font-weight:400;
-  font-family:var(--font-serif),Georgia,serif}
-.kid span{font-size:14.5px;color:var(--ink-3)}
-.switch{margin-left:auto;font-size:13px;color:var(--brass);border:1px solid var(--brass-dim);
-  border-radius:999px;padding:6px 13px}
-.tonight{display:flex;align-items:center;gap:14px;margin-top:14px}
-.tick{width:46px;height:46px;border-radius:50%;background:rgba(201,164,104,.16);
-  border:1px solid var(--brass-dim);color:var(--brass);display:grid;place-items:center;
-  font-size:21px;flex:none}
-.tonight .t2{font-family:var(--font-serif),Georgia,serif;font-size:27px;color:var(--ink);line-height:1.2}
-.tonight .s2{font-size:14px;color:var(--ink-3);margin-top:3px}
-.wk{display:flex;gap:7px;margin-top:17px}
-.wk div{flex:1;text-align:center}
-.wk .dd{font-size:12px;color:var(--ink-4);margin-bottom:7px}
-.wk .bx{height:38px;border-radius:5px;background:#2B2823;display:grid;place-items:center;
-  font-size:15px;color:var(--ink-4)}
-.wk .bx.y{background:rgba(201,164,104,.18);color:var(--brass)}
-.wk .bx.n{background:#3A2A21;color:#B07A52}
-.sb{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;
-  border-bottom:1px solid #262420;font-size:16px;color:var(--ink-2)}
-.sb:last-child{border:none}
-.sb b{color:var(--ink);font-weight:400}
-.fee{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
-.fee .amt2{font-family:var(--font-serif),Georgia,serif;font-size:46px;color:var(--ink);
-  line-height:1;font-variant-numeric:tabular-nums}
-.btnw{display:block;text-align:center;background:var(--brass);color:#181511;font-weight:600;
-  font-size:17px;padding:15px 0;border-radius:9px;margin-top:17px}
+/* ---- iOS chrome -------------------------------------------------------- */
+.sb{flex:none;height:105px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 35px 16px;position:relative;z-index:6}
+.sb b{font-size:33px;font-weight:600;color:#fff;letter-spacing:.01em}
+.island{position:absolute;left:50%;top:21px;transform:translateX(-50%);
+  width:179px;height:60px;border-radius:60px;background:#000;z-index:7}
+.sbr{display:flex;align-items:center;gap:10px}
+.sbr i{display:block;background:#fff;border-radius:2px}
 
-</style></head><body><div class="win ph"><div class="wash "></div>
-<div class="status"><span>9:41</span><span class="ic">
-  <i style="width:20px;height:13px"></i><i style="width:17px;height:13px"></i>
-  <i style="width:27px;height:13px;border-radius:3px"></i></span></div>
-<div class="scroll">
-  <div class="eyebrow">Parent access</div>
-  <div class="kid"><div class="av2">P1</div>
-    <div><b>Pupil One</b><span>Class 4B &middot; evening</span></div>
-    <span class="switch">Switch child</span></div>
-  <div class="pc"><div class="lbl">This evening</div>
-    <div class="tonight"><div class="tick">&check;</div>
-      <div><div class="t2">Marked present</div>
-        <div class="s2">18:04, by the class teacher</div></div></div>
-    <div class="wk">
-      <div><div class="dd">M</div><div class="bx y">&check;</div></div>
-      <div><div class="dd">T</div><div class="bx y">&check;</div></div>
-      <div><div class="dd">W</div><div class="bx n">&times;</div></div>
-      <div><div class="dd">T</div><div class="bx y">&check;</div></div>
-      <div><div class="dd">F</div><div class="bx">&middot;</div></div>
-    </div>
-    <p style="font-size:14px;color:var(--ink-4);line-height:1.6;margin-top:14px">
-      Wednesday was marked absent. <span style="color:var(--brass)">Tell the madrasah why &rsaquo;</span></p>
+.nav{flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 35px 20px;position:relative;z-index:6}
+.nv{font-family:var(--font-serif),Georgia,serif;font-size:39px;color:var(--ink);line-height:1}
+.nv em{font-style:normal;color:var(--brass)}
+.nsub{font-size:21px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
+  margin-top:8px}
+.bell{width:74px;height:74px;border-radius:50%;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);position:relative;
+  background:rgba(255,255,255,.03)}
+.badge{position:absolute;top:-2px;right:-2px;min-width:33px;height:33px;border-radius:33px;
+  background:var(--brass);color:#17150F;font-size:21px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;padding:0 8px}
+
+/* ---- the scrolling body ------------------------------------------------ */
+.body{flex:1;min-height:0;overflow:hidden;position:relative;z-index:3}
+
+/* a large title, the way iOS sets one */
+.lt{font-family:var(--font-serif),Georgia,serif;font-size:66px;color:var(--ink);
+  line-height:1.04;padding:12px 35px 4px;letter-spacing:-.01em}
+.lt i{font-style:italic;color:var(--brass)}
+.ltsub{font-size:29px;color:var(--ink-3);padding:0 35px 27px;line-height:1.45}
+
+/* a grouped card: soft fill, no hairline box, inset dividers between rows */
+.grp{background:var(--paper-2);border-radius:31px;margin:0 35px 27px;overflow:hidden}
+.gh{font-size:25px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  padding:0 35px 16px;margin-top:8px}
+.gr{display:flex;align-items:center;gap:27px;padding:27px 31px;position:relative}
+.gr + .gr::before{content:"";position:absolute;left:31px;right:0;top:0;height:1px;
+  background:rgba(255,255,255,.07)}
+.gr .t{flex:1;min-width:0}
+.gr .t b{display:block;font-size:33px;font-weight:500;color:var(--ink);line-height:1.3}
+.gr .t span{display:block;font-size:27px;color:var(--ink-3);line-height:1.42;margin-top:6px}
+.gr .v{font-size:33px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr .v b{color:var(--ink);font-weight:500}
+.chev{color:var(--ink-4);flex:none}
+
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;
+  padding:12px 23px;font-size:25px;white-space:nowrap}
+.link{display:block;text-align:right;padding:0 35px 27px;color:var(--brass);
+  font-size:29px;font-weight:500}
+
+/* ---- tab bar ----------------------------------------------------------- */
+.tabs2{flex:none;height:162px;display:flex;align-items:flex-start;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.07);background:rgba(20,19,18,.92);
+  position:relative;z-index:6}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-4)}
+.tb.on{color:var(--brass)}
+.tb span{font-size:20px;letter-spacing:.01em}
+.home{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;
+  width:273px;height:10px;border-radius:10px;background:rgba(243,235,224,.32)}
+
+.kids{display:flex;gap:16px;padding:0 35px 27px}
+.kid{display:flex;align-items:center;gap:16px;border-radius:999px;padding:12px 27px 12px 12px;
+  background:rgba(255,255,255,.05);font-size:29px;color:var(--ink-3)}
+.kid.on{background:rgba(201,164,104,.12);color:var(--brass)}
+.kav{width:55px;height:55px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;font-size:25px;color:var(--ink-2)}
+.kid.on .kav{background:rgba(201,164,104,.22);color:var(--brass)}
+.state{margin:0 35px 27px;border-radius:31px;padding:39px;text-align:center;
+  background:rgba(201,164,104,.09)}
+.tick{width:86px;height:86px;border-radius:50%;background:var(--brass);color:#17150F;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 23px;
+  font-size:43px;font-weight:600}
+.state b{display:block;font-family:var(--font-serif),Georgia,serif;font-size:55px;
+  color:var(--ink);font-weight:400;line-height:1.1}
+.state span{display:block;font-size:27px;color:var(--ink-3);margin-top:12px}
+.week{display:flex;gap:16px;padding:0 35px 27px}
+.wd{flex:1;border-radius:25px;background:rgba(255,255,255,.04);padding:20px 0;text-align:center}
+.wd span{display:block;font-size:23px;color:var(--ink-4);letter-spacing:.1em}
+.wd b{display:block;font-size:33px;color:var(--ink-4);margin-top:8px;min-height:33px}
+.wd.yes b{color:var(--brass)}
+.wd.no{background:rgba(255,255,255,.02)}
+.wd.no b{color:var(--ink-3)}
+.fake{text-align:center;font-size:25px;color:var(--ink-4);padding:0 35px 27px;line-height:1.5}
+
+</style></head><body><div class="win ph">
+<div class="island"></div>
+<div class="sb"><b>9:41</b><span class="sbr">
+  <i style="width:33px;height:21px"></i><i style="width:29px;height:21px"></i>
+  <i style="width:49px;height:21px;border-radius:3px"></i></span></div>
+<div class="nav"><div><div class="nv">Madrasah</div>
+  <div class="nsub">Parent access</div></div><div class="bell"><svg class='' viewBox='0 0 24 24' width='37' height='37' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg></div></div>
+<div class="body">
+  <div class="kids"><span class="kid on"><span class="kav">P1</span>Pupil One</span>
+    <span class="kid"><span class="kav">P2</span>Pupil Two</span></div>
+  <div class="state"><div class="tick">&#10003;</div>
+    <b>Marked present</b><span>6:04 pm, by the class teacher &middot; Class 4B</span></div>
+  <div class="gh">This week</div>
+  <div class="week"><div class="wd yes"><span>M</span><b>&#10003;</b></div><div class="wd yes"><span>T</span><b>&#10003;</b></div><div class="wd no"><span>W</span><b>&times;</b></div><div class="wd yes"><span>T</span><b>&#10003;</b></div><div class="wd"><span>F</span><b></b></div></div>
+  <div class="grp">
+    <div class="gr"><div class="t"><b>Wednesday was marked absent</b>
+      <span>Tell the madrasah why &rsaquo;</span></div></div>
+    <div class="gr"><div class="t"><b>Sabaq heard</b>
+      <span>Monday, Tuesday and Thursday</span></div>
+      <div class="v"><b>Juz&#702; 3 &middot; p. 12</b></div></div>
+    <div class="gr"><div class="t"><b>Attendance this term</b></div>
+      <div class="v"><b>94%</b></div><svg class='chev' viewBox='0 0 24 24' width='29' height='29' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m9 5 7 7-7 7'/></svg></div>
   </div>
-  <div class="pc"><div class="lbl">Sabaq heard this week</div>
-    <div class="sb"><span>Monday</span><b>Juz&#702; 3 &middot; p. 9</b></div>
-    <div class="sb"><span>Tuesday</span><b>Juz&#702; 3 &middot; p. 11</b></div>
-    <div class="sb"><span>Thursday</span><b>Juz&#702; 3 &middot; p. 12</b></div>
-    <div class="sb" style="color:var(--ink-4)"><span>Teacher&rsquo;s note</span>
-      <b style="color:var(--ink-3)">Coming on well</b></div>
+  <div class="gh">Fees</div>
+  <div class="grp">
+    <div class="gr"><div class="t"><b>Due 1 December</b>
+      <span>One invoice for the family &middot; two children</span></div>
+      <div class="v"><b>&pound;40</b></div></div>
+    <div class="gr"><div class="t"><b>Pay now</b></div><svg class='chev' viewBox='0 0 24 24' width='29' height='29' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m9 5 7 7-7 7'/></svg></div>
   </div>
-  <div class="pc"><div class="lbl">Fees &middot; this month</div>
-    <div class="fee"><div><div class="amt2">&pound;40</div>
-      <div style="font-size:14px;color:var(--ink-3);margin-top:7px">One invoice for the family &middot; two children</div></div>
-      <span class="pill due">Due 1 Dec</span></div>
-    <span class="btnw">Pay now</span>
-    <p style="font-size:13.5px;color:var(--ink-4);line-height:1.6;margin-top:13px;text-align:center">
-      Example data. No real child&rsquo;s record appears here.</p>
-  </div>
-  <div class="pc"><div class="lbl">From the madrasah</div>
-    <p style="font-size:16px;color:var(--ink-2);line-height:1.6;margin-top:10px">
-      Half term from Monday. Classes resume the following week.</p></div>
-</div><div class="tabs"><div class="tab"><span class="g"></span>Times</div><div class="tab"><span class="g"></span>Notices</div><div class="tab"><span class="g"></span>Give</div><div class="tab"><span class="g"></span>Du&#703;&#257;s</div><div class="tab on"><span class="g"></span>Madrasah</div></div>
+  <div class="fake">Example data. No real child&rsquo;s record appears here.</div>
+  <div class="gh">From the madrasah</div>
+  <div class="grp"><div class="gr"><div class="t"><b>Half term from Monday</b>
+    <span>Classes resume the following week at the usual time.</span></div></div></div>
+</div><div class="tabs2"><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.4 10.6 12 3.6l8.6 7v8.2a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6Z'/></svg><span>Home</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='8.4'/><path d='M12 7.2V12l3.2 2'/></svg><span>Times</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.4 5.4 1.4 5.4H4.8S6.2 14 6.2 10Z'/><path d='M10 18.4a2.2 2.2 0 0 0 4 0'/></svg><span>Notices</span></div><div class="tb"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19.6S4.4 15.2 4.4 9.9A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7.6 1.6c0 5.3-7.6 9.7-7.6 9.7Z'/></svg><span>Give</span></div><div class="tb on"><svg class='' viewBox='0 0 24 24' width='45' height='45' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2.8 9 12 4.6 21.2 9 12 13.4Z'/><path d='M6.6 11v4.8c0 1.4 2.4 2.6 5.4 2.6s5.4-1.2 5.4-2.6V11'/></svg><span>Madrasah</span></div><div class="home"></div></div>
 </div></body></html>

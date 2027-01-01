@@ -1166,51 +1166,70 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   for low thuds and was left alone deliberately, but it means they are nearly
   inaudible on a handset.
 
-- **ALL ELEVEN INTERFACE PREVIEWS IN `public/devices/` ARE STILL ON THE
-  RETIRED BOTTLE GREEN.** Found 1 January 2027 by measuring the files, not by
-  looking at them. The December retheme's own entry above says the assets that
-  cannot read a `var()` were "all regenerated now" — the favicons, the app
-  icons and the social card were. These eleven were not, and they are far more
-  visible than any of them: they are the product shots on the home page and on
-  all five module pages.
+- **The eleven interface previews are rebuilt, and they now have a source a
+  stylesheet can reach.** Closed 1 January 2027, the same day the staleness was
+  found. They were PNGs in `assets/devices-src/` that nothing in the repository
+  could re-colour, which is why the December retheme carried ~800 `var()`
+  references and left every product shot on the retired bottle green for ten
+  days. They are now HTML in `assets/devices-src/src/`, importing the same
+  tokens as the site.
 
-  Measured share of the retired `#0C2B21` and its paper `#F3F1EB`:
+  **The pipeline is two commands, in this order:**
 
-  | file | retired green | retired paper |
-  | --- | --- | --- |
-  | `hall-screen` | **61.4%** | — |
-  | `foyer-appeal` | **49.3%** | — |
-  | `admin-fees` | 14.8% | 22.9% |
-  | `admin-committee` | 11.1% | 36.6% |
-  | `admin-register` | 10.8% | 32.9% |
-  | `app-prayer-times` | 11.2% | 26.2% |
-  | the other five | 8.7–10.2% | 12.5–21.7% |
+      node scripts/render-devices.mjs      # HTML sources -> PNGs, headless at 2x
+      node scripts/optimise-devices.mjs    # PNGs -> public/devices/*.webp
 
-  **The client captures are NOT affected and must not be "fixed".**
-  `taiyabah-*` measures plum (`#430E30`, `#3D0B29`) and `salaam-*` navy
-  (`#1F325B`), because those are each masjid's own design, which is the whole
-  point of "designed, not themed". Only MasjidOne's own previews are stale.
+  Playwright is **deliberately not a devDependency** — it pulls a browser
+  download and `deploy.yml` runs `npm ci` on every deploy. `render-devices.mjs`
+  resolves it from wherever it is installed and prints the install line if it
+  is missing.
 
-  **Why it is worse than a stale favicon.** A committee scrolls a near-black
-  site and then meets screenshots of a cream-and-green application. It reads
-  either as an old product or as pictures of something else, and it quietly
-  contradicts the one thing this site is selling.
+  **THE THREE SHAPES ARE FIXED**: 1320x840 (the four admin and website views),
+  1300x766 (the two televisions), 760x1585 (the five phones). Every call site
+  sizes against them, so changing one means changing `width`/`height` where the
+  preview is used.
 
-  **The root cause is that there is no source a stylesheet can reach.** The
-  eleven are PNGs in `assets/devices-src/` re-encoded by
-  `scripts/optimise-devices.mjs`; nothing in the repository can re-colour
-  them, so every retheme from here will miss them again.
-  `assets/devices-src/src/hall-screen.src.html` is a **worked proof that the
-  fix is an HTML source**, rendered headless at 1300×766 — the same approach
-  `assets/email-signature/` already uses for `devices.png` and `mark.png`. It
-  matches the original's layout and clears its type, and it is **not yet
-  wired in**: one regenerated preview among ten stale ones looks broken
-  rather than dated, so this is all eleven or none.
+  **What was actually wrong was not only the palette.** Measured against real
+  products on Mobbin, the previews were too tidy to be believed: nothing ever
+  cut off, every row complete, no control carrying state. Every screen is now
+  drawn mid-task, with its lists running past the bottom of the frame. Note
+  that the first draft of all three directions reproduced that exact flaw —
+  dead gaps of 182, 153 and 241px below the last row — so it is worth measuring
+  rather than trusting the eye.
 
-  **Not started, because it is a design job rather than a patch** and needs
-  the founder's eye. The demo under `/demo/` is already near-black and could
-  source the app and parent screens, but it has no register, fees, committee,
-  hall screen, foyer or website view, which are the worst offenders.
+  **The phones were rebuilt a second time, and the reason is a number worth
+  keeping.** They set body text at 17px in a 760px-wide frame that stands for a
+  ~390pt phone: **8.7pt**, half of iOS's 17pt. That single figure is most of why
+  they read as web pages shrunk into a phone outline rather than as an app, and
+  no amount of restyling fixes it. `_phone.py` now writes every size in points
+  and converts at 1pt = 1.95px, so the scale cannot drift again. The structure —
+  a hero carrying the next jamāʿah at enormous size, then a sheet with a rounded
+  top holding the five prayers, a sunrise line and the next card cut off by the
+  fold — is what Taiyabah's app and Masjid-e-Salaam's arrived at independently,
+  and what Starling, Monzo and Wise do generally. The colour stays ours.
+
+  **The televisions took four passes and the sequence is the lesson.** A
+  bordered grid read as a spreadsheet. Five equal pointed arches read as five
+  tombstones — decorated, no hierarchy. Multifoil arches plus a crenellated
+  parapet plus a repeating khatam frieze plus an icon per prayer were each
+  authentic and together simply busy. What the great Gulf interiors teach, and
+  what imitating their surfaces misses, is that the ornament is carried by
+  enormous quantities of quiet space. **There is now no background motif at
+  all**: a khatam medallion was tried behind the hall board and at low contrast
+  its intersecting lines read as an occult sigil. Do not put another one back.
+  A small motif repeated edge to edge is a different thing and is fine — the
+  foyer board keeps its tile, and both files record the distinction.
+
+  **`optimise-devices.mjs` now enforces what a comment used to ask for.** It
+  held a note saying "delete what you do not reference"; a run duly published
+  eleven unused images, the founding masjid's own website, hall screen and app
+  among them. Everything under `public/` is served at a guessable URL whether a
+  page links to it or not. There is now a `NOT_PUBLISHED` set. A comment asking
+  the next person to tidy up is not a control.
+
+  **The client captures were never affected and must not be "fixed".**
+  `taiyabah-*` measures plum and `salaam-*` navy because those are each
+  masjid's own design.
 
 - **The logo's wordmark is waiting on the vector original.** The founder said
   on 22 December 2026 that he would send it. Until it arrives the lock-up and
