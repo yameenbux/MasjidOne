@@ -4214,3 +4214,16 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   border-top:var(--hair) solid var(--rule);padding-top:var(--s4);color:var(--ink-2)}
 .cl-constant__k{display:block;font-size:var(--t-label);letter-spacing:.24em;
   text-transform:uppercase;color:var(--brass);margin-bottom:var(--s2)}
+
+/* A `display:block` image ignores the `text-align:center` its centred section
+   sets — it needs a margin to centre. `.tb-mark img` is block from when this
+   section was left-aligned, so the mark sat hard against the left edge while
+   everything around it was centred. Found by looking at the deployed page,
+   not by measuring: every other check passed. */
+.sect--mid .tb-mark img,
+.sect--mid .stage img{margin-inline:auto}
+/* Same root cause, different symptom: a constrained width with no auto margin
+   hugs the left. `.tb-note` is max-width:48rem, so it only showed once the
+   viewport was wider than that — every mobile check passed it. */
+.sect--mid .tb-note,
+.sect--mid .join__foot{margin-inline:auto}
