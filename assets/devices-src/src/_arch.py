@@ -69,25 +69,12 @@ def icon(name, size=34, sw=1.5):
 # one screen read as busy rather than as designed. The lesson is the one the
 # great Gulf interiors actually teach and that imitating their surfaces misses:
 # the ornament is carried by enormous quantities of quiet space around it.
-# So the board keeps ONE motif, at large scale and very low contrast, and
-# spends the rest of its budget on space and type.
+# The board ended up keeping NO motif at all: the one that was tried read as
+# an occult sigil at low contrast, and the screen was better without it. It
+# spends its whole budget on space and type.
 # ---------------------------------------------------------------------------
 
-MEDALLION = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>
- <g fill='none' stroke='%23C9A468' stroke-width='1.1'>
-  <circle cx='200' cy='200' r='196'/><circle cx='200' cy='200' r='150'/>
-  <circle cx='200' cy='200' r='96'/>
-  <rect x='62' y='62' width='276' height='276'/>
-  <rect x='62' y='62' width='276' height='276' transform='rotate(45 200 200)'/>
-  <rect x='104' y='104' width='192' height='192' transform='rotate(22.5 200 200)'/>
-  <rect x='104' y='104' width='192' height='192' transform='rotate(67.5 200 200)'/>
- </g></svg>"""
-
-def medallion_url():
-    """One khatam medallion, drawn once and very large.
-
-    A single huge motif at four per cent opacity reads as the marble inlay
-    under a dome. The same geometry tiled small reads as wallpaper, which is
-    what the previous board did wrong.
-    """
-    return "url(\"data:image/svg+xml;utf8," + MEDALLION.replace("#", "%23").replace("\n", "") + "\")"
+# The medallion generator that stood here is deleted, not merely unused.
+# See hall-screen.src.html for why: drawn large and faint behind the board,
+# its interlocking squares and circles read as an occult sigil. Nothing
+# replaces it.
