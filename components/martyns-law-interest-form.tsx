@@ -150,6 +150,17 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
       onSubmit={onSubmit}
       noValidate
     >
+      {/* Same as the demo form: with scripting off this cannot send, and
+          saying so beats a button that drops every answer. See the longer note
+          in components/demo-request-form.tsx. */}
+      <noscript>
+        <p className="cform__noscript">
+          This form needs JavaScript to send. With it switched off, please
+          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> instead
+          and tell us the masjid&rsquo;s name and town and your own name and
+          role.
+        </p>
+      </noscript>
       {/* The honeypot. Hidden from people by CSS and from screen readers by
           aria-hidden, so only a bot ever fills it. */}
       <p className="cform__pot" aria-hidden="true">

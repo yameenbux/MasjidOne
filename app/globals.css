@@ -2276,6 +2276,17 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   background:var(--paper-2); color:var(--ink); font-size:var(--t-small);
 }
 
+/* The <noscript> notice in both forms. Same treatment as an error, because
+   that is what it is from the visitor's side: the form in front of them will
+   not send. Sits above the fields rather than below, so it is read before
+   anything is typed. No new tokens. */
+.cform__noscript{
+  margin:0 0 var(--s3); padding:.8rem var(--s2);
+  border-left:3px solid var(--brass);
+  background:var(--paper-2); color:var(--ink); font-size:var(--t-small);
+  line-height:1.6;
+}
+
 /* Honeypot. Off-screen rather than display:none, because some bots skip fields
    that are not rendered at all. aria-hidden on the wrapper keeps it away from
    assistive technology, and tabindex -1 keeps it out of the tab order. */

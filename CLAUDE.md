@@ -65,28 +65,50 @@ anybody changing this repository, and all three break quietly rather than
 loudly, which is why they are rules rather than notes.
 
 1. **A new external origin must be added to `lib/security-policy.ts`, or the
-   browser will refuse it.** There is now one: `MEDIA_CDN`, the mirror the
-   arrival section's film and poster come from, in `media-src` and `img-src`.
-   It is the first third-party origin the site has ever loaded from, and until
-   December the only origins were Google Fonts and Supabase. If that film is
-   ever replaced with a self-hosted one, take the origin back out in the same
-   commit.
-   **It left `connect-src` on 21 December 2026** and must not be put back
-   without a reason. The arrival section's ambience was the only thing that
-   ever `fetch`ed from it; the sound is now eight files in `public/audio/`, so
-   those fetches are same-origin. `connect-src` is the directive that
-   `/admin/` exercises, so a change to it is checked by attempting a sign-in
-   with the console open, not by a build. Not an error you will see in a build: a blocked
+   browser will refuse it.** Not an error you will see in a build: a blocked
    `fetch`, font or frame fails at runtime, in a console nobody has open. The
    policy is *derived* — `MASJID_SCREENS` feeds `frame-src`,
    `NEXT_PUBLIC_FORM_ENDPOINT` feeds `connect-src` and `form-action` — so adding
    an origin to the constant is usually all that is needed. Adding a hardcoded
    URL anywhere else is the thing that breaks.
+
+   **THERE ARE NO THIRD-PARTY MEDIA ORIGINS LEFT, as of 1 January 2027.**
+   `MEDIA_CDN` (`https://cdn.21st.dev`) is gone from the file entirely. It fed
+   `media-src` and `img-src` for the arrival section's film and poster; it had
+   already left `connect-src` on 21 December when the ambience came home to
+   `public/audio/`. The film and poster are now in `public/media/` as well, so
+   the site loads from nowhere but itself and Google Fonts — where it was until
+   December. Do not add a media origin back to serve an asset; the reason is
+   not purity, it is that the origin was holding the one asset the whole
+   opening depends on, on infrastructure with no contract and nothing in CI
+   that would notice a purge.
+
+   `connect-src` is still the directive `/admin/` exercises, so a change to it
+   is checked by attempting a sign-in with the console open, not by a build.
+
 2. **`form-action` lists `mailto:` and the Worker origin on purpose. Do not
-   "tidy" it to `'self'`.** Both forms carry a real `action` and
-   `method="POST"` so they work with JavaScript disabled. Narrowing this breaks
-   that fallback and the breakage is invisible to anyone testing with
-   JavaScript on — which is everyone.
+   "tidy" it to `'self'`.** The scripted path hands the enquiry to the mail
+   client when `FORM_ENDPOINT` is unset, and posts to the Worker when it is
+   set; narrowing this breaks both, invisibly to anyone testing with
+   JavaScript on.
+
+   **WHAT THIS RULE USED TO CLAIM WAS FALSE, and was corrected on 1 January
+   2027.** It said both forms carry a real `action` and `method="POST"` "so
+   they work with JavaScript disabled". They do not. Chrome removed support for
+   submitting a form to a `mailto:` action, and the browsers that still do it
+   handle the body inconsistently. Verified in a browser with scripting off:
+   the button appeared to work, the mail client got a subject and nothing else,
+   and every answer the visitor had typed was dropped without a word. A
+   committee would have had no way to know the enquiry never left — which is
+   the worst available outcome and was being recorded here as a feature.
+
+   **Both forms now carry a `<noscript>`** saying plainly that the form needs
+   JavaScript, with the address and what to put in it (`.cform__noscript` in
+   `app/globals.css`, styled like an error because from the visitor's side that
+   is what it is). The `action` stays for the scripted path. **Do not "restore"
+   the no-JS submit**: there is nothing to restore. If a genuine no-JS path is
+   ever wanted it needs a server that accepts a normal POST, which
+   `output: 'export'` rules out on its own.
 3. **Serialise `application/ld+json` with `jsonLd()` from `lib/utils.ts`, never
    `JSON.stringify`.** `stringify` escapes quotes and backslashes and leaves
    `<` and `/` alone, so a value containing `</script>` closes the element and
@@ -994,16 +1016,43 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   water cost far more than a screen recording — budget 3-6 MB at 720p for real
   footage, not 945 kB.
 
-  **What replacing it involves, in one change:** drop the file into
-  `public/media/`, point the four `FILM_*` constants in
+  **THE PALACE IS NOW SELF-HOSTED, so replacing it is a smaller job than this
+  entry used to describe. Done 1 January 2027.** It is two files in
+  `public/media/` — `arrival-1080.mp4` and `arrival-720.mp4`, plus
+  `arrival-poster.webp` — and `MEDIA_CDN` is gone from
+  `lib/security-policy.ts` entirely, so the site is back to zero third-party
+  origins. Replacing the film no longer touches the CSP at all.
+
+  **What the re-encode bought, measured:** 1080p 7.82 MB → 4.25 MB at SSIM
+  0.977; 720p 5.14 MB → 2.39 MB at SSIM 0.968. Keyframes still land at exactly
+  0.250s, 32 across 7.96s, so it scrubs as before.
+
+  **The saving was CRF, not the keyframe interval, and that is worth knowing
+  before repeating it.** The supplied takes were *all-intra* — every frame a
+  keyframe, 0.042s apart — so `-g 6` looked like free money. It is not:
+  re-encoding at the same CRF gave 5.14 → 4.46 MB, a rounding error. CRF 28 is
+  where the saving is, and the SSIM figures above are why that is safe rather
+  than a guess. **WebM was dropped** with the same change: h264 plays in every
+  browser this site supports, so two sources serve everyone and the source-order
+  bug that the old comment warned about cannot recur.
+
+  **What replacing it involves now:** drop the file into `public/media/`, point
+  `FILM_1080` and `FILM_720` in
   `components/ui/arrival-palace-scroll.tsx` at it, retune `TRAVEL` and
   `GATE_TIME` to the new film's beats (the curve maps scroll to film seconds,
-  and the gate sound fires at 2.8s into the current take), set `HALT` a frame
-  short of the end, and **take `MEDIA_CDN` back out of
-  `lib/security-policy.ts`** — a self-hosted film returns the site to zero
-  third-party origins, which is where it was until December. The sound already
-  came home on 21 December, so by then `MEDIA_CDN` feeds only `media-src` and
-  `img-src` and the film is the last thing holding it there.
+  and the gate sound fires at 2.8s into the current take), and set `HALT` a
+  frame short of the end.
+
+  **`preload` is `"none"` and the fetch is triggered by hand — do not set it
+  back to `"auto"`.** It was `"auto"`, which on regular 4G started the film at
+  **524ms**, ahead of a first contentful paint at 936ms (phone) and 1244ms
+  (desktop): the hero was racing the script, styles and type that actually
+  render the page, and winning. With the trigger it starts at about **1430ms**,
+  behind a paint that now lands at 872ms and 1116ms. Chromium still fetches it
+  for everybody in the end — `preload` is a hint, and a visitor who bounces is
+  not reliably spared the bytes — so the win here is the ordering, not the
+  avoidance. Measure both numbers if this is ever touched; neither is visible
+  in a build.
 
 - **The arrival section's ambience is a masjid, and it is ours.** Replaced on
   21 December 2026, at the founder's request, because the supplied rig was a

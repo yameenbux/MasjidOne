@@ -100,18 +100,45 @@ import {
    understands is the one it loads, so most of them take the smaller file and
    the rest fall through to the one every browser can play. A browser that
    ignores the media condition simply takes the large pair. */
-const FILM_WEBM_LARGE = "https://cdn.21st.dev/assets/mirror/34/3498d12907e4dfba681c054a5aaebc46deed0fa51e9cc58adbfd7d96e86c425d.webm";
-const FILM_MP4_LARGE = "https://cdn.21st.dev/assets/mirror/8a/8a1a09c935d9e62af10e30c8cdfab2025876d518cd21aad9aea55dfc8fa36566.mp4";
-const FILM_WEBM = "https://cdn.21st.dev/assets/mirror/b5/b53eca8efc99193bfbd09e482a9d86aa86b44ddffd5c1be467511364b1a11d9f.webm";
-const FILM_MP4 = "https://cdn.21st.dev/assets/mirror/b6/b6a771ced9b5a916301cafa6cef4ba34f59775ebbc70b42f268158c25a08512a.mp4";
+/* Declared here rather than further down because the film and poster paths
+   below interpolate it, and a const is unreachable until its own line. */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/* SELF-HOSTED SINCE 1 JANUARY 2027. These were four files on cdn.21st.dev --
+   the only third-party origin the site had left, and it was carrying the one
+   asset the whole opening depends on. A CDN we do not control, holding our
+   hero, with nothing in CI that would notice a purge.
+
+   They are now two files in public/media/, re-encoded from the supplied takes
+   with the scrub recipe in CLAUDE.md. What that bought, measured:
+
+     1080p  7.82 MB -> 4.25 MB   SSIM 0.977
+      720p  5.14 MB -> 2.39 MB   SSIM 0.968
+
+   The saving is NOT from the keyframe interval, and anyone repeating this
+   should know that before spending an afternoon on it. The supplied takes were
+   all-intra -- every frame a keyframe, 0.042s apart -- so the obvious theory
+   was that -g 6 would pay for itself. It does not: re-encoding at the same CRF
+   gave 5.14 -> 4.46 MB, a rounding error. This footage is dusk water and
+   foliage, which is exactly the case CLAUDE.md warns costs far more than a
+   screen recording. The saving is CRF 28, and the quality figures above are
+   why that is safe rather than a guess.
+
+   The keyframes still land at exactly 0.250s (32 across 7.96s), so the film
+   scrubs as it did: six frames of decode per seek.
+
+   WEBM IS GONE, and the note below about source order with it. h264 plays in
+   every browser this site supports, so one format serves all of them and the
+   ordering bug that note describes cannot recur. */
+const FILM_1080 = `${BASE}/media/arrival-1080.mp4`;
+const FILM_720 = `${BASE}/media/arrival-720.mp4`;
 const WIDE = "(min-width: 1000px)";
-const POSTER = "https://cdn.21st.dev/assets/mirror/d8/d8ed81c5636e431eb2c1417528f68ce48ee2688c45ece4b52814a6892a213060.webp";
+const POSTER = `${BASE}/media/arrival-poster.webp`;
 /* H.264 first: every phone decodes it in hardware, which is what makes a
    seek land quickly. A browser without it falls through to the WebM. */
 const H264_LARGE = 'video/mp4; codecs="avc1.640032"';
 const H264 = 'video/mp4; codecs="avc1.64001f"';
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const DEMO = `${BASE}/request-a-demo/`;
 const img = (file: string) => `${BASE}/devices/${file}`;
 
@@ -330,10 +357,11 @@ const driveOn = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * (1.6 - 0.6 * t));
    changed, so a track here lines up one-for-one with the palace track it
    replaced and the ceilings in TIP are the supplied ones.
 
-   SELF-HOSTED, AND THAT IS WHY connect-src NO LONGER NAMES THE CDN. These
-   files live in public/audio/, so nothing is fetched cross-origin to play
-   them -- see lib/security-policy.ts, where MEDIA_CDN now feeds only
-   media-src and img-src for the film and its poster.
+   SELF-HOSTED, AND THAT IS WHY connect-src NO LONGER NAMES A CDN. These files
+   live in public/audio/, so nothing is fetched cross-origin to play them. The
+   film and poster followed them home on 1 January 2027, which retired the
+   third-party origin altogether -- lib/security-policy.ts no longer has a
+   MEDIA_CDN constant to name in any directive.
 
    EACH FILE WAS LOUDNESS-MATCHED to the palace track it replaces (-21 to
    -27 LUFS), because TIP and KLANG were tuned against those levels. Replacing
@@ -1801,6 +1829,67 @@ export function ArrivalPalaceScroll() {
     };
   }, [calm]);
 
+  /* FETCH THE FILM WHEN SOMEBODY LOOKS LIKE THEY WANT IT, not on load.
+     With preload="none" the element holds its poster and downloads nothing, so
+     something has to ask. The first scroll, pointer or key is the honest
+     signal -- the film exists to be scrubbed, and none of that happens until a
+     visitor moves. An idle callback backstops the visitor who simply reads,
+     so they are not left on a still if they scroll a minute later.
+
+     THE BACKSTOP WAITS FOR LOAD PLUS A BEAT, and the delay is the point. A
+     bare requestIdleCallback fires the moment the main thread settles, which
+     on a quick connection is a few hundred milliseconds after first paint --
+     measured, it pulled the film before any interaction at all, which is most
+     of the saving given away. Waiting for the window load event and then
+     1200ms means the film never competes with the script, styles and type
+     that actually render the page, and a visitor who reads the first screen
+     and leaves pays nothing for it.
+
+     Reduced motion deliberately gets no trigger at all: that preference
+     already meant preload="none" before this change, and fetching megabytes
+     for an animation the visitor asked not to see is the wrong way round. */
+  useEffect(() => {
+    if (calm) return;
+    const v = film.current;
+    if (!v) return;
+
+    let done = false;
+    const pull = () => {
+      if (done) return;
+      done = true;
+      off();
+      /* Harmless if the browser has already begun on its own. */
+      try { v.load(); } catch { /* nothing to recover from */ }
+    };
+
+    const EVENTS = ["scroll", "pointerdown", "keydown", "wheel", "touchstart"] as const;
+    const off = () => {
+      for (const e of EVENTS) window.removeEventListener(e, pull);
+      window.removeEventListener("load", arm);
+      if (delay !== undefined) window.clearTimeout(delay);
+      if (idle !== undefined) (window.cancelIdleCallback ?? window.clearTimeout)(idle);
+    };
+    for (const e of EVENTS) window.addEventListener(e, pull, { passive: true, once: true });
+
+    /* Hold the backstop until the page has finished loading and then settled.
+       Nested deliberately: the outer timer starts only once load has fired, so
+       on a slow connection the wait is from the end of loading rather than
+       from navigation. */
+    let idle: number | undefined;
+    let delay: number | undefined;
+    const arm = () => {
+      delay = window.setTimeout(() => {
+        const schedule =
+          window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 0));
+        idle = schedule(() => pull());
+      }, 1200);
+    };
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+
+    return off;
+  }, [calm]);
+
   return (
     <section className="arrival-palace-scroll">
       <style>{STILE}</style>
@@ -1811,27 +1900,24 @@ export function ArrivalPalaceScroll() {
             ref={film}
             className="aps-film"
             poster={POSTER}
-            preload={calm ? "none" : "auto"}
+            /* PRELOAD IS "none" FOR EVERYONE, AND THE LOAD IS TRIGGERED
+               BELOW. It was "auto", so every visitor downloaded the whole film
+               before the page settled -- 2.39 MB on a phone and 4.25 MB on a
+               desktop, ahead of the 1.17 MB of script, styles and type that
+               actually render the page, and paid in full by anyone who read
+               the first screen and left. The scrub driver already guards on
+               readyState, so until the file arrives the poster simply holds. */
+            preload="none"
             muted
             playsInline
             disablePictureInPicture
             aria-label="A slow camera move across a forecourt, through a stone gate and along a long water pool towards a lit facade at dusk"
           >
-            {/* WEBM BEFORE MP4, AND THE ORDER IS THE WHOLE POINT. A browser
-                takes the first source whose type and media it can play, so
-                with mp4 listed first every browser that supports both — which
-                is Chrome, Edge and Firefox, so nearly everyone — took the
-                larger file and the smaller one was never served to anybody.
-                Measured from the CDN: 9.79 MB against 7.82 MB wide, and
-                5.79 MB against 5.14 MB narrow. Reordering costs nothing, is
-                invisible, and hands most visitors a fifth less to download.
-                Safari, which plays no webm here, falls through to the mp4
-                exactly as before. Keep webm first if these are ever
-                replaced. */}
-            <source src={FILM_WEBM_LARGE} type="video/webm" media={WIDE} />
-            <source src={FILM_MP4_LARGE} type={H264_LARGE} media={WIDE} />
-            <source src={FILM_WEBM} type="video/webm" />
-            <source src={FILM_MP4} type={H264} />
+            {/* Two sources, both h264. The wide one is only taken above 1000px;
+                everything else gets the 720p, which is already twice the CSS
+                pixels of the widest phone. */}
+            <source src={FILM_1080} type={H264_LARGE} media={WIDE} />
+            <source src={FILM_720} type={H264} />
           </video>
 
           <div className="aps-veil" aria-hidden />

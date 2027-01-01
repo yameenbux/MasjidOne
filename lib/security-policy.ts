@@ -92,18 +92,23 @@ const MASJID_ORIGINS = origins(
 const FONTS_CSS = "https://fonts.googleapis.com";
 const FONTS_FILES = "https://fonts.gstatic.com";
 
-/* The mirror the arrival section's film and its poster are served from. It
-   feeds media-src (the film is a <video>) and img-src (the poster is an
-   <img>). Name it in neither and the section fails silently -- a blocked
-   media load throws nothing at build time.
+/* THERE IS NO THIRD-PARTY MEDIA ORIGIN ANY MORE, as of 1 January 2027, and
+   the site is back to where it was before December: nothing loads from anywhere
+   but here and Google Fonts.
 
-   IT NO LONGER FEEDS connect-src, as of 21 December 2026. The section's
-   ambience used to be fetched from here with fetch() and decoded into
-   buffers, which is the only reason connect-src ever named it. The sound is
-   now eight files in public/audio/, so the fetches are same-origin. If a
-   future change pulls any of them back off this origin, connect-src has to
-   name it again. See components/ui/arrival-palace-scroll.tsx. */
-const MEDIA_CDN = "https://cdn.21st.dev";
+   What stood here was MEDIA_CDN, https://cdn.21st.dev, the mirror the arrival
+   section's film and poster came from. It fed media-src and img-src; it had
+   already left connect-src on 21 December when the ambience came home to
+   public/audio/. The film and poster are now in public/media/ too, re-encoded
+   and smaller, so the last thing holding that origin open is gone and the
+   whole constant with it.
+
+   Do not add it back to serve an asset. If the opening film is ever replaced
+   again, the replacement goes in public/media/ -- CLAUDE.md carries the
+   encoding recipe and the measured figures. An origin in this file is a
+   standing permission, and the reason to avoid one is not purity: it was
+   holding the single asset the whole opening depends on, on infrastructure we
+   have no contract with and no way to monitor. */
 
 const DIRECTIVES: Record<string, string[]> = {
   "default-src": ["'self'"],
@@ -121,7 +126,7 @@ const DIRECTIVES: Record<string, string[]> = {
   /* data: for the inline SVG previews and the TOTP enrolment QR code, which
      supabase-js returns as a data URI. The platform origin serves the `brand`
      bucket's images to the support console. */
-  "img-src": ["'self'", "data:", "blob:", MEDIA_CDN, ...API_ORIGINS],
+  "img-src": ["'self'", "data:", "blob:", ...API_ORIGINS],
 
   "connect-src": ["'self'", ...API_ORIGINS, ...FORM_ORIGINS],
 
@@ -129,7 +134,7 @@ const DIRECTIVES: Record<string, string[]> = {
      with no masjid configured, which correctly forbids framing anything. */
   "frame-src": ["'self'", ...MASJID_ORIGINS],
 
-  "media-src": ["'self'", MEDIA_CDN],
+  "media-src": ["'self'"],
   "worker-src": ["'self'", "blob:"],
   "manifest-src": ["'self'"],
 

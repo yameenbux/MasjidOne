@@ -170,6 +170,32 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
       onSubmit={onSubmit}
       noValidate={false}
     >
+      {/* WITHOUT JAVASCRIPT THIS FORM CANNOT SEND, AND IT NOW SAYS SO.
+
+          It used to be left to the action and method above, on the stated
+          reasoning that a real `action` plus `method="POST"` means the form
+          "works with JavaScript disabled". That is not true and has not been
+          for years: Chrome removed support for submitting a form to a
+          `mailto:` action, and the browsers that still do it handle the body
+          inconsistently. What actually happened with scripting off was the
+          worst of the options -- the button appeared to work, the mail client
+          opened with a subject and nothing else, and every answer the visitor
+          had typed was silently dropped. A committee would have had no way to
+          know their enquiry never left.
+
+          So the honest thing is to say it up front, with the address and what
+          to put in it. The action stays: it is what the scripted path hands to
+          the mail client, and it is why `form-action` in lib/security-policy.ts
+          names `mailto:` and the Worker origin. Do not narrow that to 'self'. */}
+      <noscript>
+        <p className="cform__noscript">
+          This form needs JavaScript to send. With it switched off, please
+          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> instead
+          and tell us the masjid&rsquo;s name and town, your own name and role,
+          and roughly how many pupils the madrasah has. We reply within one
+          working day.
+        </p>
+      </noscript>
       {/* Named _gotcha because that is the convention most form endpoints already
           recognise and drop server-side. Hidden from sight and from assistive
           technology, so only a bot ever fills it. */}
