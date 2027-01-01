@@ -495,10 +495,35 @@ export { Trust };
 export { Footer as SiteFooter } from "@/components/ui/large-name-footer";
 
 /**
- * The statement break. One line, nothing else, air around it.
+ * The statement break, and from 1 January 2027 the page's thesis.
  *
  * It exists to break a rhythm: ten sections opened identically, so the
  * page read as a list. This is punctuation between the dense ones.
+ *
+ * IT NOW CARRIES THE MISSION TOO, because the page did not have one
+ * anywhere. Every section said what the software does and none said what
+ * it is for — a committee could read all 25,000 pixels and not learn what
+ * this is trying to achieve or where it goes. That is a strange hole in a
+ * page whose whole job is to make somebody trust a small company with
+ * their children's records.
+ *
+ * It sits here rather than in a section of its own for two reasons. The
+ * page is already long, and this is the point in the argument where it
+ * belongs: the proof has just been shown, the differentiator is stated in
+ * the line above, and the reader is deciding. One coherent moment beats
+ * two thin ones.
+ *
+ * WHAT IT DELIBERATELY IS NOT is a mission statement in the usual sense.
+ * "Empowering every mosque to thrive in the digital age" is the register
+ * this page would be weakest in, and a mosque committee reads that as a
+ * company with nothing concrete to say. The three clauses are each a real
+ * position this product holds and a competitor would struggle to copy:
+ * owned rather than rented, durable rather than volunteer-dependent, and
+ * designed rather than templated. The last is the model the founder
+ * confirmed on 6 October 2026 and declined to reopen.
+ *
+ * The line above it stays dominant and stays exactly as it is — content
+ * rule 2 allows that one claim and no wider one.
  *
  * THE LINE IS THE ONE CLAIM CONTENT RULE 2 ALLOWS. "Nobody does the
  * whole mosque" is false and named as false in CLAUDE.md; several
@@ -510,6 +535,13 @@ export function Statement() {
     <section className="statement wrap">
       <p className="rv rv--words">
         <Words text="Nobody else joins the madrasah to the *congregation.*" />
+      </p>
+      <p className="statement__mission rv" style={{ "--i": "1" } as React.CSSProperties}>
+        <span className="statement__mission-k">What we are building toward</span>
+        Every masjid running on one system it owns — not rented from five
+        companies, not rebuilt each time a volunteer moves away, and not the
+        same template as the mosque down the road. One record of the family,
+        and a masjid that still looks like itself.
       </p>
       {/* The page had a call to action at 14% and 20% and then nothing until
           99%. Everything that does the persuading — the comparison table, the

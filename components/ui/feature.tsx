@@ -270,10 +270,18 @@ export function FeaturesSection() {
           whileTap={{ scale: 0.96 }}
           transition={{ duration: 0.2, delay: i * 0.1 }}
         >
-          <div className="flex-1">
+          {/* FIXED HEIGHT, NOT flex-1. As `flex-1` the visual grew to fill
+              whatever the body text left over, so a card with a longer
+              paragraph got a shorter visual and its title rode higher —
+              across the six, the titles landed over a 101px spread and the
+              row read as misaligned rather than composed. Title position was
+              a side effect of copy length, which is exactly backwards. A
+              constant visual band puts every title on the same baseline and
+              lets the text below it run to whatever length it needs. */}
+          <div className="h-28 flex items-center justify-center">
             <card.Visual />
           </div>
-          <div className="mt-4">
+          <div className="mt-4 flex-1">
             <h3 className="font-serif text-xl text-foreground flex items-baseline gap-2 flex-wrap">
               {card.title}
               {/* Same as the diagram above: only "In development" is shown.

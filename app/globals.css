@@ -4297,3 +4297,10 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   color:var(--ink-2)}
 .cform__signmail{font-size:var(--t-small);color:var(--brass);
   text-underline-offset:.25em;margin-top:.2rem}
+
+/* The mission, under the statement line. Subordinate to it on purpose:
+   the line is the claim, this is what the claim is for. */
+.statement__mission{max-width:var(--measure);margin:var(--s4) auto 0;
+  text-align:center;font-size:var(--t-small);line-height:1.8;color:var(--ink-2)}
+.statement__mission-k{display:block;font-size:var(--t-label);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:var(--s2)}
