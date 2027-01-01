@@ -8,6 +8,8 @@ import {
   BASE_PATH,
   CONTACT_EMAIL,
   CONTACT_PHONE,
+  FOUNDER_NAME,
+  FOUNDER_EMAIL,
   CONTACT_PHONE_HREF,
   CONTACT_READY,
   CONTACT_MAILTO,
@@ -56,13 +58,13 @@ export function Hero() {
 <section className="sect hero wrap">
   <div className="hero__grid">
     <div className="hero__copy">
-      <p className="eyebrow rv">Bolton, England</p>
+      <p className="eyebrow rv">Greater Manchester</p>
       <h1 className="rv" style={{ "--i": "1" } as React.CSSProperties}>The madrasah and the congregation, <em>on one system</em>.</h1>
       <p className="hero__sub rv" style={{ "--i": "2" } as React.CSSProperties}>
         Prayer times, the congregation app, your website, the hall screens and
         donations are live today. The madrasah — registers, fees, Hifz and
         parent access — is built on the same record of the same family, and
-        already holds a Bolton masjid&rsquo;s full roll.
+        already holds a masjid&rsquo;s full roll.
       </p>
     </div>
 
@@ -105,7 +107,7 @@ export function Hero() {
         <a className="btn btn--ghost" href="#what"><span className="btn__t">See what it runs</span></a>
       </div>
       <p className="hero__note rv" style={{ "--i": "2" } as React.CSSProperties}>
-        Both sides are in a Bolton masjid now — the congregation, the madrasah
+        Both sides are in a masjid now — the congregation, the madrasah
         portal, and the half a parent sees.
       </p>
     </div>
@@ -360,7 +362,7 @@ export function Previews() {
       <img className="shot-img" src={`${BASE}/devices/admin-register.webp`} width={1320} height={840} loading="lazy" decoding="async"
         alt="Interface preview of a madrasah evening register: a week of attendance marks per pupil, who is absent, and whether the register has been submitted. Pupil names are placeholders and no real child's record appears." />
       <figcaption>
-        Built, and holding a Bolton masjid&rsquo;s full roll. Interface preview — pupil
+        Built, and holding a masjid&rsquo;s full roll. Interface preview — pupil
         names are placeholders and no real child&rsquo;s record appears here.
       </figcaption>
     </figure>
@@ -433,8 +435,48 @@ export function Contact() {
           </>
         ) : null}
         <dt>Based in</dt>
-        <dd>Bolton, and we will come to you.</dd>
+        <dd>Greater Manchester, and we will come to you.</dd>
       </dl>
+
+      {/* THE FOUNDER, NAMED ON THE PUBLIC SITE FROM 1 JANUARY 2027.
+          A committee is being asked to hand five hundred children's records
+          to a company it cannot place, and every word on the page before
+          this was an institutional "we". This is the one place that says a
+          person. It sits here rather than in the data section because the
+          trust question and the decision to make contact happen in the same
+          breath, and because this panel is where somebody has already
+          decided to get in touch.
+
+          First person throughout, and signed. A third-person "MasjidOne was
+          built by..." beside a first-person "my own masjid" reads as a
+          company pretending to be a person, which is worse than either.
+
+          "rather than to an account manager" is doing careful work: it is
+          true, it is an advantage over a larger vendor, and it says so
+          without volunteering "there is only one of me" to a committee
+          already wondering who answers the phone in three years.
+
+          TAIYABAH IS NAMED HERE, which makes three places rather than the
+          two content rule 5 allowed — the FAQ and the clients list. This
+          one is the founder naming his own masjid in his own words, on his
+          instruction. Rule 5 is updated to match; do not treat this as
+          licence to name a customer anywhere else. */}
+      <h3 className="cform__asidehead">Who you will be speaking to</h3>
+      <p className="cform__founder">
+        MasjidOne started as a personal project for my own masjid, Taiyabah.
+        It turned into an ecosystem that brings everything in house — the
+        website, the app, the hall screens and the madrasah, all on one
+        record. You will be speaking to me rather than to an account manager.
+      </p>
+      <p className="cform__sign">
+        <span className="cform__signer">{FOUNDER_NAME}</span>
+        <span className="cform__role">
+          Builds and runs MasjidOne · Greater Manchester
+        </span>
+        <a className="cform__signmail" href={`mailto:${FOUNDER_EMAIL}`}>
+          {FOUNDER_EMAIL}
+        </a>
+      </p>
 
       <h3 className="cform__asidehead">What happens next</h3>
       <ol className="cform__steps">

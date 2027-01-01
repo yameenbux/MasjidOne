@@ -26,7 +26,7 @@ are there. **Fill the other two before the signature goes on a message**, and
 note that `app/terms/page.tsx` has the same gap on the website, which those
 regulations also cover.
 
-`Yameen Bux` was inferred from a GitHub handle and has never been confirmed.
+`Yaameen Bux` was inferred from a GitHub handle and has never been confirmed.
 
 ## Installing it
 

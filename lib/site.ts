@@ -62,11 +62,37 @@ export const PRIVACY_EMAIL = "privacy@masjidone.co.uk";
  * write, so this is not decoration — for a good half of them it is the only
  * channel they will use. Empty string hides the line entirely rather than
  * printing a placeholder a committee might actually dial.
+ *
+ * EMPTIED ON 1 JANUARY 2027, at the founder's instruction, and the reasoning
+ * above is the argument against doing it — kept rather than deleted so that
+ * anyone restoring the number knows what it buys and what it costs. The
+ * number was a personal mobile on a public page, which is a different thing
+ * from a business line: it cannot be handed over, it cannot be switched off
+ * out of hours, and it is scraped within days of going up. The founder line
+ * in the contact panel now carries a direct address instead, so the personal
+ * route still exists — it is written rather than dialled.
+ *
+ * If it ever goes back, put a business number here, not this one.
  */
-export const CONTACT_PHONE = "+44 7466 487591";
+export const CONTACT_PHONE = "";
 
 /** `+441234 567890` -> `+441234567890`, which is what a tel: href needs. */
 export const CONTACT_PHONE_HREF = CONTACT_PHONE.replace(/[^+\d]/g, "");
+
+/**
+ * The founder, named on the public site from 1 January 2027.
+ *
+ * SPELLING: two a's. "Yameen Bux" was inferred from a GitHub handle and
+ * carried in `assets/email-signature/` unconfirmed for ten days; it was
+ * wrong. Confirmed by him on 1 January 2027. Anything generated from that
+ * folder before today has the wrong name in it.
+ *
+ * FOUNDER_EMAIL is his direct address, and it is deliberately not the same
+ * as CONTACT_EMAIL: one reaches the business, this reaches the person, and
+ * the distinction is the whole point of naming him at all.
+ */
+export const FOUNDER_NAME = "Yaameen Bux";
+export const FOUNDER_EMAIL = "yameen@masjidone.co.uk";
 
 /** True once CONTACT_EMAIL is a real address rather than the placeholder. */
 export const CONTACT_READY = !CONTACT_EMAIL.endsWith("@masjidone.example");

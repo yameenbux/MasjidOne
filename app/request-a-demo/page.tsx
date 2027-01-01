@@ -5,6 +5,8 @@ import {
   BASE_PATH,
   CONTACT_EMAIL,
   CONTACT_PHONE,
+  FOUNDER_NAME,
+  FOUNDER_EMAIL,
   CONTACT_PHONE_HREF,
   CONTACT_READY,
   CONTACT_MAILTO,
@@ -66,8 +68,29 @@ export default function RequestADemo() {
                   </>
                 ) : null}
                 <dt>Based in</dt>
-                <dd>Bolton, and we will come to you.</dd>
+                <dd>Greater Manchester, and we will come to you.</dd>
               </dl>
+
+              {/* The same founder note as the home page's contact panel. This
+                  route ships too, and a committee arriving straight here from
+                  a link would otherwise meet no person at all. */}
+              <h2 className="cform__asidehead">Who you will be speaking to</h2>
+              <p className="cform__founder">
+                MasjidOne started as a personal project for my own masjid,
+                Taiyabah. It turned into an ecosystem that brings everything in
+                house — the website, the app, the hall screens and the
+                madrasah, all on one record. You will be speaking to me rather
+                than to an account manager.
+              </p>
+              <p className="cform__sign">
+                <span className="cform__signer">{FOUNDER_NAME}</span>
+                <span className="cform__role">
+                  Builds and runs MasjidOne · Greater Manchester
+                </span>
+                <a className="cform__signmail" href={`mailto:${FOUNDER_EMAIL}`}>
+                  {FOUNDER_EMAIL}
+                </a>
+              </p>
 
               <h2 className="cform__asidehead">What happens next</h2>
               <ol className="cform__steps">

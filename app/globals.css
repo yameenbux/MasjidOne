@@ -4286,3 +4286,14 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 .eco__see{margin:var(--s3) auto 0;max-width:var(--measure);text-align:center;
   font-size:var(--t-small);color:var(--ink-2);line-height:1.6}
 .eco__see a{color:var(--brass);text-underline-offset:.25em}
+
+/* The founder's note in the contact panel. */
+.cform__founder{font-size:var(--t-small);line-height:1.7;color:var(--ink-2);
+  margin:0 0 var(--s2)}
+.cform__sign{display:flex;flex-direction:column;gap:.15rem;margin:0 0 var(--s4);
+  padding-top:var(--s2);border-top:var(--hair) solid var(--rule)}
+.cform__signer{font-family:var(--font-serif),Georgia,serif;font-size:1.1rem;color:var(--ink)}
+.cform__role{font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2)}
+.cform__signmail{font-size:var(--t-small);color:var(--brass);
+  text-underline-offset:.25em;margin-top:.2rem}

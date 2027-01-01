@@ -42,10 +42,16 @@ export function StructuredData() {
       url: `${SITE_ORIGIN}/`,
       logo: `${SITE_ORIGIN}/icon-512.png`,
       description:
-        "MasjidOne runs a UK mosque's madrasah and its congregation on one system. Made in Bolton.",
+        "MasjidOne runs a UK mosque's madrasah and its congregation on one system. Made in Greater Manchester.",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Bolton",
+        /* The region rather than the town, from 1 January 2027, to match the
+           rendered copy — the site no longer names the town it is run from.
+           This is the field Google uses to place a local business, so the
+           trade-off is real: "mosque software Bolton" loses its strongest
+           structured signal. Reversible in one line if that matters more
+           than the privacy. */
+        addressRegion: "Greater Manchester",
         addressCountry: "GB",
       },
       areaServed: { "@type": "Country", name: "United Kingdom" },

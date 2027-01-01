@@ -115,7 +115,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const DEMO = `${BASE}/request-a-demo/`;
 const img = (file: string) => `${BASE}/devices/${file}`;
 
-const NAV = { brand: "MasjidOne", number: "/ 01", place: "Bolton, England" };
+const NAV = { brand: "MasjidOne", number: "/ 01", place: "Greater Manchester" };
 
 /* The product thesis, a line at a time. Content rule 2: never claim that no
    competitor does the whole mosque, because several do the congregation side.
@@ -131,7 +131,7 @@ const STATEMENT = ["One record", "of the same", "family."];
    is a commercial decision for the founder, and it would have to change
    components/structured-data.tsx in the same commit. */
 const FACTS = [
-  { title: "Built in", value: "Bolton · England", Icon: MapPin },
+  { title: "Built in", value: "Greater Manchester", Icon: MapPin },
   { title: "Setting up", value: "One weekend", Icon: CalendarRange },
   { title: "Delivered", value: "Five products", Icon: Building2 },
 ] as const;
@@ -143,7 +143,7 @@ const FACTS = [
 const HOUSE = {
   kicker: "The platform",
   title: { before: "Built around one record of the same ", italic: "family." },
-  text: "MasjidOne is made in Bolton. Prayer times, the congregation app, the managed website, the hall screens and giving run every day in a mosque in Bolton. The madrasah portal — registers, fees, Hifz and parent access — is built on that same record, and already holds a full roll.",
+  text: "MasjidOne is made in Greater Manchester. Prayer times, the congregation app, the managed website, the hall screens and giving run every day in a masjid here. The madrasah portal — registers, fees, Hifz and parent access — is built on that same record, and already holds a full roll.",
 };
 
 const STAY = {

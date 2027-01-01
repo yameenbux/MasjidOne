@@ -547,6 +547,28 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    the same mistake as the committed invoice under "Things not to do",
    wearing the clothes of a code comment.
 
+   **A THIRD PLACE NAMES TAIYABAH FROM 1 JANUARY 2027: the founder's note in
+   the contact panel**, on both the home page and `/request-a-demo/`. It is
+   the founder naming his own masjid in his own words — "MasjidOne started as
+   a personal project for my own masjid, Taiyabah" — which is a different act
+   from using a customer's name as advertising, and it is the sentence that
+   makes the whole note credible. It is not licence to name a customer
+   anywhere else.
+
+   **THE SITE NO LONGER SAYS WHICH TOWN WE ARE IN (1 January 2027, founder's
+   instruction).** Everywhere the site described *itself* as Bolton now says
+   Greater Manchester: the arrival section's place line and "Built in" fact,
+   "MasjidOne is made in...", the contact panel's "and we will come to you",
+   and `components/structured-data.tsx`, where `addressLocality: "Bolton"`
+   became `addressRegion: "Greater Manchester"`. **That last one has a cost
+   worth knowing before anybody reverses it:** it is the field Google uses to
+   place a local business, so "mosque software Bolton" loses its strongest
+   structured signal. One line to change back.
+   What did *not* change is the masajid's own town, in `lib/clients.ts` and
+   the FAQ — that is theirs, not ours, and their captures and their live
+   sites say Bolton anyway. Rule 5's fallback phrase for an unnamed customer
+   is still "a mosque in Bolton".
+
    **Why one and not all ten.** A customer's name repeated down a page is
    advertising with their name, which is the thing this rule objects to. One
    mention, in the answer where a committee is actually testing whether the
@@ -757,8 +779,17 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   page changes. Seven aliases forward to `info@`: accounts, billing, contacts,
   enquiries, forms, hello, privacy. **`forms@` is the one that is load-bearing**
   — the Worker sends from it, and without the forward its bounces would vanish.
-  **`CONTACT_PHONE` was filled on 6 October 2026** and the telephone line now
-  renders; the line that stood here saying it was empty was stale within a day.
+  **`CONTACT_PHONE` WAS EMPTIED AGAIN ON 1 JANUARY 2027, at the founder's
+  instruction, and the telephone line no longer renders anywhere.** It was a
+  personal mobile on a public page: it cannot be handed to anyone else, it
+  cannot be switched off out of hours, and it is scraped within days. The
+  direct route it provided still exists in the founder's note, as
+  `FOUNDER_EMAIL` — written rather than dialled. The paragraph below is the
+  argument that put the number there in the first place, kept so that anyone
+  restoring it knows what it buys; if it goes back, it should be a business
+  number, not that one.
+  **Superseded:** `CONTACT_PHONE` was filled on 6 October 2026 and the line
+  rendered until 1 January 2027; the line that stood here saying it was empty was stale within a day.
   It is a mobile, and it is the founder's, so it rings wherever he is — a good
   half of mosque committees will ring rather than write, which was the reason
   for filling it. `CONTACT_PHONE_HREF` is derived by stripping everything but
@@ -1161,6 +1192,14 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   three products for new mail, 600px without them for replies — and its README
   has the install steps per client and the Outlook constraints. Added
   22 December 2026.
+
+  **THE NAME WAS WRONG AND IS NOW CONFIRMED: `Yaameen Bux`, two a's.**
+  Confirmed by him on 1 January 2027. The files carried `Yameen Bux`, inferred
+  from a GitHub handle, for ten days — both signature variants and the README
+  are corrected. **Anything generated from that folder before today has the
+  wrong name in it**, including any signature already pasted into a mail
+  client. The name is also now on the public site, in `FOUNDER_NAME` in
+  `lib/site.ts`, which is the one place to change it.
 
   **Two placeholders are in both files on purpose.** `[COMPANY NUMBER]` and
   `[REGISTERED OFFICE ADDRESS]`. The Companies (Trading Disclosures)
