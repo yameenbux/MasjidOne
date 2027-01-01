@@ -89,17 +89,21 @@ export const CLIENTS: MasjidClient[] = [
     // committee can check this would be the thing content rule 6 exists
     // to stop, and it would be checkable as false in one click.
     //
-    // No app capture: a React Native build cannot be rendered here, and
-    // a mockup presented as a screenshot is what content rule 8 forbids.
-    // Two real surfaces beat three with one invented.
+    // The app capture is the REAL app, not a mockup: their Expo project
+    // has a `web` target, so `expo export --platform web` builds the
+    // actual React Native source and a browser renders it. The screen
+    // here is that build at 402x874, deviceScaleFactor 3. It shows the
+    // same times as their hall screen above, off the same timetable,
+    // which is the section's own claim holding for this masjid.
     live: true,
     mark: "/clients/salaam-mark.webp",
     surfaces: {
       hall: "/clients/salaam-hall-screen.webp",
       web: "/clients/salaam-website.webp",
+      app: "/clients/salaam-app.webp",
     },
     note:
-      "Captured from the finished build on 1 January 2027, before launch \u2014 the hall screen at 1920\u00d71080. Their website moves to their own domain, and the app reaches both stores, shortly.",
+      "Captured from the finished build on 1 January 2027, before launch \u2014 the hall screen at 1920\u00d71080, the app built from its own source and rendered at iPhone resolution. All three show the same times, off one timetable. Their website moves to their own domain, and the app reaches both stores, shortly.",
     what: [
       { dt: "What they have", dd: "A website, a congregation app and hall screens, all reading one timetable, with the madrasah portal behind them." },
       { dt: "What we built", dd: "The design, the front end and the back end \u2014 navy and gold, nothing like the masjid above, because it was drawn for this masjid and not skinned from it." },
