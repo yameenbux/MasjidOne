@@ -2,6 +2,8 @@ import { SectionNav } from "@/components/ui/m-variable-font-hover-1";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { SpinningBorderLink } from "@/components/ui/spinning-border-button";
 import * as React from "react";
+import { Words } from "@/components/ui/words";
+import { FAQ as Trust } from "@/components/ui/faq-section";
 import {
   BASE_PATH,
   CONTACT_EMAIL,
@@ -166,14 +168,39 @@ export function Walkthrough() {
 
 export function Join() {
   return (
-<section className="sect join wrap" id="join">
+<section className="sect sect--mid join wrap" id="join">
   <p className="eyebrow eyebrow--brass rv">The join</p>
-  <h2 className="rv measure" style={{ "--i": "1" } as React.CSSProperties}>Every mosque already runs two systems that have never met.</h2>
+  <div className="drawrule rv" />
+  <h2 className="rv rv--words measure" style={{ "--i": "1" } as React.CSSProperties}><Words text="Every mosque already runs two systems that have never *met.*" /></h2>
   <p className="rv measure" style={{ "--i": "2" } as React.CSSProperties}>
     One keeps the children: registers, fees, progress. The other keeps the
     congregation: times, notices, giving. Both work. Neither knows the other
     exists, so the same family is entered twice, chased twice and counted twice.
   </p>
+
+  {/* The same claim the table makes, made first in motion: two systems
+      lean apart, swing toward each other, and a single record rises
+      between them. Decorative only in the sense that the table below is
+      the evidence — this is the argument, which is why it leads. */}
+  <div className="join3d rv" style={{ "--i": "2" } as React.CSSProperties} aria-hidden="true">
+    <div className="col colA">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M4 19h16M9 8h6M9 12h6" /></svg>
+      <h3>The madrasah</h3>
+      <p>Registers, fees, Hifz and sabaq progress. Keeps the children&rsquo;s record. Never sees the masjid.</p>
+    </div>
+    <div className="col colB">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 9v12h18V9zM9 21v-6h6v6" /></svg>
+      <h3>The congregation</h3>
+      <p>Prayer times, notices, giving, hall bookings. Keeps the masjid. Never sees the children.</p>
+    </div>
+    <span className="thread threadA" />
+    <span className="thread threadB" />
+    <div className="record">
+      <p className="mt">One record</p>
+      <div className="nm">The same family</div>
+      <div className="rw"><span>Reachable from both sides</span><span>&#10003;</span></div>
+    </div>
+  </div>
 
   {/* The argument is the shape of the table, not an adjective in it. The
       congregation column genuinely ticks the congregation rows — claiming
@@ -203,15 +230,21 @@ export function Join() {
       <cite>The product thesis, in one line</cite>
     </blockquote>
   </div>
+
+  {/* Folded in on 1 January 2027. "Two systems that have never met" and
+      "the masjid is the integration" are one argument told twice, and
+      as separate sections they read as two. */}
+  <Stack />
 </section>
   );
 }
 
 export function Stack() {
   return (
-<section className="sect wrap" id="stack">
+<div className="sect-sub sect--mid" id="stack">
   <p className="eyebrow eyebrow--brass rv">What you run instead</p>
-  <h2 className="rv measure" style={{ "--i": "1" } as React.CSSProperties}>Right now the masjid is the integration.</h2>
+  <div className="drawrule rv" />
+  <h2 className="rv rv--words measure" style={{ "--i": "1" } as React.CSSProperties}><Words text="Right now the masjid is the *integration.*" /></h2>
   <p className="rv measure" style={{ "--i": "2" } as React.CSSProperties}>
     Not one of these is the wrong tool. The problem is that a volunteer is
     holding them together by hand, and the joins are where families get lost.
@@ -219,31 +252,64 @@ export function Stack() {
   <div className="rv" style={{ "--i": "3" } as React.CSSProperties}>
     <MasjidOneStack />
   </div>
-</section>
+</div>
   );
 }
 
 export function Setup() {
   return (
-<section className="sect wrap" id="setup">
+<section className="sect sect--mid wrap" id="setup">
   <p className="eyebrow eyebrow--brass rv">Setting up</p>
-  <h2 className="rv measure" style={{ "--i": "1" } as React.CSSProperties}>What setting up actually involves.</h2>
+  <div className="drawrule rv" />
+  <h2 className="rv rv--words measure" style={{ "--i": "1" } as React.CSSProperties}><Words text="What setting up actually *involves.*" /></h2>
   <p className="rv measure" style={{ "--i": "2" } as React.CSSProperties}>
     Done once, at the start, by us. It is the part a committee is right to ask
     about, so here it is in full rather than in a footnote.
   </p>
+
+  {/* The arrival section's own device — icon, tracked label, serif value.
+      It appeared once, at the top of the page, and then never again. */}
+  <div className="statrow rv" style={{ "--i": "2" } as React.CSSProperties}>
+    <div>
+      <p className="lab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
+        Setting up
+      </p>
+      <p className="val">One weekend</p>
+    </div>
+    <div>
+      <p className="lab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16" /></svg>
+        Delivered
+      </p>
+      <p className="val">Five products</p>
+    </div>
+    <div>
+      <p className="lab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+        On donations
+      </p>
+      <p className="val">0% commission</p>
+    </div>
+  </div>
   <div className="rv" style={{ "--i": "3" } as React.CSSProperties}>
     <MasjidOneSetup />
   </div>
+
+  {/* Folded in on 1 January 2027: what setting up involves, and what is
+      promised in writing before a masjid is invoiced, are the same
+      question a committee is asking. */}
+  <Trust />
 </section>
   );
 }
 
 export function Modules() {
   return (
-<section className="sect wrap" id="what">
+<section className="sect sect--mid wrap" id="what">
   <p className="eyebrow eyebrow--brass rv">What it runs</p>
-  <h2 className="rv measure" style={{ "--i": "1" } as React.CSSProperties}>Six modules, one record of the family.</h2>
+  <div className="drawrule rv" />
+  <h2 className="rv rv--words measure" style={{ "--i": "1" } as React.CSSProperties}><Words text="Six modules, one record of the *family.*" /></h2>
 
   <div className="rv" style={{ "--i": "2" } as React.CSSProperties}>
     <MasjidOneModulesDiagram />
@@ -382,6 +448,27 @@ export function Contact() {
   );
 }
 
-export { FAQ as Trust } from "@/components/ui/faq-section";
+export { Trust };
 
 export { Footer as SiteFooter } from "@/components/ui/large-name-footer";
+
+/**
+ * The statement break. One line, nothing else, air around it.
+ *
+ * It exists to break a rhythm: ten sections opened identically, so the
+ * page read as a list. This is punctuation between the dense ones.
+ *
+ * THE LINE IS THE ONE CLAIM CONTENT RULE 2 ALLOWS. "Nobody does the
+ * whole mosque" is false and named as false in CLAUDE.md; several
+ * platforms do the congregation side. What nobody else does is join the
+ * madrasah to it, and that is what this says. Do not widen it.
+ */
+export function Statement() {
+  return (
+    <section className="statement wrap">
+      <p className="rv rv--words">
+        <Words text="Nobody else joins the madrasah to the *congregation.*" />
+      </p>
+    </section>
+  );
+}

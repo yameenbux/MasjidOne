@@ -1,5 +1,6 @@
+import * as React from "react";
+import { Words } from "@/components/ui/words";
 import { Check, PhoneCall } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import {
   Accordion,
   AccordionContent,
@@ -63,21 +64,27 @@ const QUESTIONS: readonly { q: string; a: string }[] = [
   },
 ];
 
+/* Brought into the house section system on 1 January 2027. This block
+   arrived as supplied shadcn markup and was the only section on the page
+   built from raw Tailwind utilities rather than `sect wrap`, which is why
+   it read as a third visual language between the arrival section and
+   everything else. The opening is now the same eyebrow, drawn rule and
+   rising heading as its neighbours; the two-column grid inside it is good
+   and is left alone. */
 function FAQ() {
   return (
-    <section id="trust" className="w-full border-t border-border py-20 lg:py-40">
-      <div className="container mx-auto">
+    <div id="trust" className="sect-sub sect--mid">
+      <div>
         <div className="grid lg:grid-cols-2 gap-10">
           <div className="flex gap-10 flex-col">
             <div className="flex gap-4 flex-col">
-              <div>
-                <Badge variant="outline">Your data</Badge>
-              </div>
+              <p className="eyebrow eyebrow--brass rv">Your data</p>
+              <div className="drawrule rv" />
               <div className="flex gap-2 flex-col">
-                <h2 className="text-3xl md:text-5xl tracking-tighter max-w-xl text-left font-regular">
-                  This platform will hold attendance records for your children.
+                <h2 className="rv rv--words measure" style={{ "--i": "1" } as React.CSSProperties}>
+                  <Words text="This platform will hold attendance records for your *children.*" />
                 </h2>
-                <p className="text-lg max-w-xl lg:max-w-lg leading-relaxed tracking-tight text-muted-foreground  text-left">
+                <p className="rv measure" style={{ "--i": "2" } as React.CSSProperties}>
                   That deserves a straight answer before a signature, not a
                   privacy policy nobody reads. Here is what is committed in
                   writing before a masjid is ever invoiced.
@@ -135,7 +142,7 @@ function FAQ() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

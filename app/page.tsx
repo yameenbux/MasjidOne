@@ -1,16 +1,14 @@
 import {
   Walkthrough,
   Join,
-  Stack,
   Modules,
   Setup,
-  Previews,
-  Trust,
+  Statement,
   Contact,
   SiteFooter,
 } from "@/components/site-sections";
 import { SiteBehaviour } from "@/components/site-behaviour";
-import { ClientTaiyabah } from "@/components/client-taiyabah";
+import { Clients } from "@/components/clients";
 /* The opening. Replaced the card-spread hero on 21 December 2026 with the
    scroll-scrubbed arrival section, kept to its supplied design and layout and
    carrying MasjidOne's information. It brings its own bar, so SiteHeader is
@@ -40,12 +38,18 @@ export default function Home() {
         <ArrivalPalaceScroll />
         <Walkthrough />
         <Join />
-        <Stack />
         <Modules />
-        <Previews />
-        <ClientTaiyabah />
+        {/* Previews was dropped on 1 January 2027, not lost: it carried three
+            inline SVG interface previews captioned "not photographs of a
+            running masjid", and the section below it now shows live captures
+            of the same three surfaces at a real masjid. Keeping both asked a
+            visitor to look at a drawing of a thing and then the thing. This
+            is a step toward the open item in CLAUDE.md that wants real
+            screenshots in place of the previews — `Previews` itself is still
+            exported and one import away. */}
+        <Clients />
+        <Statement />
         <Setup />
-        <Trust />
         <Contact />
       </main>
       <SiteFooter />

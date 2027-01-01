@@ -79,6 +79,37 @@ export function SiteBehaviour() {
     document.querySelectorAll<HTMLElement>(".rv").forEach((el) => io.observe(el));
     cleanups.push(() => io.disconnect());
 
+    /* ---- The 3D stage's parallax ----
+       The only thing on this page that reads the pointer or the scroll
+       position continuously, and it is three rectangles on one
+       transform-style:preserve-3d parent, so the whole thing is one
+       composited layer. Everything else below the arrival section
+       animates on the IntersectionObserver above.
+
+       It is skipped entirely under prefers-reduced-motion — the CSS
+       pins .rig at its resting angle there, so leaving this running
+       would fight the stylesheet and win. */
+    const rig = document.querySelector<HTMLElement>(".stage .rig");
+    if (rig && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (window.matchMedia("(pointer:fine)").matches) {
+        const onMove = (ev: PointerEvent) => {
+          const x = ev.clientX / window.innerWidth - 0.5;
+          const y = ev.clientY / window.innerHeight - 0.5;
+          rig.style.transform = `rotateX(${5 - y * 7}deg) rotateY(${-7 + x * 13}deg)`;
+        };
+        window.addEventListener("pointermove", onMove, { passive: true });
+        cleanups.push(() => window.removeEventListener("pointermove", onMove));
+      } else {
+        const onRigScroll = () => {
+          const r = rig.getBoundingClientRect();
+          const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          rig.style.transform = `rotateX(${5 + p * 5}deg) rotateY(${-7 - p * 8}deg)`;
+        };
+        window.addEventListener("scroll", onRigScroll, { passive: true });
+        cleanups.push(() => window.removeEventListener("scroll", onRigScroll));
+      }
+    }
+
     /* ---- The board ---- */
     const board = document.getElementById("board");
     const clock = document.getElementById("clock");

@@ -3975,3 +3975,228 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   display: inline-block; margin-top: .2rem; letter-spacing: .08em;
   word-break: break-all;
 }
+
+/* ============================================================
+   THE CENTRED SECTION GRAMMAR — 1 January 2027
+   ------------------------------------------------------------
+   CLAUDE.md has said since 21 December that the arrival section is
+   centred and "the sections below it follow". They did not: every one
+   was left-aligned, so the page dropped out of the opening's language
+   the moment you scrolled past it. This block is that promise kept.
+
+   It adds NO token. Every value below is an existing var() — the five
+   colours, the --s* spacing scale, --measure, --hair, --t-* type. The
+   one mechanism is the one already here: .rv gains .in from the
+   IntersectionObserver in site-behaviour.tsx, with --i for stagger.
+   Nothing new observes, and nothing new runs on scroll but the rig.
+
+   WITH NO JAVASCRIPT the html element never gains .js, so none of the
+   .js-prefixed rules below apply and every part is simply visible.
+   That is the same contract the rest of this file keeps; test it by
+   disabling JS, not by reading it.
+   ============================================================ */
+
+/* ---- the opening: eyebrow, drawn rule, display line, lede ---- */
+.sect--mid{text-align:center}
+.sect--mid .measure{margin-inline:auto}
+/* the default eyebrow is a flex label with a rule running off to the right.
+   Centred, that rule has to go or it drags the label off axis. */
+.sect--mid .eyebrow{justify-content:center}
+.sect--mid .eyebrow::after{display:none}
+
+/* The gold hairline that draws across. Replaces the eyebrow's trailing
+   rule as the section's opening gesture, because a line that arrives is
+   worth more than a line that is simply there. */
+.drawrule{
+  width:min(26rem,70%);height:var(--hair);margin:0 auto var(--s4);
+  background:linear-gradient(90deg,transparent,var(--brass),transparent);
+}
+.js .drawrule{transform:scaleX(0);transform-origin:50% 50%;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1);
+  transition-delay:calc(var(--i,0) * 70ms)}
+.js .drawrule.in{transform:scaleX(1)}
+
+/* Words rise in sequence. The spans are written into the markup rather
+   than split by script, so the heading is whole in the HTML — a splitter
+   that runs on load would leave the text unstyled for a frame and
+   unreadable to anything that does not execute JS. */
+.js .rv--words .w{display:inline-block;opacity:0;
+  transform:translateY(.45em) rotateX(-38deg);transform-origin:50% 100%;
+  transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1);
+  transition-delay:calc(var(--wi,0) * 55ms)}
+.js .rv--words.in .w{opacity:1;transform:none}
+
+/* ---- the statement break ---- */
+.statement{
+  min-height:70vh;display:grid;place-items:center;text-align:center;
+  padding-block:var(--s6);position:relative;overflow:clip;
+  border-top:var(--hair) solid var(--rule);
+}
+.statement::before{
+  content:"";position:absolute;inset:-20%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(201,164,104,.10),transparent 62%);
+}
+.statement p{
+  font-family:var(--font-serif),Georgia,serif;font-weight:400;
+  font-size:clamp(1.85rem,6.4vw,3.2rem);line-height:1.18;
+  max-width:22ch;margin:0;position:relative;color:var(--ink);
+}
+.statement em{font-style:italic;color:var(--brass)}
+
+/* ---- the stat row: the arrival section's own device, reused ---- */
+.statrow{display:grid;gap:var(--s4);margin-top:var(--s5);text-align:center}
+.statrow .lab{
+  display:flex;align-items:center;justify-content:center;gap:var(--s1);
+  font-size:var(--t-label);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:var(--s1);
+}
+.statrow .lab svg{width:14px;height:14px;stroke:var(--brass);fill:none;stroke-width:1.3}
+.statrow .val{font-family:var(--font-serif),Georgia,serif;
+  font-size:clamp(1.45rem,5vw,2rem);line-height:1.1;color:var(--ink)}
+@media (min-width:52em){.statrow{grid-template-columns:repeat(3,1fr);gap:var(--s3)}}
+
+/* ---- the join, argued in depth ---- */
+.join3d{position:relative;height:21rem;margin-top:var(--s4);perspective:900px}
+.join3d .col{
+  position:absolute;top:0;width:min(44%,13rem);min-height:9.4rem;
+  padding:var(--s2);border:var(--hair) solid var(--rule);
+  background:var(--paper-2);border-radius:3px;text-align:left;
+}
+.join3d .col h3{font-family:var(--font-serif),Georgia,serif;font-weight:400;
+  font-size:1.1rem;margin:var(--s1) 0 .6rem}
+.join3d .col p{margin:0;font-size:.78rem;line-height:1.6;color:var(--ink-2)}
+.join3d .col svg{width:18px;height:18px;stroke:var(--brass);fill:none;stroke-width:1.2}
+.join3d .colA{left:0}
+.join3d .colB{right:0}
+.js .join3d .col{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.js .join3d .colA{transform:translateX(-13%) rotateY(15deg)}
+.js .join3d .colB{transform:translateX(13%) rotateY(-15deg)}
+.js .join3d.in .colA{transform:translateX(3%) rotateY(4deg)}
+.js .join3d.in .colB{transform:translateX(-3%) rotateY(-4deg)}
+.join3d .thread{position:absolute;top:10.4rem;width:var(--hair);height:2.6rem;
+  background:linear-gradient(var(--brass),rgba(201,164,104,.25));opacity:.7}
+.join3d .threadA{left:21%}
+.join3d .threadB{right:21%}
+.js .join3d .thread{height:0;transition:height .9s cubic-bezier(.16,1,.3,1) .45s}
+.js .join3d.in .thread{height:2.6rem}
+.join3d .record{
+  position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(80%,19rem);
+  border:var(--hair) solid var(--brass);background:var(--paper-2);border-radius:3px;
+  padding:var(--s2);text-align:center;
+  box-shadow:0 0 0 1px rgba(201,164,104,.12),0 18px 50px -20px rgba(0,0,0,.9);
+}
+.join3d .record .mt{font-size:var(--t-label);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--brass);margin:0 0 .3rem}
+.join3d .record .nm{font-family:var(--font-serif),Georgia,serif;font-size:1.15rem}
+.join3d .record .rw{display:flex;justify-content:space-between;font-size:.76rem;
+  color:var(--ink-2);border-top:var(--hair) solid var(--rule);
+  padding-top:.5rem;margin-top:.55rem;text-align:left}
+.js .join3d .record{opacity:0;transform:translateY(24px) scale(.94);
+  transition:opacity .9s ease .55s,transform 1s cubic-bezier(.16,1,.3,1) .55s}
+.js .join3d.in .record{opacity:1;transform:translateY(0) scale(1)}
+@media (min-width:52em){
+  .join3d{height:19rem}
+  .join3d .col{width:min(38%,15rem);min-height:auto}
+}
+
+/* ---- the 3D stage: one timetable, three surfaces ----
+   CSS transforms, deliberately. A WebGL library would be ~150kB of
+   JavaScript to tilt three rectangles, and it would render nothing at
+   all with scripting off. This composites on the GPU and degrades to a
+   flat stack. */
+.stage{perspective:1500px;perspective-origin:50% 45%;
+  height:26rem;position:relative;margin-top:var(--s5)}
+.stage .rig{position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(5deg) rotateY(-7deg)}
+.js .stage .rig{transform:rotateX(9deg) rotateY(-16deg);
+  transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.js .stage.in .rig{transform:rotateX(5deg) rotateY(-7deg)}
+.stage .surf{position:absolute;transform-style:preserve-3d;border-radius:4px;
+  overflow:hidden;border:var(--hair) solid var(--rule);background:var(--paper-2);
+  box-shadow:0 30px 70px -28px rgba(0,0,0,.95);margin:0}
+.stage .surf img{display:block;width:100%;height:100%;object-fit:cover}
+.stage .surf figcaption{position:absolute;inset:auto 0 0 0;
+  padding:.85rem .45rem .25rem;font-size:.52rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink);
+  background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.stage .sHall{left:0;top:0;width:74%;aspect-ratio:16/9;transform:translateZ(-150px)}
+.stage .sWeb{right:0;top:40%;width:52%;aspect-ratio:16/10;transform:translateZ(20px)}
+.stage .sApp{left:4%;bottom:0;width:27%;aspect-ratio:9/19;border-radius:13px;
+  transform:translateZ(170px)}
+.stage .sApp figcaption{display:none}
+.js .stage .surf{opacity:0;transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.js .stage .sHall{transform:translateZ(-150px) translateY(30px)}
+.js .stage .sWeb{transform:translateZ(20px) translateY(34px);transition-delay:.12s}
+.js .stage .sApp{transform:translateZ(170px) translateY(38px);transition-delay:.24s}
+.js .stage.in .surf{opacity:1}
+.js .stage.in .sHall{transform:translateZ(-150px)}
+.js .stage.in .sWeb{transform:translateZ(20px)}
+.js .stage.in .sApp{transform:translateZ(170px)}
+/* one source, three surfaces */
+.stage .pulse{position:absolute;left:50%;top:50%;width:14px;height:14px;
+  translate:-50% -50%;border-radius:50%;border:var(--hair) solid var(--brass);opacity:0}
+.js .stage.in .pulse{animation:onesource 3.4s ease-out 1s infinite}
+@keyframes onesource{
+  0%{opacity:.85;transform:scale(.4)}
+  70%{opacity:0;transform:scale(15)}
+  100%{opacity:0}
+}
+.stage-note{text-align:center;margin-top:var(--s3);font-size:var(--t-label);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+@media (min-width:52em){
+  .stage{height:30rem}
+  .stage .sHall{width:62%;left:2%}
+  .stage .sWeb{width:44%;top:34%}
+  .stage .sApp{width:19%;left:14%}
+  .stage .sApp figcaption{display:block}
+}
+
+/* ---- every motion above, switched off on request ---- */
+@media (prefers-reduced-motion:reduce){
+  .js .drawrule,.js .drawrule.in{transform:scaleX(1);transition:none}
+  .js .rv--words .w{opacity:1;transform:none;transition:none}
+  .js .join3d .col,.js .join3d .record,.js .stage .surf,.js .stage .rig{
+    transition:none}
+  .js .join3d .colA,.js .join3d.in .colA{transform:translateX(3%) rotateY(4deg)}
+  .js .join3d .colB,.js .join3d.in .colB{transform:translateX(-3%) rotateY(-4deg)}
+  .js .join3d .thread,.js .join3d.in .thread{height:2.6rem;transition:none}
+  .js .join3d .record,.js .join3d.in .record{opacity:1;transform:none}
+  .js .stage .surf,.js .stage.in .surf{opacity:1}
+  .js .stage .sHall,.js .stage.in .sHall{transform:translateZ(-150px)}
+  .js .stage .sWeb,.js .stage.in .sWeb{transform:translateZ(20px)}
+  .js .stage .sApp,.js .stage.in .sApp{transform:translateZ(170px)}
+  .js .stage .rig,.js .stage.in .rig{transform:rotateX(5deg) rotateY(-7deg)}
+  .js .stage.in .pulse{animation:none}
+}
+
+/* A merged sub-block: the same rhythm as a section, without the border
+   and the full padding that made two adjacent arguments read as two
+   unrelated pages. Used where a section was folded into its neighbour
+   on 1 January 2027. */
+.sect-sub{margin-top:var(--s6);scroll-margin-top:5.5rem}
+@media (max-width:52em){.sect-sub{margin-top:var(--s5)}}
+
+/* CENTRING IS FOR THE OPENING, NOT FOR THE CONTENTS.
+   `.sect--mid` centres a section's eyebrow, heading and lede, which is
+   the arrival section's grammar. It must not reach into the things
+   below them: centred body copy inside a card, a table cell, a
+   definition list or a form label gives every line a different left
+   edge, and the eye loses its place on the second line. Readability
+   beats symmetry everywhere the text runs longer than a few words. */
+.sect--mid .mod-card,
+.sect--mid .bento__cell,
+.sect--mid table,
+.sect--mid .tb-what,
+.sect--mid form,
+.sect--mid .field,
+.sect--mid li,
+.sect--mid dd,
+.sect--mid dt,
+.sect--mid figcaption,
+.sect--mid .qa,
+.sect--mid .faq-nojs{text-align:left}
+/* the stat row and the captions under the stage are labels, not copy */
+.sect--mid .statrow,
+.sect--mid .statrow .val,
+.sect--mid .stage figcaption,
+.sect--mid .stage-note{text-align:center}

@@ -507,6 +507,27 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    page. Everywhere else still says "a mosque in Bolton", and that is the whole
    of the exception rather than the start of a migration.
 
+   **THE SECTION IS NOW A LIST, AND THE GATE MOVED INTO IT (1 January 2027).**
+   `components/clients.tsx` renders from `CLIENTS` in `lib/clients.ts`, so a
+   second masjid is a row rather than a second component. **That is a change
+   of plumbing, not of policy.** A row carries `live`, and the three
+   conditions for setting it are at the top of that file: written permission
+   held; something a committee can actually go and check; and captures
+   carrying no child's record. The second condition is the one that does the
+   work, and it is rule 6's own reasoning — a logo with nothing verifiable
+   beneath it is what that rule still forbids, so a masjid whose site is not
+   yet on their domain and whose app is in neither store has nothing for the
+   mark to stand on.
+
+   **A masjid that has not agreed to be named is not named in the list
+   either**, and neither is anything about their agreement with us. That file
+   is committed and this repository is public, so this rule reaches it:
+   it covers code comments and committed documentation, not only rendered
+   copy. An attempt to record a second masjid's name and the state of its
+   invoice in `lib/clients.ts` was caught and stripped on 1 January 2027 —
+   the same mistake as the committed invoice under "Things not to do",
+   wearing the clothes of a code comment.
+
    **Why one and not all ten.** A customer's name repeated down a page is
    advertising with their name, which is the thing this rule objects to. One
    mention, in the answer where a committee is actually testing whether the
