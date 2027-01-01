@@ -469,6 +469,20 @@ export function Statement() {
       <p className="rv rv--words">
         <Words text="Nobody else joins the madrasah to the *congregation.*" />
       </p>
+      {/* The page had a call to action at 14% and 20% and then nothing until
+          99%. Everything that does the persuading — the comparison table, the
+          two masajid, the data promises — sat in that gap, so a reader was
+          most convinced at the exact point the page gave them nowhere to go.
+          This is that point. */}
+      <p className="statement__cta rv" style={{ "--i": "2" } as React.CSSProperties}>
+        <a className="btn" href="#contact">
+          Request a demo
+        </a>
+        <span className="statement__note">
+          Thirty minutes, on a screen or at the masjid. Nothing to cancel if it
+          is not for you.
+        </span>
+      </p>
     </section>
   );
 }

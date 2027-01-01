@@ -8,6 +8,7 @@ import {
   SiteFooter,
 } from "@/components/site-sections";
 import { SiteBehaviour } from "@/components/site-behaviour";
+import { Ecosystem } from "@/components/ecosystem";
 import { Clients } from "@/components/clients";
 /* The opening. Replaced the card-spread hero on 21 December 2026 with the
    scroll-scrubbed arrival section, kept to its supplied design and layout and
@@ -38,6 +39,7 @@ export default function Home() {
         <ArrivalPalaceScroll />
         <Walkthrough />
         <Join />
+        <Ecosystem />
         <Modules />
         {/* Previews was dropped on 1 January 2027, not lost: it carried three
             inline SVG interface previews captioned "not photographs of a

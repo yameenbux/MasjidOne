@@ -247,7 +247,10 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
-          <span className="cform__hint">The price does not change with size. It tells us how much setting up involves.</span>
+          <span className="cform__hint">
+            We ask because the plan follows a size band, and because it tells us
+            how much setting up involves. There is no per-pupil charge.
+          </span>
         </p>
 
         <p className="cform__field">

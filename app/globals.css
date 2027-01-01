@@ -4227,3 +4227,62 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
    viewport was wider than that — every mobile check passed it. */
 .sect--mid .tb-note,
 .sect--mid .join__foot{margin-inline:auto}
+
+/* ───────── THE ADMIN CENTRE — 1 January 2027 ─────────
+   A hub, a spine down from it, and a riser up to each surface. The
+   connectors are aria-hidden pseudo-elements and the surfaces are an
+   ordinary list, so the meaning survives with no CSS and in a screen
+   reader; only the drawing is lost. */
+.eco{margin:var(--s5) auto var(--s4);max-width:var(--wrap)}
+
+.eco__hub{display:inline-flex;flex-direction:column;gap:.3rem;margin:0 auto;
+  padding:var(--s2) var(--s3);border:var(--hair) solid var(--brass);
+  border-radius:2px;background:var(--paper-2)}
+.eco__hub-k{font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass)}
+.eco__hub-v{font-family:var(--font-serif),Georgia,serif;font-size:1.2rem;color:var(--ink)}
+
+/* the spine out of the hub */
+.eco__spine{display:block;width:var(--hair);height:var(--s4);margin:0 auto;
+  background:var(--brass);opacity:.6}
+
+.eco__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4) var(--s3);
+  grid-template-columns:1fr;position:relative}
+.eco__item{position:relative;text-align:left;padding-top:var(--s3)}
+.eco__riser{position:absolute;top:0;left:0;width:100%;height:var(--hair);
+  background:var(--rule)}
+.eco__name{display:block;font-family:var(--font-serif),Georgia,serif;
+  font-size:1.15rem;color:var(--ink);margin-bottom:.35rem}
+.eco__what{display:block;font-size:var(--t-small);line-height:1.6;color:var(--ink-2)}
+
+@media (min-width:52em){
+  .eco__list{grid-template-columns:repeat(4,1fr)}
+  /* the rail the four risers hang from, drawn across the row */
+  .eco__list::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;
+    height:var(--hair);background:var(--rule)}
+  /* Outranks `.sect--mid li{text-align:left}`, which is right for long body
+     copy elsewhere in a centred section but leaves these four sitting left
+     of the risers that point at them. */
+  .sect--mid .eco__list .eco__item{text-align:center;padding-top:var(--s4)}
+  /* each riser climbs from its own column up to the rail */
+  .eco__riser{left:50%;top:0;width:var(--hair);height:var(--s4);background:var(--rule)}
+  .js .eco__riser{transform:scaleY(0);transform-origin:50% 0;
+    transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .js .eco.in .eco__riser{transform:none}
+  .js .eco__list::before{transform:scaleX(0);
+    transition:transform 1s cubic-bezier(.16,1,.3,1) .15s}
+  .js .eco.in .eco__list::before{transform:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js .eco__riser,.js .eco__list::before{transform:none;transition:none}
+}
+
+.eco__foot{max-width:var(--measure);margin:var(--s5) auto 0;text-align:center;
+  font-size:var(--t-small);line-height:1.7;color:var(--ink-2);
+  border-top:var(--hair) solid var(--rule);padding-top:var(--s4)}
+.eco__foot-k{display:block;font-size:var(--t-label);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:var(--s2)}
+.eco__see{margin:var(--s3) auto 0;max-width:var(--measure);text-align:center;
+  font-size:var(--t-small);color:var(--ink-2);line-height:1.6}
+.eco__see a{color:var(--brass);text-underline-offset:.25em}
