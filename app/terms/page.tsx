@@ -93,6 +93,41 @@ export default function TermsPage() {
         renewal.
       </p>
 
+      {/* ADDED 1 JANUARY 2027 on the founder's decision, and the page and
+          this clause went up in the same commit deliberately. The site now
+          tells a committee it would get ninety days; a marketing page that
+          promises something the agreement does not carry is the shape
+          content rule 7 exists to prevent. If the notice period ever
+          changes, the FAQ answer and the commitments list in
+          components/ui/faq-section.tsx change with it.
+
+          THE SECOND PARAGRAPH IS NOT A GET-OUT AND SHOULD NOT BE TRIMMED
+          TO LOOK BOLDER. Notice is only deliverable where there is somebody
+          left to deliver it: in an insolvency an administrator decides, and
+          a one-person company has the obvious further case. A promise that
+          silently fails in exactly the circumstances it was written for is
+          worth less than a narrower one plus the two safeguards that hold
+          regardless — both of which are built, verified, and do not depend
+          on anyone at MasjidOne being reachable. Saying so is also the more
+          persuasive answer, because a committee that has thought about this
+          has already spotted the gap. */}
+      <h3>If MasjidOne stops</h3>
+      <p>
+        If we decide to stop trading, we will tell you at least{" "}
+        <strong>ninety days</strong> before the service ends, keep it running
+        for that period, give you a final full export, and help you move to
+        another provider or to your own hosting. Where you have prepaid for a
+        period extending beyond the closing date, we refund the unused part.
+      </p>
+      <p>
+        We cannot promise notice in circumstances outside our control, such as
+        insolvency, so none of this rests on it. Your own administrator can
+        export the roll, the families and the congregation at any time without
+        us, and the screens in the masjid hold their own copy of the timetable
+        and keep running with no network and nobody maintaining them. Those two
+        things work whether or not we are here to give notice.
+      </p>
+
       <h3>Donations</h3>
       <p>
         Each masjid holds <strong>its own Stripe account</strong>, under its own

@@ -33,6 +33,10 @@ const COMMITMENTS: readonly { title: string; body: string }[] = [
     body: "Your own admin exports the roll, the families and the congregation from inside the portal, in a standard format, whenever you like. Written into the agreement rather than offered as a favour.",
   },
   {
+    title: "Ninety days and a hand-off if we ever stop",
+    body: "If we decided to stop trading you would get ninety days' notice, a final export, help moving to whoever you chose, and a refund of anything prepaid beyond the closing date. The screens keep their timetable on the television either way, so the board does not go blank.",
+  },
+  {
     title: "Role-based access",
     body: "A teacher sees their own classes. A parent sees their own children. The committee sees committee-level data. Nobody sees everything by default.",
   },
@@ -60,16 +64,15 @@ const QUESTIONS: readonly { q: string; a: string }[] = [
     // mention — which is in a collapsed accordion and therefore not in the
     // rendered text at all. Count plus assumption is not a check.
     //
-    // A NINETY-DAY WIND-DOWN CLAUSE WAS DRAFTED FOR THIS ANSWER AND IS
-    // DELIBERATELY NOT HERE. It is a commitment, not a fact, and
-    // app/terms/page.tsx does not carry it: the terms cover the masjid
-    // leaving us (30 days, no exit fee, export at any point including
-    // after leaving) and say nothing about us leaving the masjid. Putting
-    // it on the page first would publish a promise the agreement does not
-    // back, which is the shape content rule 7 exists to prevent. If the
-    // founder decides on a notice period, the terms and this answer change
-    // in the SAME commit. Everything claimed below is already built and
-    // was verified against the live database and the terms page.
+    // THE NINETY-DAY CLAUSE IS A COMMITMENT, NOT A FACT, and it went up
+    // in the SAME commit as the "If MasjidOne stops" clause in
+    // app/terms/page.tsx, on the founder's decision of 1 January 2027.
+    // Before that the terms covered the masjid leaving us and said nothing
+    // about us leaving the masjid, so the promise had nothing behind it.
+    // Keep the two in step: change the notice period here and the terms
+    // change with it, or the page promises what the agreement does not.
+    // The export and the screens, by contrast, are facts — verified
+    // against the live database and the built screens repo.
     //
     // THE ANSWER WAS ALSO TOO NARROW. It offered export and nothing else,
     // which answers "can I get my records out" — a question no committee is
@@ -78,7 +81,7 @@ const QUESTIONS: readonly { q: string; a: string }[] = [
     // either. The three mechanisms below are in descending order of how
     // easily a committee can verify them, which is the order that persuades.
     q: "You are a small company. What happens to us if you stop?",
-    a: "The fairest question on this page, and it deserves mechanisms rather than reassurance. Your data is yours and you take it yourself — a full export of the roll, the families and the congregation, run by your own admin from inside the portal whenever you like, not a request you send us and wait on. The hall screens hold their own timetable on the television, so they keep showing the right prayer times with no network and nobody maintaining them. Your agreement already charges no exit fee and says we will not hold data to a renewal. What you would lose is the person maintaining it. What you would not lose is your records, your website's content or your prayer times.",
+    a: "The fairest question on this page, and it deserves mechanisms rather than reassurance. Your data is yours and you take it yourself — a full export of the roll, the families and the congregation, run by your own admin from inside the portal whenever you like, not a request you send us and wait on. The hall screens hold their own timetable on the television, so they keep showing the right prayer times with no network and nobody maintaining them. And if we decided to stop trading, your agreement gives you ninety days' notice, a final export and help moving to whoever you chose. What you would lose is the person maintaining it. What you would not lose is your records, your website's content or your prayer times.",
   },
   {
     q: "Our madrasah runs on paper and WhatsApp. Is this too much?",
