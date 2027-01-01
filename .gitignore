@@ -34,3 +34,4 @@ skills-lock.json
 # 12.5 MB binary per render would sit in a public repo's history forever.
 videos/**/renders/*.mp4
 clients-section-live.png
+salaam-three-surfaces.png
