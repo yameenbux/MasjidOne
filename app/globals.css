@@ -4298,9 +4298,32 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 .cform__signmail{font-size:var(--t-small);color:var(--brass);
   text-underline-offset:.25em;margin-top:.2rem}
 
-/* The mission, under the statement line. Subordinate to it on purpose:
-   the line is the claim, this is what the claim is for. */
-.statement__mission{max-width:var(--measure);margin:var(--s4) auto 0;
-  text-align:center;font-size:var(--t-small);line-height:1.8;color:var(--ink-2)}
-.statement__mission-k{display:block;font-size:var(--t-label);letter-spacing:.22em;
-  text-transform:uppercase;color:var(--brass);margin-bottom:var(--s2)}
+/* The mission and the call to action, under the statement line.
+
+   EVERY ONE OF THESE IS WRITTEN `.statement p.<class>`, AND IT HAS TO BE.
+   `.statement p` above sets the display size (up to 3.2rem), a 22ch measure
+   and margin:0 for the statement line itself. A bare class is (0,1,0) and
+   loses to its (0,1,1), so a single-class rule here silently does nothing
+   to font-size, width or spacing. Both of these shipped that way once: the
+   call to action rendered at 3.2rem with its note wrapping around the
+   button, and it passed a check that counted call-to-action positions down
+   the page. Counting elements cannot see that one is malformed. Look at it. */
+.statement p.statement__mission{
+  font-family:var(--font-sans),system-ui,sans-serif;font-weight:400;
+  font-size:var(--t-small);line-height:1.8;color:var(--ink-2);
+  max-width:var(--measure);margin:var(--s5) auto 0;
+}
+.statement__mission-k{
+  display:block;font-family:var(--font-sans),system-ui,sans-serif;
+  font-size:var(--t-label);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:var(--s2);
+}
+.statement p.statement__cta{
+  display:flex;flex-direction:column;align-items:center;gap:var(--s3);
+  font-size:var(--t-small);line-height:1.7;max-width:var(--measure);
+  margin:var(--s5) auto 0;
+}
+.statement__note{
+  font-family:var(--font-sans),system-ui,sans-serif;
+  font-size:var(--t-small);line-height:1.7;color:var(--ink-2);max-width:34rem;
+}
