@@ -47,7 +47,7 @@ a self-serve signup funnel. Nobody buys this without a meeting.
 | `components/ui/arrival-palace-scroll.tsx` | the opening: a scroll-scrubbed film with the type cut to it. Adopted as supplied and kept to its design; carries its own `--aps-*` tokens |
 | `components/site-sections.tsx` | header, hero, join, modules, previews, trust, contact, footer |
 | `components/site-behaviour.tsx` | client-side behaviour for those sections |
-| `components/client-taiyabah.tsx` | the one named customer, with live captures of their three surfaces. Content rules 5 and 6 both bend here and only here |
+| `components/clients.tsx` | the named customers, with live captures of their surfaces, rendered from the gated list in `lib/clients.ts`. Content rules 5 and 6 both bend here and only here |
 | `docs/invoice-reference.html` | the invoice: one A4 page, print to PDF. Design and template at once, and **blank on purpose** |
 | `lib/security-policy.ts` | the Content Security Policy, derived from the constants above it |
 
@@ -503,7 +503,7 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    which covers the name, the mark and the captures. The two places are the FAQ
    answer to "Is the madrasah portal built, or is it still coming?" in
    `components/ui/faq-section.tsx`, which now says **"at Taiyabah Masjid in
-   Bolton"**, and **`components/client-taiyabah.tsx`**, the section on the home
+   Bolton"**, and **`components/clients.tsx`**, the section on the home
    page. Everywhere else still says "a mosque in Bolton", and that is the whole
    of the exception rather than the start of a migration.
 
@@ -589,7 +589,7 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    testimonials or "popular" badges.
 
    **The exception, 24 December 2026, founder's instruction:** Taiyabah
-   Masjid's mark appears in `components/client-taiyabah.tsx`, with their
+   Masjid's mark appears in `components/clients.tsx`, with their
    written permission. It is a logo on a marketing site, which this rule
    otherwise bars outright, and it is allowed because of what sits under it:
    three **live captures** of their hall screen, their website and their app,
@@ -1165,7 +1165,7 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   represents one.
 
 - **The "one timetable" claim is true but unguarded, and it was false for six
-  days.** `components/client-taiyabah.tsx` tells a visitor that the hall
+  days.** `components/clients.tsx` tells a visitor that the hall
   screens, the website and the app all read one timetable. Found on
   24 December 2026 to be untrue: the screens had been showing Fajr jamāʿah at
   7:15 since the 18th and Isha at 7:30 pm since the 21st, where the app and
@@ -1208,7 +1208,7 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   which source feeds the pipe.** `build.py` says the app repo, so that is what
   it uses. MasjidOne's own pitch is that the platform holds the timetable and
   every surface runs off it — and the site now says so in
-  `components/client-taiyabah.tsx`. If the platform is meant to be canonical,
+  `components/clients.tsx`. If the platform is meant to be canonical,
   one constant at the top of `sync-timetable.mjs` is the whole of the change,
   and the app's own JSON becomes a build artefact like the screens' already
   is.
