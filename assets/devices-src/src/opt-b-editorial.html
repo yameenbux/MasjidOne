@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_tokens.css">
+<style>
+.win::before{content:"";position:absolute;inset:-25% -20% auto;height:65%;
+  background:radial-gradient(ellipse at 50% 0,rgba(201,164,104,.075),transparent 62%);pointer-events:none}
+.body{flex:1;display:flex;flex-direction:column;padding:34px 54px 0;position:relative;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.brand{font-family:var(--font-serif),serif;font-size:19px;color:var(--ink)}
+.brand i{font-style:italic;color:var(--brass)}
+.top .who{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#6B655C}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:8px}
+h1{font-family:var(--font-serif),serif;font-weight:400;font-size:46px;color:var(--ink);line-height:1.04}
+h1 i{font-style:italic;color:var(--brass)}
+.meta{font-size:13px;color:var(--ink-2);text-align:right;line-height:1.75;flex:none}
+.meta b{color:var(--ink);font-weight:400}
+.rule{height:1px;background:var(--rule-2);margin:22px 0 0}
+.tbox{flex:1;min-height:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;margin-top:4px}
+thead th{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6B655C;font-weight:500;
+  text-align:center;padding:16px 0 13px}
+thead th.l{text-align:left}thead th.r{text-align:right}
+thead th.td{color:var(--brass)}
+td{font-size:16px;color:var(--ink);padding:13px 0;text-align:center;border-top:1px solid #28251F}
+td.l{text-align:left}
+td.r{text-align:right;color:var(--ink-2);font-size:13px}
+.sab{font-size:13px;color:var(--ink-2);text-align:left}
+.sab.none{color:#57524A}
+.m{color:var(--brass);font-size:14px}
+.m.n{color:#57524A}
+.m.e{color:#2F2C27}
+.due{color:var(--brass)}
+.close{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;
+  border-top:1px solid var(--rule-2);padding:20px 0 26px}
+.stat{display:flex;gap:54px}
+.stat .k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6B655C;margin-bottom:7px}
+.stat .v{font-family:var(--font-serif),serif;font-size:30px;color:var(--ink);line-height:1}
+.stat .v small{font-size:14px;color:var(--ink-2);font-family:var(--font-sans),sans-serif;margin-left:4px}
+.cta{font-size:12.5px;color:#57524A;text-align:right;line-height:1.6}
+.cta b{display:block;color:var(--brass);font-weight:500;font-size:13px;margin-bottom:3px}
+</style></head><body><div class="win">
+<div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">admin.masjidone.uk/madrasah/register/4b</div></div>
+<div class="body">
+  <div class="top"><div class="brand">Masjid<i>One</i></div><div class="who">Evening register &middot; Thursday</div></div>
+  <div class="hd">
+    <h1>Class 4B,<br><i>Thursday evening.</i></h1>
+    <div class="meta">Twenty-four on the register<br><b>Three</b> not yet marked<br>Locks at <b>19:30</b></div>
+  </div>
+  <div class="rule"></div>
+  <div class="tbox"><table>
+    <thead><tr><th class="l">Pupil (example data)</th><th>M</th><th>T</th><th>W</th><th class="td">T</th><th>F</th><th class="l" style="padding-left:30px">Sabaq heard</th><th class="r">Fees</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Pupil One</td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Juz&#702; 3 &middot; p. 12</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Two</td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m n">&times;</span></td><td><span class="m">&check;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Q&#257;&#703;idah &middot; p. 40</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Three</td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m e">&middot;</span></td><td><span class="m e">&middot;</span></td><td class="sab none" style="padding-left:30px">Not heard yet</td><td class="r due">&pound;40 due</td></tr>
+      <tr><td class="l">Pupil Four</td><td><span class="m">&check;</span></td><td><span class="m n">&times;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Juz&#702; 2 &middot; p. 3</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Five</td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m e">&middot;</span></td><td><span class="m e">&middot;</span></td><td class="sab none" style="padding-left:30px">Not heard yet</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Six</td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m">&check;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Juz&#702; 1 &middot; p. 19</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Seven</td><td><span class="m n">&times;</span></td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m e">&middot;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Juz&#702; 4 &middot; p. 7</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Eight</td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Q&#257;&#703;idah &middot; p. 12</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Nine</td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m e">&middot;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Juz&#702; 2 &middot; p. 28</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Ten</td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m n">&times;</span></td><td><span class="m e">&middot;</span></td><td><span class="m ">&check;</span></td><td class="sab none" style="padding-left:30px">Not heard yet</td><td class="r">Paid</td></tr>
+      <tr><td class="l">Pupil Eleven</td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m ">&check;</span></td><td><span class="m e">&middot;</span></td><td class="sab" style="padding-left:30px">Juz&#702; 5 &middot; p. 2</td><td class="r due">&pound;40 due</td></tr>
+      
+    </tbody>
+  </table></div>
+  <div class="close">
+    <div class="stat">
+      <div><div class="k">Attendance this week</div><div class="v">92<small>%</small></div></div>
+      <div><div class="k">On the register</div><div class="v">24<small>pupils</small></div></div>
+      <div><div class="k">Marked by</div><div class="v" style="font-size:19px;padding-top:9px">The class teacher</div></div>
+    </div>
+    <div class="cta"><b>Submit register &rarr;</b>Pupil names are placeholders. No real<br>child&rsquo;s record appears in this material.</div>
+  </div>
+</div></div></body></html>

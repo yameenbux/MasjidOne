@@ -1,0 +1,38 @@
+:root{
+  --paper:#141312; --paper-2:#1D1C1A; --paper-3:#242220; --rule:#38352F; --rule-2:#46423A;
+  --ink:#F3EBE0; --ink-2:#9C958A; --brass:#C9A468; --brass-dim:#8A7346;
+  --font-serif:'Instrument Serif'; --font-sans:'Albert Sans';
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1320px;height:840px}
+body{background:#0A0908;font-family:var(--font-sans),system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;display:grid;place-items:center}
+.win{width:1320px;height:840px;background:var(--paper);overflow:hidden;
+  display:flex;flex-direction:column;position:relative}
+.chrome{height:38px;background:#100F0E;border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:0 16px;flex:none}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:#32302B;display:block}
+.url{font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.tnum{font-variant-numeric:tabular-nums}
+.sr{font-family:var(--font-serif),Georgia,serif}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);font-weight:500}
+
+/* Three redesign directions for the eleven product previews live beside this
+   file as opt-a-console.html, opt-b-editorial.html and opt-c-layered.html.
+   All three draw the same screen — the Class 4B evening register — so they
+   can be compared like with like. Rendered at 1320x840, deviceScaleFactor 2.
+
+   WHAT THEY ARE FIXING IS NOT THE PALETTE. The originals read as generated
+   because they are too tidy: nothing is ever cut off, every row is complete,
+   no control carries state, and the density never varies. Checked against
+   real products on Mobbin (ClassDojo, Vimeo, Luma, Copilot, Wise, Binance,
+   Revolut), the tells are consistent — content bleeds past the frame, counts
+   are live ("1-12 of 24"), rows sit half-finished, and something is always
+   mid-save. Every direction here is drawn mid-task on a Thursday evening
+   with three pupils still unmarked, because that is what the screen looks
+   like when somebody is actually using it.
+
+   THE FIRST DRAFT OF ALL THREE REPRODUCED THE FLAW IT WAS FIXING: measured
+   dead gaps of 182px, 153px and 241px below the last row, which is the same
+   emptiness that makes the current previews look staged. Each list now runs
+   past the bottom of its frame and is clipped by it. */
