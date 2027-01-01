@@ -4200,3 +4200,17 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
 .sect--mid .statrow .val,
 .sect--mid .stage figcaption,
 .sect--mid .stage-note{text-align:center}
+
+/* With more than one masjid in the section, each needs its own name above
+   its surfaces — otherwise the page is two sets of pictures under one
+   heading and a visitor cannot tell which belongs to whom. */
+.cl-name{font-family:var(--font-serif),Georgia,serif;font-weight:400;
+  font-size:clamp(1.3rem,4.4vw,1.75rem);text-align:center;
+  margin:var(--s6) 0 var(--s2);color:var(--ink)}
+.cl-name + .tb-mark{margin-top:0}
+
+/* The one thing every masjid shares, stated once under all of them. */
+.cl-constant{max-width:var(--measure);margin:var(--s6) auto 0;text-align:center;
+  border-top:var(--hair) solid var(--rule);padding-top:var(--s4);color:var(--ink-2)}
+.cl-constant__k{display:block;font-size:var(--t-label);letter-spacing:.24em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:var(--s2)}

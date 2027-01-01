@@ -507,6 +507,25 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    page. Everywhere else still says "a mosque in Bolton", and that is the whole
    of the exception rather than the start of a migration.
 
+   **A SECOND MASJID IS NAMED FROM 1 JANUARY 2027, on the founder's
+   instruction, and the "not a migration" line above no longer holds.**
+   Masjid-e-Salaam, Bolton, appears in `components/clients.tsx` alongside
+   Taiyabah. The instruction was given after the position below was put to him
+   twice with the evidence, so this is a decision taken with its costs known,
+   not an oversight to be reverted.
+
+   **What that masjid does NOT yet have, and why the copy is careful.** On the
+   day it went up, `masjidesalaam.com` still served the masjid's previous
+   Joomla site, the new build carried `X-Robots-Tag: noindex, nofollow` on
+   every path, and both app store addresses were empty strings in their own
+   config — so their own site said "coming soon". **Its row therefore carries
+   no links and its note does not say "live".** The captures are of the
+   finished build, taken from source, and the note says so in those words.
+   When the domain cuts over and the store addresses are set, add the links
+   and change that one sentence. Do not let the wording drift to "live"
+   before then: it would be checkable as false in a single click, which is
+   worse than saying nothing.
+
    **THE SECTION IS NOW A LIST, AND THE GATE MOVED INTO IT (1 January 2027).**
    `components/clients.tsx` renders from `CLIENTS` in `lib/clients.ts`, so a
    second masjid is a row rather than a second component. **That is a change
@@ -596,7 +615,16 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    each of which a committee can go and check — the app is on both stores. The
    proof is the working software, not the mark. A logo with nothing verifiable
    beneath it is exactly what this rule still forbids, so do not read this as
-   permission for a logo wall, a second masjid, or a count. The one judgement of our own that was
+   permission for a logo wall or a count.
+
+   **A second masjid was added on 1 January 2027 at the founder's
+   instruction**, which this paragraph used to rule out in those words. The
+   reasoning above is unchanged and is what keeps the section honest: the
+   proof is the working software, so that masjid's row shows real captures of
+   its real build and claims nothing a visitor could check and find false.
+   Two is not a logo wall. A third, a count, or a testimonial is still the
+   thing this rule forbids, and a row whose captures are mockups rather than
+   the built software would breach content rule 8 as well as this one. The one judgement of our own that was
    allowed was the pricing block's "Recommended" badge, and it went with the
    block on 27 November 2026. Nothing on the site now ranks a plan, because
    there are no plans on the site to rank.

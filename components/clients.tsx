@@ -79,6 +79,11 @@ function Stage({ c }: { c: MasjidClient }) {
 function Client({ c }: { c: MasjidClient }) {
   return (
     <>
+      {LIVE_CLIENTS.length > 1 && (
+        <h3 className="rv cl-name" style={{ "--i": "1" } as React.CSSProperties}>
+          {c.name}
+        </h3>
+      )}
       {c.mark && (
         <p className="rv tb-mark">
           <img
@@ -96,30 +101,16 @@ function Client({ c }: { c: MasjidClient }) {
         Change it once &middot; every surface follows
       </p>
 
-      <dl className="tb-what rv" style={{ "--i": "5" } as React.CSSProperties}>
-        <div>
-          <dt>What they have</dt>
-          <dd>
-            The website, the congregation app, the hall screens and the madrasah
-            portal, which holds their roll — one record of one family behind all
-            of it.
-          </dd>
-        </div>
-        <div>
-          <dt>What we built</dt>
-          <dd>
-            The design, the front end and the back end. Every screen was drawn
-            for this masjid — we do not theme a masjid; we design one.
-          </dd>
-        </div>
-        <div>
-          <dt>What never changes</dt>
-          <dd>
-            The functions, the database and the rules about who may open a
-            child&rsquo;s record. Identical for every masjid we take on.
-          </dd>
-        </div>
-      </dl>
+      {c.what && (
+        <dl className="tb-what rv" style={{ "--i": "5" } as React.CSSProperties}>
+          {c.what.map((w) => (
+            <div key={w.dt}>
+              <dt>{w.dt}</dt>
+              <dd>{w.dd}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       {c.links && (
         <p className="btn-row rv" style={{ "--i": "6" } as React.CSSProperties}>
@@ -131,14 +122,10 @@ function Client({ c }: { c: MasjidClient }) {
         </p>
       )}
 
-      {c.capturedOn && (
-        <p className="tb-note rv" style={{ "--i": "6" } as React.CSSProperties}>
-          Live screen captures taken on {c.capturedOn} — the hall screen at
-          1920&times;1080, the app at iPhone 18 Pro resolution. The times are
-          their real timetable for that day. The masjid&rsquo;s name and mark are
-          theirs and are used with their permission.
-        </p>
-      )}
+      <p className="tb-note rv" style={{ "--i": "6" } as React.CSSProperties}>
+        {c.note} The masjid&rsquo;s name and mark are theirs and are used with
+        their permission.
+      </p>
     </>
   );
 }
@@ -167,6 +154,21 @@ export function Clients() {
       {LIVE_CLIENTS.map((c) => (
         <Client key={c.slug} c={c} />
       ))}
+
+      {/* Said once, beneath both, rather than repeated under each. It was
+          word-for-word identical in every client's own list, which cost
+          ~290px of a section that was already long — and saying it twice
+          quietly argued the opposite of what it claims. Standing alone
+          under two masajid that look nothing like each other, it is the
+          point of the section: the surfaces differ, the system does not. */}
+      {LIVE_CLIENTS.length > 1 && (
+        <p className="cl-constant rv" style={{ "--i": "6" } as React.CSSProperties}>
+          <span className="cl-constant__k">What never changes</span>
+          The functions, the database and the rules about who may open a
+          child&rsquo;s record are identical for every masjid we take on. Only
+          the surfaces are designed.
+        </p>
+      )}
     </section>
   );
 }

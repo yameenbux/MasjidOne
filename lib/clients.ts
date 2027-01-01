@@ -33,8 +33,13 @@ export type MasjidClient = {
   mark?: string;
   surfaces: { hall?: string; web?: string; app?: string };
   links?: { label: string; href: string }[];
-  /** What a visitor is looking at, and when it was taken. */
-  capturedOn?: string;
+  /** What a visitor is looking at. Per masjid, because "a live capture of
+   *  a site you can go and open" and "a capture of a finished build that
+   *  has not launched yet" are different claims and only one is true of
+   *  each. Never share this line between two rows. */
+  note: string;
+  /** The three-column summary. Per masjid, for the same reason. */
+  what?: { dt: string; dd: string }[];
 };
 
 export const CLIENTS: MasjidClient[] = [
@@ -56,20 +61,50 @@ export const CLIENTS: MasjidClient[] = [
       { label: "On Google Play", href: "https://play.google.com/store/apps/details?id=com.taiyabahmasjid.app" },
       { label: "Their website", href: "https://www.taiyabahmasjid.com" },
     ],
-    capturedOn: "24 December 2026",
+    note:
+      "Live screen captures taken on 24 December 2026 — the hall screen at 1920\u00d71080, the app at iPhone 18 Pro resolution. The times are their real timetable for that day. Open any of the three for yourself with the links above.",
+    what: [
+      { dt: "What they have", dd: "The website, the congregation app, the hall screens and the madrasah portal, which holds their roll \u2014 one record of one family behind all of it." },
+      { dt: "What we built", dd: "The design, the front end and the back end. Every screen was drawn for this masjid \u2014 we do not theme a masjid; we design one." },
+    ],
   },
-  // A SECOND MASJID IS NOT LISTED HERE, AND THE OMISSION IS THE POINT.
-  //
-  // This repository is public, and content rule 5 covers code comments
-  // and committed documentation, not only rendered copy — "anything a
-  // prospect, a crawler or a passer-by can read". So a masjid that has
-  // not agreed to be named does not get named in this file either, and
-  // neither does anything about their agreement with us: a customer's
-  // commercial terms are theirs, and publishing one bespoke arrangement
-  // also publishes that arrangements are bespoke.
-  //
-  // To add one, satisfy the three conditions above, then add the row
-  // with their surfaces and `live: true`. Nothing else changes.
+  {
+    slug: "salaam",
+    name: "Masjid-e-Salaam",
+    town: "Bolton",
+    // Added 1 January 2027 on the founder's instruction, after the
+    // position below was put to him twice with the evidence.
+    //
+    // WHAT IS TRUE, SO THE COPY STAYS ON IT. The website, the hall
+    // screen and the app are built and were captured from the real
+    // build. What is NOT yet true is that a committee can go and look:
+    // masjidesalaam.com still serves the masjid's previous Joomla site,
+    // the new build carries `X-Robots-Tag: noindex, nofollow` on every
+    // path until launch, and both app store addresses are still empty
+    // strings in their own config, so their site says "coming soon".
+    //
+    // So this row carries NO links and its note does not say "live".
+    // The moment the domain cuts over and the store addresses are set,
+    // add the links and change one sentence. Until then, claiming a
+    // committee can check this would be the thing content rule 6 exists
+    // to stop, and it would be checkable as false in one click.
+    //
+    // No app capture: a React Native build cannot be rendered here, and
+    // a mockup presented as a screenshot is what content rule 8 forbids.
+    // Two real surfaces beat three with one invented.
+    live: true,
+    mark: "/clients/salaam-mark.webp",
+    surfaces: {
+      hall: "/clients/salaam-hall-screen.webp",
+      web: "/clients/salaam-website.webp",
+    },
+    note:
+      "Captured from the finished build on 1 January 2027, before launch \u2014 the hall screen at 1920\u00d71080. Their website moves to their own domain, and the app reaches both stores, shortly.",
+    what: [
+      { dt: "What they have", dd: "A website, a congregation app and hall screens, all reading one timetable, with the madrasah portal behind them." },
+      { dt: "What we built", dd: "The design, the front end and the back end \u2014 navy and gold, nothing like the masjid above, because it was drawn for this masjid and not skinned from it." },
+    ],
+  },
 ];
 
 /** What the site actually renders. */
