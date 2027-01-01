@@ -1,7 +1,7 @@
 import * as React from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { BrandLockup } from "@/components/ui/brand-lockup";
-import { DEMO_HREF } from "@/lib/site";
+import { COMPANY_NUMBER, COMPANY_PLACE_OF_REGISTRATION, DEMO_HREF, REGISTERED_OFFICE } from "@/lib/site";
 
 /**
  * The supplied large-name footer, rebuilt for MasjidOne.
@@ -100,6 +100,19 @@ export function Footer() {
                   for the same reason. */}
               &copy; <span className="num" id="yr">2026</span> YSB Ventures Ltd.
               All rights reserved.
+            </p>
+            {/* THE REST OF THE STATUTORY DISCLOSURE, added 1 January 2027.
+                The registered name alone is not what the Companies (Trading
+                Disclosures) Regulations 2008 ask for: the number, the place
+                of registration and the registered office are required too,
+                and were `[PLACEHOLDER]` for ten days. The address says Bolton
+                because that is what is on the register at Companies House —
+                see the note in lib/site.ts before "fixing" it to match the
+                marketing voice. */}
+            <p className="ftr__legal">
+              Registered in {COMPANY_PLACE_OF_REGISTRATION}, company no.{" "}
+              <span className="num">{COMPANY_NUMBER}</span>. Registered office:{" "}
+              {REGISTERED_OFFICE}.
             </p>
           </div>
 

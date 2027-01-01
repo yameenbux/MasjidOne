@@ -158,12 +158,15 @@ export default function MadrasahSoftwarePage() {
         setup fee covers getting your class lists in — from paper, a spreadsheet
         or whatever you run now — the hall screens configured, and the teachers
         trained on the thing they will actually use, before the first register is
-        marked. In practice that is one weekend before a new term, on your
-        calendar rather than ours.
+        marked. The build takes about three weeks; the madrasah&apos;s own
+        switchover is one weekend, before a new term, on your calendar rather
+        than ours.
       </p>
       <p className="modp__lede measure">
-        Before any masjid is invoiced we commit in writing to ICO registration
-        and a signed data processing agreement, a documented retention policy for
+        YSB Ventures Ltd is registered with the Information Commissioner&apos;s
+        Office, and the person who builds and runs MasjidOne holds a current DBS
+        check &mdash; ask to see it. Before any masjid is invoiced we commit in
+        writing to a signed data processing agreement, a documented retention policy for
         a child&apos;s record, and one-click full export of everything in a
         standard format at any time. This platform holds attendance records for
         your children, so those belong in the agreement rather than in a

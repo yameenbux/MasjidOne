@@ -26,8 +26,13 @@ import { jsonLd } from "@/lib/utils";
  *     committee will check.
  *   - Prices come from lib/site.ts, so a page cannot quote a figure the
  *     pricing cards do not.
- *   - Compliance stays in the future tense. ICO registration and the DPA are
- *     promised before a masjid is invoiced; neither is done.
+ *   - Compliance is stated at whatever tense is TRUE, which is no longer one
+ *     tense for all of it. ICO registration is done and the DBS check is held,
+ *     so both are present tense and checkable. The DPA and the retention policy
+ *     are signed per masjid before that masjid is invoiced, so for any given
+ *     committee they are still promises and must stay in the future tense.
+ *     Do not re-merge the two halves into one sentence: that is what made the
+ *     finished half read as a promise for months.
  *
  * Thin pages built to catch a search term are worth less than nothing — Google
  * discounts them and a committee reading one loses confidence. Each page is

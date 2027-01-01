@@ -650,9 +650,38 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
    allowed was the pricing block's "Recommended" badge, and it went with the
    block on 27 November 2026. Nothing on the site now ranks a plan, because
    there are no plans on the site to rank.
-7. **Compliance is stated as a commitment, not a fact.** ICO registration and
-   the DPA are promised *before a masjid is invoiced*. Do not rewrite them
-   into the present tense until they are actually done.
+7. **Compliance is stated as a commitment, not a fact — UNTIL IT IS A FACT,
+   AND TWO OF IT NOW ARE. Changed 1 January 2027.** The rule was right and is
+   kept, but it was being applied to things that had already been done.
+
+   **Present tense, because they are true and checkable:** YSB Ventures Ltd is
+   **registered with the ICO**, and the person who builds and runs MasjidOne
+   holds a **current DBS check**. Both are now said plainly in the *Your data*
+   tiles, on `/madrasah-software/`, and nowhere else yet.
+
+   **Still future tense, and must stay there:** the **DPA** and the
+   **retention policy**. Those are signed per masjid, before that masjid is
+   invoiced, so to any given committee they are still a promise. They used to
+   share one sentence with ICO registration; they are now separate tiles, and
+   **do not re-merge them** — riding along in that sentence is exactly what
+   made a finished thing read as a promise for months.
+
+   **Why the DBS line is on the site at all.** The site sells DBS *tracking* as
+   a feature in 23 places, every one of them about the masjid's staff and not
+   one about us. A one-person company holding attendance records for several
+   hundred children, silent about its own check, is the gap a safeguarding lead
+   notices first. The copy deliberately does not state the **level** —
+   `DBS_LEVEL` in `lib/site.ts` is empty — because Basic, Standard and Enhanced
+   are different things, only Enhanced with the children's barred list is what a
+   madrasah means, and the level is the part most often misremembered. Fill the
+   constant from the certificate, not from memory.
+
+   **No ICO or DBS logo, and this was asked for and argued against.** The ICO
+   does not licence its mark to registrants as a trust badge and the DBS logo is
+   Crown copyright for the same reason — a regulator's logo on a vendor's footer
+   misrepresents endorsement. The stronger move is what is there instead: plain
+   text saying the register is public, so a committee checks it rather than
+   trusting a graphic. It also keeps content rule 6, which bars badges.
 8. The inline SVGs are **interface previews**, not screenshots. Captions must
    say so until real screenshots replace them. Any example student data must
    be obviously fictional.
@@ -1266,13 +1295,21 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   client. The name is also now on the public site, in `FOUNDER_NAME` in
   `lib/site.ts`, which is the one place to change it.
 
-  **Two placeholders are in both files on purpose.** `[COMPANY NUMBER]` and
-  `[REGISTERED OFFICE ADDRESS]`. The Companies (Trading Disclosures)
-  Regulations 2008 require a limited company's business email to carry its
-  registered name, number, place of registration and registered office; three
-  of the four are there. **The same gap is on the website** — `app/terms/page.tsx`
-  names YSB Ventures Ltd with no number, and those regulations cover websites
-  too. Fix both together. `Yameen Bux` in the files was inferred from a GitHub
+  **THE TWO PLACEHOLDERS ARE FILLED, 1 January 2027, and the website gap closed
+  in the same commit.** Company number **16022339**, registered office **711
+  Crompton Way, Bolton, BL1 8TL**. They now live in `lib/site.ts` as
+  `COMPANY_NUMBER`, `COMPANY_PLACE_OF_REGISTRATION` and `REGISTERED_OFFICE`,
+  and are read by the footer (so they are on all 19 pages) and by
+  `app/terms/page.tsx`. The Companies (Trading Disclosures) Regulations 2008
+  want the registered name, number, place of registration and registered office;
+  only the name was there, on the site and in both signature files, for ten days.
+
+  **The registered office says Bolton, and that is not the rule about Bolton.**
+  The 1 January instruction took Bolton out of how the site describes *itself*
+  — the arrival section, the contact panel, the structured data — and that
+  stands. A registered office is a fact on the public register, it cannot be
+  restated as a region, and leaving it off is an offence. Do not "finish the
+  job" by cutting it. `Yameen Bux` in the files was inferred from a GitHub
   handle and has never been confirmed.
 
   **Two more assets that cannot read a `var()`.** `public/email/mark.png` and

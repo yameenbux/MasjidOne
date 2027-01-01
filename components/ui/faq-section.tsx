@@ -41,8 +41,25 @@ const COMMITMENTS: readonly { title: string; body: string }[] = [
     body: "A teacher sees their own classes. A parent sees their own children. The committee sees committee-level data. Nobody sees everything by default.",
   },
   {
-    title: "ICO registration and a signed DPA",
-    body: "Registered with the Information Commissioner's Office, with a written data processing agreement for your masjid, before your first invoice.",
+    // SPLIT FROM THE DPA ON 1 JANUARY 2027, when the registration was
+    // confirmed. Content rule 7 keeps compliance in the future tense until
+    // it is actually done; this one is done, so it is in the present tense
+    // and the DPA -- which is signed per masjid and so is still a promise to
+    // any given committee -- is now its own tile rather than riding along in
+    // the same sentence.
+    title: "Registered with the ICO",
+    body: "YSB Ventures Ltd is registered with the Information Commissioner's Office as a data controller. The register is public, so you can check it rather than take our word for it.",
+  },
+  {
+    title: "A signed DPA before your first invoice",
+    body: "A written data processing agreement for your masjid, setting out what we hold, why, and on whose instruction — in place before a bill is raised, not after.",
+  },
+  {
+    // The first question a safeguarding lead asks is about the person, not
+    // the software. The site sold DBS *tracking* as a feature 23 times over
+    // and said nothing about its own, which is the gap a committee notices.
+    title: "The person behind it is DBS checked",
+    body: "MasjidOne is built and run by one person, and that person holds a current DBS check. You are entitled to see it before you hand over a roll, and you should ask — of us and of anyone else who wants your children's records.",
   },
   {
     title: "A documented retention policy",

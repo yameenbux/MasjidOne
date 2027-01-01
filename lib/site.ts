@@ -212,3 +212,62 @@ export function openGraphFor(
     ...overrides,
   };
 }
+
+/**
+ * STATUTORY TRADING DISCLOSURES. Not marketing copy — a legal requirement.
+ *
+ * The Companies (Trading Disclosures) Regulations 2008 require a limited
+ * company's website to carry its registered name, its registered number, its
+ * place of registration and its registered office address. Three of the four
+ * were here; the number and the address were `[PLACEHOLDER]` from 22 December
+ * 2026 until 1 January 2027.
+ *
+ * THE ADDRESS SAYS BOLTON, AND THAT IS NOT A BREACH OF THE RULE THAT TOOK
+ * BOLTON OFF THIS SITE. That rule is about how MasjidOne describes *itself* in
+ * copy — the arrival section, the contact panel, the structured data — and it
+ * stands. A registered office is a fact on the public register at Companies
+ * House, it cannot be restated as a region, and omitting it is an offence.
+ * Do not "fix" this line to match the marketing voice.
+ */
+export const COMPANY_NUMBER = "16022339";
+export const COMPANY_PLACE_OF_REGISTRATION = "England and Wales";
+export const REGISTERED_OFFICE = "711 Crompton Way, Bolton, BL1 8TL";
+
+/**
+ * ICO registration. MOVED FROM A PROMISE TO A FACT ON 1 JANUARY 2027, when
+ * the founder confirmed the registration exists.
+ *
+ * Content rule 7 said compliance is stated as a commitment, not a fact, and
+ * that rule was right while it was a commitment. It is now done, so the copy
+ * says so in the present tense. **The DPA has NOT moved with it** and must
+ * not: a data processing agreement is signed per masjid, before that masjid
+ * is invoiced, so for any given committee it is still a promise. Those two
+ * used to sit in one sentence and are now deliberately separated.
+ *
+ * ICO_REGISTRATION is the public register number (ZA/ZB...). Empty until
+ * supplied: the copy then states the registration without a number rather
+ * than printing a placeholder a committee might try to look up. A number is
+ * worth having because the ICO register is public and searchable, which
+ * turns a claim into something checkable in one click.
+ */
+export const ICO_REGISTERED = true;
+export const ICO_REGISTRATION = "";
+
+/**
+ * Whether the person who holds the data has a current DBS check.
+ *
+ * Confirmed 1 January 2027. This is on the site because it is the first
+ * question a safeguarding lead asks, and because the site already sells DBS
+ * *tracking* as a feature — 23 references to it, every one about the masjid's
+ * staff, none about us. A one-person company holding attendance records for
+ * several hundred children and saying nothing about its own check is the gap
+ * a committee notices.
+ *
+ * DBS_LEVEL is left empty until the certificate is checked, because the level
+ * is the part that matters and is the part most often misremembered. Basic,
+ * Standard and Enhanced are different things, and only Enhanced (with the
+ * children's barred list) is what a madrasah means when it asks. The copy
+ * omits the level rather than guessing it.
+ */
+export const DBS_HELD = true;
+export const DBS_LEVEL = "";

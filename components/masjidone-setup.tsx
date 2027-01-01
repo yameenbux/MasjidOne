@@ -8,6 +8,7 @@ import {
   FileUp,
   GraduationCap,
   CalendarCheck,
+  Store,
 } from "lucide-react";
 
 import { TileGrid, type Tile } from "@/components/ui/tile-grid";
@@ -53,15 +54,31 @@ const TILES: readonly Tile[] = [
     Icon: CalendarCheck,
   },
   {
-    key: "weekend",
-    title: "One weekend, before a new term",
-    body: "Madrasahs change systems between years, not in the middle of one. The switch works to your calendar, not ours.",
+    // THREE TIMINGS, NOT ONE, because they are genuinely different and
+    // collapsing them into "one weekend" overpromised the two that are not.
+    key: "build",
+    title: "About three weeks to build",
+    body: "The hall screens, the website and the madrasah portal, designed for your masjid and built. Three weeks is typical, and you will know the date before you commit to anything.",
     Icon: CalendarDays,
+  },
+  {
+    key: "weekend",
+    title: "Your switchover is one weekend",
+    body: "The madrasah moves across in a weekend, before a new term rather than mid-year. Madrasahs change systems between years, and the switch works to your calendar, not ours.",
+    Icon: CalendarCheck,
+  },
+  {
+    // The one part of the timetable nobody here controls, said plainly
+    // rather than discovered by a committee in week four.
+    key: "apps",
+    title: "The apps wait on Apple and Google",
+    body: "Your congregation app is submitted as soon as it is built, and then the stores review it on their own clock. Everything else is live and working while that happens.",
+    Icon: Store,
   },
   {
     key: "written",
     title: "In writing before you are invoiced",
-    body: "ICO registration and a signed data processing agreement for your masjid, in place before the first bill is raised.",
+    body: "A signed data processing agreement for your masjid, in place before the first bill is raised. We are already registered with the Information Commissioner's Office.",
     Icon: FileCheck,
   },
 ];

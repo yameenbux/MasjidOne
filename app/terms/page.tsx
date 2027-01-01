@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, CONTACT_EMAIL } from "@/components/legal-page";
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { SUPPORT_EMAIL, COMPANY_NUMBER, COMPANY_PLACE_OF_REGISTRATION, REGISTERED_OFFICE,
+  ICO_REGISTERED, ICO_REGISTRATION } from "@/lib/site";
 import { BASE_PATH, CONTACT_READY, openGraphFor } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,16 +43,20 @@ export default function TermsPage() {
       <h2>1. This website</h2>
       <p>
         This site is published by <strong>YSB Ventures Ltd</strong>, a company
-        registered in England and Wales. It is provided for information. You may
+        registered in {COMPANY_PLACE_OF_REGISTRATION} under company number{" "}
+        <strong>{COMPANY_NUMBER}</strong>, whose registered office is at{" "}
+        {REGISTERED_OFFICE}. It is provided for information. You may
         read it, print it and share links to it.
       </p>
       <p>
         The content, design and code are ours and all rights are reserved. The
-        walkthrough video was recorded at a mosque in Bolton and is used with their
-        permission; their name and marks remain theirs, and we do not name the
-        masajid we work with. Every other image on this
-        site is an interface preview rather than a capture of a real masjid, and
-        the captions say so.
+        walkthrough film is a recording of the MasjidOne interface, not of a
+        masjid; every pupil and family in it is invented. The captures in{" "}
+        <em>Masajid on MasjidOne</em> are of those masajid&rsquo;s own surfaces
+        and are used with their written permission &mdash; their names and
+        marks remain theirs. Every other image on this site is an interface
+        preview rather than a capture of a real masjid, and the captions say
+        so.
       </p>
       <p>
         We try to keep the site accurate, but it describes a product that is

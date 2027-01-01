@@ -277,7 +277,13 @@ export function Setup() {
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
         Setting up
       </p>
-      <p className="val">One weekend</p>
+      {/* IT SAID "One weekend", DIRECTLY BESIDE "Delivered: Five products",
+          which reads as five finished products in a weekend. It is not, and
+          a committee told that and then waiting three weeks would be right
+          to wonder what else was optimistic. The build is about three weeks;
+          the weekend is the madrasah switchover, which is a different thing
+          and is still true where the Setting up section now says it. */}
+      <p className="val">About three weeks</p>
     </div>
     <div>
       <p className="lab">

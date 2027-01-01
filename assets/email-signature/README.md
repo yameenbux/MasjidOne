@@ -17,7 +17,10 @@ sitting in somebody's mail client, including on messages already sent.
 
 ## Before it is used: two placeholders, and they are a legal requirement
 
-Both files carry `[COMPANY NUMBER]` and `[REGISTERED OFFICE ADDRESS]`.
+Both files carried `[COMPANY NUMBER]` and `[REGISTERED OFFICE ADDRESS]`. **Both were
+filled on 1 January 2027** with the values from the register at Companies House,
+and the same two went into the footer and the terms page of the site in the same
+commit — the Regulations cover websites as well as email, so they are one job.
 
 The Companies (Trading Disclosures) Regulations 2008 require a limited
 company's business email to carry its registered name, its registered number,
