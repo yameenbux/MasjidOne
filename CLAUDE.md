@@ -1166,6 +1166,52 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   for low thuds and was left alone deliberately, but it means they are nearly
   inaudible on a handset.
 
+- **ALL ELEVEN INTERFACE PREVIEWS IN `public/devices/` ARE STILL ON THE
+  RETIRED BOTTLE GREEN.** Found 1 January 2027 by measuring the files, not by
+  looking at them. The December retheme's own entry above says the assets that
+  cannot read a `var()` were "all regenerated now" — the favicons, the app
+  icons and the social card were. These eleven were not, and they are far more
+  visible than any of them: they are the product shots on the home page and on
+  all five module pages.
+
+  Measured share of the retired `#0C2B21` and its paper `#F3F1EB`:
+
+  | file | retired green | retired paper |
+  | --- | --- | --- |
+  | `hall-screen` | **61.4%** | — |
+  | `foyer-appeal` | **49.3%** | — |
+  | `admin-fees` | 14.8% | 22.9% |
+  | `admin-committee` | 11.1% | 36.6% |
+  | `admin-register` | 10.8% | 32.9% |
+  | `app-prayer-times` | 11.2% | 26.2% |
+  | the other five | 8.7–10.2% | 12.5–21.7% |
+
+  **The client captures are NOT affected and must not be "fixed".**
+  `taiyabah-*` measures plum (`#430E30`, `#3D0B29`) and `salaam-*` navy
+  (`#1F325B`), because those are each masjid's own design, which is the whole
+  point of "designed, not themed". Only MasjidOne's own previews are stale.
+
+  **Why it is worse than a stale favicon.** A committee scrolls a near-black
+  site and then meets screenshots of a cream-and-green application. It reads
+  either as an old product or as pictures of something else, and it quietly
+  contradicts the one thing this site is selling.
+
+  **The root cause is that there is no source a stylesheet can reach.** The
+  eleven are PNGs in `assets/devices-src/` re-encoded by
+  `scripts/optimise-devices.mjs`; nothing in the repository can re-colour
+  them, so every retheme from here will miss them again.
+  `assets/devices-src/src/hall-screen.src.html` is a **worked proof that the
+  fix is an HTML source**, rendered headless at 1300×766 — the same approach
+  `assets/email-signature/` already uses for `devices.png` and `mark.png`. It
+  matches the original's layout and clears its type, and it is **not yet
+  wired in**: one regenerated preview among ten stale ones looks broken
+  rather than dated, so this is all eleven or none.
+
+  **Not started, because it is a design job rather than a patch** and needs
+  the founder's eye. The demo under `/demo/` is already near-black and could
+  source the app and parent screens, but it has no register, fees, committee,
+  hall screen, foyer or website view, which are the worst offenders.
+
 - **The logo's wordmark is waiting on the vector original.** The founder said
   on 22 December 2026 that he would send it. Until it arrives the lock-up and
   every `.brand` set the wordmark as live text in `Instrument Serif`, so the
