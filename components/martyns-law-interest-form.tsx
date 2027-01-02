@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CONTACT_EMAIL, INTEREST_ENDPOINT } from "@/lib/site";
+import { FOUNDER_EMAIL, INTEREST_ENDPOINT } from "@/lib/site";
 
 /**
  * The Martyn's Law register-of-interest form.
@@ -73,7 +73,7 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
   const [status, setStatus] = React.useState<Status>("idle");
   const [error, setError] = React.useState<string>("");
 
-  const mailtoAction = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+  const mailtoAction = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(
     "Martyn's Law — register of interest",
   )}`;
   const action = INTEREST_ENDPOINT || mailtoAction;
@@ -134,7 +134,7 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
               Your email client should have opened with the details filled in.
               It is not sent until you press send there — if nothing opened,
               write to us directly at{" "}
-              <a href={mailtoAction}>{CONTACT_EMAIL}</a>.
+              <a href={mailtoAction}>{FOUNDER_EMAIL}</a>.
             </>
           )}
         </p>
@@ -156,7 +156,7 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
       <noscript>
         <p className="cform__noscript">
           This form needs JavaScript to send. With it switched off, please
-          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> instead
+          email <a href={`mailto:${FOUNDER_EMAIL}`}>{FOUNDER_EMAIL}</a> instead
           and tell us the masjid&rsquo;s name and town and your own name and
           role.
         </p>
@@ -231,7 +231,7 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
 
       {status === "error" ? (
         <p className="cform__err" role="alert">
-          {error} <a href={mailtoAction}>{CONTACT_EMAIL}</a>
+          {error} <a href={mailtoAction}>{FOUNDER_EMAIL}</a>
         </p>
       ) : null}
 

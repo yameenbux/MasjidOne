@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BASE_PATH, CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/site";
+import { BASE_PATH, FORM_ENDPOINT, FOUNDER_EMAIL } from "@/lib/site";
 
 /**
  * The demo request form — the one conversion on the site.
@@ -90,7 +90,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
   /* No endpoint chosen yet, so a submit has to go to the visitor's own mail
      client. Kept as the form's real `action` too, so this is also what happens
      with JS off. */
-  const mailtoAction = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+  const mailtoAction = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(
     "MasjidOne demo request",
   )}`;
   const action = FORM_ENDPOINT || mailtoAction;
@@ -142,19 +142,33 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
   if (status === "sent") {
     return (
       <div className="cform__done" role="status">
-        <p className="cform__donehead">Thank you — that has reached us.</p>
+        {/* THE HEADING MUST NOT CLAIM DELIVERY ON THE MAILTO PATH, and it did
+            until 2 January 2027. It read "that has reached us" whatever the
+            route, while the paragraph under it correctly said the opposite —
+            so a visitor who skimmed the heading closed the tab believing an
+            enquiry had been sent that was still sitting unsent in a mail
+            client, or nowhere at all where no client opened. Losing an
+            enquiry is bad; telling somebody it arrived when it did not is
+            the failure this file already calls the worst available outcome.
+            Keep the two branches saying different things. */}
+        <p className="cform__donehead">
+          {FORM_ENDPOINT
+            ? "Thank you — that has reached us."
+            : "Almost there — one step left."}
+        </p>
         <p>
           {FORM_ENDPOINT ? (
             <>
               We reply to every request within one working day, from a person
-              rather than an autoresponder. If it is urgent, ring instead.
+              rather than an autoresponder.
             </>
           ) : (
             <>
               Your email client should have opened with the details filled in.
-              It is not sent until you press send there — if nothing opened,
-              write to us directly at{" "}
-              <a href={mailtoAction}>{CONTACT_EMAIL}</a>.
+              Nothing reaches us until you press send there. If nothing
+              opened, write to{" "}
+              <a href={mailtoAction}>{FOUNDER_EMAIL}</a> instead — your
+              answers are still in the form behind this message.
             </>
           )}
         </p>
@@ -190,7 +204,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
       <noscript>
         <p className="cform__noscript">
           This form needs JavaScript to send. With it switched off, please
-          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> instead
+          email <a href={`mailto:${FOUNDER_EMAIL}`}>{FOUNDER_EMAIL}</a> instead
           and tell us the masjid&rsquo;s name and town, your own name and role,
           and roughly how many pupils the madrasah has. We reply within one
           working day.
@@ -302,7 +316,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
 
       {status === "error" ? (
         <p className="cform__error" role="alert">
-          {error} <a href={mailtoAction}>{CONTACT_EMAIL}</a>
+          {error} <a href={mailtoAction}>{FOUNDER_EMAIL}</a>
         </p>
       ) : null}
 

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Words } from "@/components/ui/words";
-import { Check, PhoneCall } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -102,7 +102,7 @@ const QUESTIONS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Our madrasah runs on paper and WhatsApp. Is this too much?",
-    a: "No, and migration from paper is usually simpler than migration from an existing system. Setup covers getting the class lists in and the teachers trained. Most madrasahs switch over one weekend, before a new term rather than mid-term.",
+    a: "No, and migration from paper is usually simpler than migration from an existing system. Building your site, screens and madrasah portal takes about three weeks; setup covers getting the class lists in and the teachers trained. The switchover itself is one weekend, before a new term rather than mid-term. The congregation app goes in whenever Apple and Google finish reviewing it.",
   },
   {
     q: "Is there a commission on donations?",
@@ -156,7 +156,7 @@ function FAQ() {
               <div className="">
                 <Button className="gap-4" variant="outline" asChild>
                   <a href={`${BASE_PATH}${DEMO_HREF}`}>
-                    Any questions? Reach out <PhoneCall aria-hidden="true" className="w-4 h-4" />
+                    Any questions? Reach out <Mail aria-hidden="true" className="w-4 h-4" />
                   </a>
                 </Button>
               </div>
