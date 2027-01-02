@@ -187,6 +187,25 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Archivo:wdth,wght@75..110,400..700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
         />
+        {/* NASTALIQ FOR THE URDU GREETING ONLY, added 2 January 2027.
+
+            Urdu is written in Nastaliq, not the Naskh the system fallback
+            draws. Without this the Urdu and Arabic rows of the Languages
+            section render near-identically, which to an Urdu reader looks
+            like the same entry printed twice.
+
+            IT IS SUBSET TO EXACTLY ONE STRING via `text=`, which is what
+            makes it affordable: measured the day it went in, the full family
+            fetches 159 kB for the Arabic block, this fetches 23 kB.
+
+            THE TRAP THAT BUYS: the file holds the glyphs for that greeting
+            and NOTHING else. Change the Urdu word in
+            `components/site-sections.tsx` without changing `text=` here and
+            it silently falls back to Naskh - no error, no build failure,
+            just the duplicate look this was added to fix. The two strings
+            must stay in step. Needs no CSP change: Google Fonts is already
+            an allowed origin. */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85&display=swap" />
       </head>
       <body>
         <StructuredData />

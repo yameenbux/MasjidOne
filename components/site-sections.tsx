@@ -350,7 +350,7 @@ export function Modules() {
    globals.css for why no family was added. */
 const LANGUAGES = [
   { word: "Assalamu alaikum", name: "English", lang: "en" },
-  { word: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u06cc\u06a9\u0645", name: "Urdu", lang: "ur", rtl: true },
+  { word: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u06cc\u06a9\u0645", name: "Urdu", lang: "ur", rtl: true, nastaliq: true },  // this exact string is what `text=` subsets in app/layout.tsx - change both or neither
   { word: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645", name: "Arabic", lang: "ar", rtl: true },
   { word: "\u0a86\u0ab8\u0acd\u0ab8\u0ab2\u0abe\u0aae\u0ac1 \u0a85\u0ab2\u0aaf\u0a95\u0ac1\u0aae", name: "Gujarati", lang: "gu" },
   { word: "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae", name: "Bengali", lang: "bn" },
@@ -366,7 +366,7 @@ export function Languages() {
   <ul className="langs rv" style={{ "--i": "2" } as React.CSSProperties}>
     {LANGUAGES.map((l) => (
       <li className="langs__item" key={l.name}>
-        <span className="langs__word" lang={l.lang} dir={"rtl" in l && l.rtl ? "rtl" : undefined}>
+        <span className={"langs__word" + ("nastaliq" in l && l.nastaliq ? " langs__word--nastaliq" : "")} lang={l.lang} dir={"rtl" in l && l.rtl ? "rtl" : undefined}>
           {l.word}
         </span>
         <span className="langs__name">{l.name}</span>
