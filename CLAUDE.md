@@ -1043,6 +1043,42 @@ These are commercial claims. Getting one wrong loses a sale and a referral.
   and the gate sound fires at 2.8s into the current take), and set `HALT` a
   frame short of the end.
 
+  **A MOSQUE REPLACEMENT IS STORYBOARDED AND THE RETIMING IS ALREADY WORKED
+  OUT, 2 January 2027**, against a 15.5s animatic built from six approved
+  stills. Not bought yet: the generated film needs Higgsfield credits. The
+  journey the founder asked for is exterior, courtyard, portal, passage,
+  prayer hall, mihrab, in one unbroken forward dolly, in the austere Najdi
+  register of the great Doha mosques (sand limestone, square piers, stepped
+  crenellation) rather than Hassan II or Sheikh Zayed, which were tried first
+  and are a different, busier language.
+
+  **Every film-second constant scales by the new length over 7.89.** For a
+  15.5s take that is 1.954, giving `HALT` 15.42, `GATE_TIME` 5.47 and a
+  `TRAVEL` of 0, 2.25, 4.79, 5.57, 8.01, 10.71, 13.43, 15.42 against the
+  unchanged scroll positions. **The scroll positions themselves do not move**,
+  and that is the finding worth keeping: the existing rhythm — hold, travel,
+  hold at a threshold, travel, hold for the three lines, travel, arrive —
+  already is the shape of this journey, which is why it adapts rather than
+  needing a rewrite. Verified in a browser at 1440x900: type lands on the
+  exterior, the courtyard, the colonnade and the mihrab, with the portal and
+  the hall arrival carrying no type at all.
+
+  **`KLANG` is in film seconds too and scales by the same factor**, including
+  the adhan/madrasah crossover, which stays pinned to `GATE_TIME`. The adhan
+  recording is 8.44s and a 15.5s film needs it to carry to 7.62s, so it fits
+  with 0.8s to spare — check this again for any film longer than about 17s,
+  because past that the curve fades out silence and nothing will say so. The
+  five loops are 20-31s and loop, so they are unaffected.
+
+  **Two traps, both of which cost time here.** `next dev` cannot be used to
+  check any of this: React Fast Refresh evaluates strings, the CSP `<meta>`
+  blocks `unsafe-eval`, the client never hydrates and the scroll silently does
+  nothing. Build and serve `out/` instead. And the section's
+  `getBoundingClientRect().height` is 6300 where its `offsetHeight` is 8402,
+  so a test harness that computes the drive from `offsetHeight` scrolls 39%
+  too far and reports a mismatch that is not there. The component uses the
+  rect; match it.
+
   **`preload` is `"none"` and the fetch is triggered by hand — do not set it
   back to `"auto"`.** It was `"auto"`, which on regular 4G started the film at
   **524ms**, ahead of a first contentful paint at 936ms (phone) and 1244ms
