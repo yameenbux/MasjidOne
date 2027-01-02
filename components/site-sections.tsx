@@ -328,6 +328,67 @@ export function Modules() {
   );
 }
 
+/* LANGUAGES, added 2 January 2027 at the founder's instruction.
+
+   WHAT THIS SECTION MAY AND MAY NOT SAY, because the line is fine and content
+   rule 1 is what it protects. Checked against the live platform the day this
+   went in: there is NOT ONE locale or language column in the database, so the
+   interface is not translated and nothing here may imply that it is. What was
+   checked and IS true is that the database is UTF8 and round-trips all five
+   scripts exactly - so every field a masjid types into carries its own
+   language today, which is the smaller claim this section actually makes.
+
+   If the interface is ever genuinely translated, this copy changes and so
+   does the FAQ answer in `components/ui/faq-section.tsx`. Change both or
+   neither: a page promising five languages beside an FAQ saying English only
+   is worse than either alone.
+
+   "Bengali" rather than "Bangladeshi": the first is the language, the second
+   is the nationality, and a Sylheti-speaking committee in Bolton will notice.
+
+   The scripts are drawn by the device's own fonts - see `.langs` in
+   globals.css for why no family was added. */
+const LANGUAGES = [
+  { word: "Assalamu alaikum", name: "English", lang: "en" },
+  { word: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u06cc\u06a9\u0645", name: "Urdu", lang: "ur", rtl: true },
+  { word: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645", name: "Arabic", lang: "ar", rtl: true },
+  { word: "\u0a86\u0ab8\u0acd\u0ab8\u0ab2\u0abe\u0aae\u0ac1 \u0a85\u0ab2\u0aaf\u0a95\u0ac1\u0aae", name: "Gujarati", lang: "gu" },
+  { word: "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae", name: "Bengali", lang: "bn" },
+] as const;
+
+export function Languages() {
+  return (
+<section className="sect sect--mid wrap" id="languages">
+  <p className="eyebrow eyebrow--brass rv">Who it has to reach</p>
+  <div className="drawrule rv" />
+  <h2 className="rv rv--words measure" style={{ "--i": "1" } as React.CSSProperties}><Words text="Not every parent reads *English.*" /></h2>
+
+  <ul className="langs rv" style={{ "--i": "2" } as React.CSSProperties}>
+    {LANGUAGES.map((l) => (
+      <li className="langs__item" key={l.name}>
+        <span className="langs__word" lang={l.lang} dir={"rtl" in l && l.rtl ? "rtl" : undefined}>
+          {l.word}
+        </span>
+        <span className="langs__name">{l.name}</span>
+      </li>
+    ))}
+  </ul>
+
+  <p className="measure rv" style={{ "--i": "3" } as React.CSSProperties}>
+    Everything your masjid writes carries its own language. A notice, a page of
+    your website, the name of a fee, a message to a class &mdash; each is stored
+    and shown back exactly as you typed it, in whichever script you typed it in.
+    The part a parent checks most often is a number and a date anyway: what is
+    owed, and whether the register was marked tonight.
+  </p>
+  <p className="measure rv" style={{ "--i": "4" } as React.CSSProperties}>
+    The buttons and labels around those words are in English today, and we would
+    rather tell you that here than let you find it in the demo.
+  </p>
+</section>
+  );
+}
+
 export function Previews() {
   return (
 <section className="sect wrap" id="previews">

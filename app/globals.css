@@ -4347,3 +4347,32 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
    label, not a second label. */
 .cform__opt{font-size:var(--t-label);letter-spacing:.12em;text-transform:lowercase;
   color:var(--ink-2);opacity:.8;font-weight:400;margin-left:.15em}
+
+/* THE LANGUAGES SECTION, added 2 January 2027.
+
+   Shows the five scripts a Bolton congregation actually reads. No new tokens
+   and no fifth and sixth font family: Arabic, Gujarati and Bengali are drawn
+   by the device's own system fonts, which iOS, Android and Windows all ship.
+   Verified headless at 2x against the site's real stack - all five render
+   with correct shaping and no tofu. The appearance therefore varies a little
+   between devices, which is the accepted cost of not loading three more
+   families for what is, on this page, a flourish. */
+.langs{
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:var(--s2) var(--s4); margin:var(--s4) 0 0; padding:0; list-style:none;
+}
+.langs__item{
+  display:flex; flex-direction:column; align-items:center; gap:.3rem;
+  padding:var(--s2) 0; min-width:7.5rem;
+}
+/* The greeting carries the weight, so it is the serif and it is large. Line
+   height is generous because Gujarati and Bengali hang marks above and below
+   the baseline and 1.1 clips them. */
+.langs__word{
+  font-family:var(--font-serif); font-size:clamp(1.35rem,2.5vw,1.85rem);
+  line-height:1.55; color:var(--ink);
+}
+.langs__name{
+  font-size:var(--t-label); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-2);
+}

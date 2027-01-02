@@ -105,6 +105,23 @@ const QUESTIONS: readonly { q: string; a: string }[] = [
     a: "No, and migration from paper is usually simpler than migration from an existing system. Building your site, screens and madrasah portal takes about three weeks; setup covers getting the class lists in and the teachers trained. The switchover itself is one weekend, before a new term rather than mid-term. The congregation app goes in whenever Apple and Google finish reviewing it.",
   },
   {
+    /* LANGUAGE, ADDED 2 January 2027. The site named the audience and then
+       said nothing about serving it: /martyns-law/ tells a committee to reach
+       "the ones who do not speak English as a first language", while the word
+       Urdu appeared nowhere across nineteen pages. Silence loses this one
+       twice over - a committee either assumes the worst, or asks late and
+       feels misled.
+       THE ANSWER IS NO, AND IT HAS TO STAY NO. Checked against the live
+       platform on 2 January 2027: there is not one locale or language column
+       in the whole database, so a translated interface is not built and
+       content rule 1 forbids implying it is. What IS true is that every field
+       the masjid types into is ordinary text and comes back as typed, which is
+       a smaller claim and a real one. Do not upgrade this answer without a
+       schema that justifies it. */
+    q: "Will this work for parents who do not read English?",
+    a: "Partly, and we would rather say so now than let you discover it later. The interface — the buttons, the labels, the register — is English only. There is no Urdu, Gujarati or Bengali version of it, and we are not going to promise one to win a meeting. What does carry your language is everything the masjid writes: notices, the pages of your website, the name of a fee, a message to a class. Those are stored and shown exactly as you type them. And the part a parent actually looks at is usually a number and a date — what is owed, whether the register was marked tonight — which read the same in any language. If a translated interface is the thing that decides this for you, say so at the demo and we will tell you plainly where it stands rather than guess.",
+  },
+  {
     q: "Is there a commission on donations?",
     a: "No. 0%, permanently, in writing. Payment processing fees are charged by the card provider and go to them, not to us — we take nothing from what the congregation gives.",
   },

@@ -1,11 +1,12 @@
 import {
-  Walkthrough,
+  Contact,
   Join,
+  Languages,
   Modules,
   Setup,
-  Statement,
-  Contact,
   SiteFooter,
+  Statement,
+  Walkthrough,
 } from "@/components/site-sections";
 import { SiteBehaviour } from "@/components/site-behaviour";
 import { Ecosystem } from "@/components/ecosystem";
@@ -49,7 +50,8 @@ export default function Home() {
             is a step toward the open item in CLAUDE.md that wants real
             screenshots in place of the previews — `Previews` itself is still
             exported and one import away. */}
-        <Clients />
+        <Languages />
+      <Clients />
         <Statement />
         <Setup />
         <Contact />
