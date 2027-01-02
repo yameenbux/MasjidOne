@@ -72,6 +72,10 @@ function summarise(data: FormData): string {
 export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string }) {
   const [status, setStatus] = React.useState<Status>("idle");
   const [error, setError] = React.useState<string>("");
+  /* Kept so the confirmation can hand the answers back - the branch below
+     returns instead of the form, so the fields are unmounted and their
+     values are gone. Same reasoning as `components/demo-request-form.tsx`. */
+  const [carbon, setCarbon] = React.useState<string>("");
 
   const mailtoAction = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(
     "Martyn's Law — register of interest",
@@ -94,6 +98,7 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
     if (!INTEREST_ENDPOINT) {
       event.preventDefault();
       const body = summarise(data).slice(0, 1400);
+      setCarbon(body);
       window.location.href = `${mailtoAction}&body=${encodeURIComponent(body)}`;
       setStatus("sent");
       return;
@@ -122,7 +127,18 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
   if (status === "sent") {
     return (
       <div className="cform__done" role="status">
-        <p className="cform__donehead">Thank you — you are on the list.</p>
+        {/* THE HEADING MUST NOT CLAIM SUCCESS ON THE MAILTO PATH. It read
+            "you are on the list" on both branches until 2 January 2027, while
+            the paragraph under it correctly said the opposite - so somebody
+            who skimmed the heading closed the tab believing they had been
+            added when nothing had been sent. The same fault was fixed in
+            `demo-request-form.tsx` earlier the same day and missed here;
+            if a third form is ever added, it needs this too. */}
+        <p className="cform__donehead">
+          {INTEREST_ENDPOINT
+            ? "Thank you — you are on the list."
+            : "Almost there — one step left."}
+        </p>
         <p>
           {INTEREST_ENDPOINT ? (
             <>
@@ -131,13 +147,26 @@ export function MartynsLawInterestForm({ idPrefix = "ml" }: { idPrefix?: string 
             </>
           ) : (
             <>
-              Your email client should have opened with the details filled in.
-              It is not sent until you press send there — if nothing opened,
-              write to us directly at{" "}
-              <a href={mailtoAction}>{FOUNDER_EMAIL}</a>.
+              Your email client should have opened with the details filled
+              in. It is not sent until you press send there. If nothing
+              opened, copy what you wrote below into an email to{" "}
+              <a href={mailtoAction}>{FOUNDER_EMAIL}</a> — it is all still
+              here.
             </>
           )}
         </p>
+        {/* The answers, handed back - see the note in demo-request-form.tsx.
+            Keep this and the sentence above it in step. */}
+        {!INTEREST_ENDPOINT && carbon ? (
+          <textarea
+            className="cform__carbon"
+            readOnly
+            rows={Math.min(12, carbon.split("\n").length + 1)}
+            value={carbon}
+            aria-label="Your details, ready to copy into an email"
+            onFocus={(e) => e.currentTarget.select()}
+          />
+        ) : null}
       </div>
     );
   }

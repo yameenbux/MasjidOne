@@ -4398,3 +4398,21 @@ html:not(.js) .mod-card{transform:none !important;opacity:1 !important}
   /* 1.9 clears the descenders without inflating the shared box above. */
   line-height:1.9;
 }
+
+/* The visitor's own enquiry, handed back on the mailto path so it can be
+   copied into an email. A readonly textarea rather than a <pre> because it
+   selects on focus, scrolls on its own at 360px, and is reachable by
+   keyboard - a <pre> is none of those. Styled as a quiet recessed panel, not
+   as an input, because there is nothing here to fill in. */
+.cform__carbon{
+  display:block; width:100%; margin-top:var(--s2);
+  background:var(--paper); color:var(--ink-2);
+  border:var(--hair) solid var(--rule); border-radius:var(--r-sm,4px);
+  padding:var(--s2); font:inherit; font-size:var(--t-small);
+  line-height:1.6; resize:vertical;
+  /* pre-wrap, not pre: `pre` scrolls a long Notes line off the right edge,
+     so at 360px the visitor cannot read back what they typed. Newlines are
+     still preserved, which is the part that matters. */
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.cform__carbon:focus-visible{ outline:2px solid var(--brass); outline-offset:2px; color:var(--ink); }

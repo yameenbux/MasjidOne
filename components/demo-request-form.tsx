@@ -86,6 +86,11 @@ function summarise(data: FormData): string {
 export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
   const [status, setStatus] = React.useState<Status>("idle");
   const [error, setError] = React.useState<string>("");
+  /* What the visitor typed, kept so the confirmation can hand it back. The
+     confirmation `return`s before the form, so React unmounts the fields and
+     their values go with them - which is why this cannot be read back off the
+     DOM afterwards. See `.cform__carbon` in globals.css. */
+  const [carbon, setCarbon] = React.useState<string>("");
 
   /* No endpoint chosen yet, so a submit has to go to the visitor's own mail
      client. Kept as the form's real `action` too, so this is also what happens
@@ -114,6 +119,7 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
          Kept well under the ~2,000 character ceiling some mail clients impose. */
       event.preventDefault();
       const body = summarise(data).slice(0, 1400);
+      setCarbon(body);
       window.location.href = `${mailtoAction}&body=${encodeURIComponent(body)}`;
       setStatus("sent");
       return;
@@ -164,14 +170,35 @@ export function DemoRequestForm({ idPrefix = "dr" }: { idPrefix?: string }) {
             </>
           ) : (
             <>
-              Your email client should have opened with the details filled in.
-              Nothing reaches us until you press send there. If nothing
-              opened, write to{" "}
-              <a href={mailtoAction}>{FOUNDER_EMAIL}</a> instead — your
-              answers are still in the form behind this message.
+              Your email client should have opened with the details filled
+              in. Nothing reaches us until you press send there. If nothing
+              opened, copy what you wrote below into an email to{" "}
+              <a href={mailtoAction}>{FOUNDER_EMAIL}</a> — it is all still
+              here, and that beats typing it out again.
             </>
           )}
         </p>
+        {/* THE ANSWERS, HANDED BACK. Until 2 January 2027 the sentence above
+            said they were "still in the form behind this message", and they
+            were not: this branch returns INSTEAD of the form, so React had
+            already unmounted every field and destroyed what was typed. A
+            visitor whose mail client never opened - anyone on webmail with no
+            handler registered - was told to write in instead, went looking
+            for their answers, and found nothing. Same failure as the heading
+            this file already warns about, except it breaks the one path left
+            for recovering the enquiry.
+            Keep this block and that sentence in step: if either stops
+            rendering, the other becomes a lie. */}
+        {!FORM_ENDPOINT && carbon ? (
+          <textarea
+            className="cform__carbon"
+            readOnly
+            rows={Math.min(12, carbon.split("\n").length + 1)}
+            value={carbon}
+            aria-label="Your enquiry, ready to copy into an email"
+            onFocus={(e) => e.currentTarget.select()}
+          />
+        ) : null}
       </div>
     );
   }
